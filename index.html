@@ -1102,7 +1102,7 @@ function dbgUrl(u){
 }
 
 /* ---------- constants ---------- */
-const BUILD = "2026.11.28-b";  // bump on each deploy so screenshots self-identify
+const BUILD = "2026.11.28-c";  // bump on each deploy so screenshots self-identify
 /* Where the map opens (a link's ?lat=&lon= always wins):
    - first visit: on the guide's sample field, so the guide and the map agree;
    - once the guide has been seen (finished or skipped): the whole country, to
@@ -2893,7 +2893,11 @@ async function onFieldTap(e){
   if(myTap !== __tapGen) return;
   DBG.log(`history: ${f.__history.length} months in ${((performance.now()-tFill)/1000).toFixed(1)} s · `
         + (byMonth ? `one search, ${byMonth.total} scenes` : "month-by-month searches") + ` · ${HISTORY_WORKERS} at a time`);
-  { const sr = fieldSeason(f); if(sr) DBG.log(`season ${sr.season}: ${sr.label} · ${sr.why}`); }
+  // Season label from the field's own curve: debug log only. It was also a 🧪 line on the field card and in the
+  // Report (builds 12-k … 28-b); removed 28 Nov 2026 (Rawaz): it contradicted the map line without saying which to
+  // trust, and in the wet north it cannot tell a rain-fed crop from grass greening in spring (northern assessment:
+  // 132 of 234 not-cropland points had a "winter crop" curve), while the card's own chart already shows the curve.
+  { const sr = fieldSeason(f); if(sr) DBG.log(`🧪 ${seasonText(sr)} · ${sr.why}`); }
   __fieldBusyUntil = 0; scheduleHealthSample();   // field read: neighbours may colour now
   // Reading complete — log this field to history (ranked later by improvement).
   try{
@@ -2984,7 +2988,7 @@ function fieldSeason(f){
   r.season = `${Y-1}–${String(Y).slice(2)}`;
   return r;
 }
-// Debug-mode wording (English only until this is shown to farmers).
+// Wording of the debug-log line (English, like the other debug lines).
 function seasonText(r){
   const mon = ym => ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+ym.slice(5) - 1];
   const what = {
@@ -4164,8 +4168,6 @@ function renderField(f){
     const cp = f.__cereal;
     if(cp != null && cp >= 0.15) chips.push(`<span class="fc-chip crop" id="cereal-line"><span class="sw"></span>${t[cp >= 0.5 ? "cerealYes" : "cerealPart"]}</span>`);
     if(DBG.on && crop26Of(f)){ const c26 = crop26Of(f); chips.push(`<span class="fc-chip dbg">🧪 ${c26.text}${c26.right ? " — " + c26.right : ""}</span>`); }
-    const sr = DBG.on && fieldSeason(f);                  // debug mode only: season label from the curve
-    if(sr) chips.push(`<span class="fc-chip dbg" id="season-line">🧪 ${seasonText(sr)}</span>`);
     const r = rainSummaryText(f, t);                      // rainfall: this year vs last year
     if(r) chips.push(`<span class="fc-chip rain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15H7z"/><path d="M9 18l-1 2M13 18l-1 2"/></svg>${r}</span>`);
   }
@@ -4836,7 +4838,6 @@ async function drawFieldReport(f){
     const cp = f.__cereal;
     if(cp != null && cp >= 0.15) rows.push({ label: t[cp >= 0.5 ? "cerealYes" : "cerealPart"], end: `${Math.round(cp*100)}%` });   // 2021, so not under "this year"
     { const c26 = DBG.on && crop26Of(f); if(c26) rows.push({ label: "🧪 " + c26.text, end: c26.right || "" }); }   // debug mode only
-    { const sr = DBG.on && fieldSeason(f); if(sr) rows.push({ span: "🧪 " + seasonText(sr) }); }                  // debug mode only
 
     const hf = F(700, 21);
     [s("repMeasure"), cap(t.thisYr), cap(t.lastYr), s("repStatus")].forEach((h, i) => T(h, at(C[i]), y + LH(21)/2, hf, MUTED));
