@@ -1,0 +1,52 @@
+Map: season 2025-26, generated 2026-11-27 07:17, 213 of 218 tiles
+
+1. IHSA national totals, wheat + barley, thousand ha (planted / harvested; 2016-2018 without Nineveh, Salah ad-Din, Anbar)
+   2016:  1,190 /  1,180   (12 governorates)
+   2017:  1,259 /  1,245   (12 governorates)
+   2018:    939 /    918   (12 governorates)
+   2019:  2,513 /  2,441   (15 governorates)
+   2020:  3,276 /  3,242   (15 governorates)
+   2021:  3,139 /  1,765   (15 governorates)
+   2022:  2,449 /  1,089   (15 governorates)
+   2023:  2,691 /  1,788   (15 governorates)
+   2024:  2,230 /  2,203   (15 governorates)
+   2025:  1,831 /  1,430   (15 governorates)
+
+2. By governorate, thousand ha: IHSA planted 2019-2025 (min, median, max) and the map
+   governorate      min  median   max    map  map/max  map/median
+   Nineveh          486   1,417 1,584    577     0.36        0.41
+   Salah ad-Din     144     190   247    465     1.88        2.45
+   Kirkuk           127     158   187    377     2.02        2.39
+   Diyala            24     126   187    262     1.40        2.09
+   Wasit            142     199   295    239     0.81        1.20
+   Maysan            44      80   122    160     1.30        2.00
+   Anbar             54      98   128    159     1.24        1.63
+   Muthanna          71      95   110    125     1.13        1.32
+   Qadisiyah        115     155   220    112     0.51        0.72
+   Dhi Qar           34      57   123    105     0.86        1.84
+   Najaf             50      55    66     90     1.37        1.63
+   Babil             38      59    86     75     0.86        1.25
+   Karbala           19      27    55     57     1.03        2.08
+   Baghdad            9      23    43     55     1.26        2.42
+   Basra              8      11    15     22     1.43        1.92
+   15 together    1,831   2,513 3,276  2,877     0.88        1.14
+   Kurdistan Region (not surveyed by IHSA), map: 547
+
+3. Same season, 2021: ESA WorldCereal 2021 winter cereals (inside the processed tiles) against IHSA 2021, thousand ha
+   governorate     planted  harvested  ESA 2021  ESA/harv
+   Nineveh           1,524        258       221      0.86
+   Wasit               295        294       431      1.46
+   Qadisiyah           220        220       225      1.03
+   Salah ad-Din        190        171       259      1.51
+   Kirkuk              171        111       238      2.13
+   Diyala              165        161       339      2.10
+   Dhi Qar             101        101       181      1.79
+   Maysan               96         87       236      2.73
+   Muthanna             93         87        79      0.91
+   Babil                86         83       127      1.54
+   Anbar                75         69        72      1.04
+   Najaf                53         52        52      0.99
+   Baghdad              41         41        60      1.45
+   Karbala              19         19        26      1.39
+   Basra                11         11        30      2.78
+   15 together       3,139      1,765     2,575      1.46
