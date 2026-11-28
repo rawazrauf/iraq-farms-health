@@ -508,6 +508,18 @@ html[dir="rtl"] #ramp{background:linear-gradient(270deg,var(--clay),#E8C15A,var(
 #lg-crop .row{align-items:center;font-weight:700;line-height:1}
 #lg-crop .sw{margin-top:0;width:10px;height:10px}
 #lg-crop .row br,#lg-crop .row [data-t="cropKeyT"]{display:none}
+/* debug 2026 layer (28 Nov 2026): the crop page's classes and colours, one swatch + short name each */
+#lg-crop26{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700}
+#lg-crop26[hidden]{display:none}
+#lg-crop26 span{display:inline-flex;align-items:center;gap:4px}
+#lg-crop26 i{width:10px;height:10px;border-radius:3px;flex:none}
+#lg-crop:not([hidden]) + #lg-crop26:not([hidden]),#lg-health:not([hidden]) + #lg-crop26:not([hidden]){border-inline-start:1px solid var(--line);padding-inline-start:10px}
+/* debug hover label: class of the 10 m pixel under the mouse (as on the crop page) */
+#crop-hover{position:absolute;z-index:5;left:0;top:0;pointer-events:none;max-width:260px;background:rgba(20,38,27,.93);color:#F3EFE4;
+  border-radius:8px;padding:6px 9px;font-size:12.5px;font-weight:600;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#crop-hover[hidden]{display:none}
+#crop-hover i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px;border:1px solid rgba(243,239,228,.7)}
+#crop-hover .m{opacity:.72;font-size:11px;margin-top:2px;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 #lg-crop .sub{font-weight:700}
 
 /* © credits: MapLibre's compact attribution, bottom-left, drawn as a plain © */
@@ -850,6 +862,9 @@ window.gcCount("/", false);
     <div class="row"><span class="sw"></span><span><span data-t="cropKeyT">Winter cereals</span><br><span class="sub" data-t="cropKeyS">wheat or barley</span></span></div>
     <div class="src" id="lg-crop-src">ESA WorldCereal map, 2021</div>
   </div>
+  <div id="lg-crop26" hidden dir="ltr" title="2025–26 season · test map (debug)">
+    <span><i style="background:#F0B000"></i>Wheat</span><span><i style="background:#E2007F"></i>Barley</span><span><i style="background:#7FA88A"></i>Other</span><span><i style="background:#6F86B5"></i>Summer label</span><span><i style="background:#BFBF7A"></i>No crop</span>
+  </div>
 </div>
 
 <div id="diag">
@@ -1087,7 +1102,7 @@ function dbgUrl(u){
 }
 
 /* ---------- constants ---------- */
-const BUILD = "2026.11.28-a";  // bump on each deploy so screenshots self-identify
+const BUILD = "2026.11.28-b";  // bump on each deploy so screenshots self-identify
 /* Where the map opens (a link's ?lat=&lon= always wins):
    - first visit: on the guide's sample field, so the guide and the map agree;
    - once the guide has been seen (finished or skipped): the whole country, to
@@ -1537,6 +1552,61 @@ const CROPDBG = (function(){
     }catch(e){ return {error: e.message}; }
   }
 
+  /* Hover label (28 Nov 2026, Rawaz): as on the crop page, on computers with a mouse a small label beside the
+     pointer names the class of the 10 m pixel under it while the 2026 layer is on, from zoom 11 (coarser, one screen
+     pixel covers many map pixels). Same full-resolution read as the field check (CropLayer.sample; tiles are cached,
+     so sweeping the mouse costs no downloads after the first read of a block). One read at a time: only the newest
+     mouse position waits. Hidden while the map moves, on click (the click still selects the field and draws its FTW
+     outline), when the mouse leaves the map and when the layer is off. English, like the other debug lines. */
+  let hoverWired = false;
+  function wireHover(){
+    if(hoverWired || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    hoverWired = true;
+    const box = map.getContainer(), tip = document.createElement("div");
+    tip.id = "crop-hover"; tip.hidden = true; box.appendChild(tip);
+    let pend = null, busy = false, raf = 0, seq = 0, lastPt = null;
+    const hide = () => { seq++; pend = null; tip.hidden = true; };
+    const place = p => {
+      const W = box.clientWidth, H = box.clientHeight, w = tip.offsetWidth, h = tip.offsetHeight;
+      let x = p.x + 16, y = p.y + 16;
+      if(x + w > W - 6) x = p.x - w - 12;
+      if(y + h > H - 6) y = p.y - h - 12;
+      tip.style.left = Math.max(4, x) + "px"; tip.style.top = Math.max(4, y) + "px";
+    };
+    const nice = c => c.replace(/_/g, " ").replace(/^./, m => m.toUpperCase());
+    const show = async e => {
+      const on = map.getLayer("dbg-crops26") && map.getLayoutProperty("dbg-crops26", "visibility") === "visible";
+      if(!on || map.isMoving() || map.getZoom() < 11){ hide(); return; }
+      const my = seq, {lng, lat} = e.lngLat;
+      const code = await CropLayer.sample(lng, lat);
+      if(my !== seq) return;                                  // the mouse left, the map moved or a click came meanwhile
+      const d = CropLayer.describe(code);
+      const sw = !d.cls ? "transparent" : d.note === "offseason" ? CropLayer.OFF_SEASON_COLOR : CropLayer.colors()[(code % 100) - 1];
+      const what = !d.cls ? "Not cropland (or not processed)"
+        : d.note === "offseason" ? `<b>Not a winter crop</b> · WorldCereal's label: ${nice(d.cls)}`
+        : d.note === "unreliable" ? `<b>Other crop</b> · WorldCereal's label: ${nice(d.cls)}`
+        : `<b>${nice(d.cls)}</b>${d.doubtful ? " · doubtful (below 70% or a speck)" : d.less ? " · less sure" : ""}`;
+      tip.innerHTML = `<div><i style="background:${sw}"></i>${what}</div><div class="m">2025–26 · code ${code} · ${lat.toFixed(5)}, ${lng.toFixed(5)}</div>`;
+      tip.hidden = false;
+      place(lastPt || e.point);
+    };
+    const run = async () => {
+      raf = 0;
+      if(busy) return;
+      busy = true;
+      try{ while(pend){ const e = pend; pend = null; await show(e).catch(hide); } }
+      finally{ busy = false; }
+    };
+    map.on("mousemove", e => {
+      pend = e; lastPt = e.point;
+      if(!tip.hidden) place(e.point);
+      if(!raf) raf = requestAnimationFrame(run);
+    });
+    box.addEventListener("mouseleave", hide);
+    map.on("movestart", hide);
+    map.on("click", hide);
+  }
+
   // debug-bar buttons
   DBG.button("copy crops", () => {
     const t = blocks.join("\n\n") || "(no field checked yet)";
@@ -1547,23 +1617,23 @@ const CROPDBG = (function(){
     try{
       await init();
       if(!map.getSource("dbg-crops26")){
-        // The view farmers would get: confident wheat or barley in the Crops colour (magenta), everything else
-        // transparent (doubtful cereal, other crops, not cropland, summer labels). The tapped field's 🧪 line and
-        // the debug log keep the full labels. Debug mode only until Rawaz says to roll it out.
-        CropLayer.setOptions({show:{wheat:true, barley:true, other:false, nocrop:false, offseason:false},
-                              showDoubtful:false, cerealRule:"p70", single:CROP_COLOR, cellsFrom:CropLayer.index.cell_zoom,
-                              smooth:1, smoothFrom:12});
-        // smooth: from zoom 12 a 3 x 3 majority filter drops lone pixels and pin-holes, so fields read as clean
-        // shapes like the ESA 2021 tiles (display only; field percentages still come from the raw map).
+        // Drawn like the crop page (/crops/) since 28 Nov 2026 (Rawaz): every class in its own colour (index.json, the
+        // crop page's palette), less-sure pixels faded, doubtful cereal hidden, "cropland, no crop" lighter. Before,
+        // only confident wheat or barley in the Crops magenta. The tapped field's 🧪 line and the log are unchanged.
+        // Debug mode only until Rawaz says to roll it out.
+        CropLayer.setOptions({show:{wheat:true, barley:true, other:true, nocrop:true, offseason:true},
+                              fadeLess:true, showDoubtful:false, cerealRule:"p70", single:null, smooth:0,
+                              cellsFrom:CropLayer.index.cell_zoom});
         // From the cell zoom (9) up, tiles come from the cells, whose overviews double the detail at each zoom step,
         // instead of one jump from the ~76 m country overview to full detail at zoom 12.
         CropLayer.registerProtocol(maplibregl);
         map.addSource("dbg-crops26", {type:"raster", tiles:["wcrop://{z}/{x}/{y}"], tileSize:256, minzoom:4, maxzoom:CropLayer.index.max_zoom});
         // below the field outlines and the selected-field highlight, so boundaries stay visible;
-        // drawn like the public 2021 layer: fully opaque, smooth (linear) scaling, tiles fade in over 200 ms
+        // as on the crop page: 90% opacity, sharp 10 m pixels (nearest), no fade-in
         map.addLayer({id:"dbg-crops26", type:"raster", source:"dbg-crops26",
-                      paint:{"raster-opacity":1, "raster-resampling":"linear", "raster-fade-duration":200}},
+                      paint:{"raster-opacity":0.9, "raster-resampling":"nearest", "raster-fade-duration":0}},
                      map.getLayer("fields-line") ? "fields-line" : map.getLayer("sel-fill") ? "sel-fill" : undefined);
+        wireHover();
       }
       layerOn = map.getLayoutProperty("dbg-crops26", "visibility") !== "visible";   // the Crops button may have hidden it
       map.setLayoutProperty("dbg-crops26", "visibility", layerOn ? "visible" : "none");
@@ -1576,7 +1646,7 @@ const CROPDBG = (function(){
         off21 = true;
       }
       updateLegend();
-      DBG.log(`${LAYER} layer ` + (layerOn ? "on (confident wheat or barley in magenta, everything else transparent)"
+      DBG.log(`${LAYER} layer ` + (layerOn ? "on (all classes in the crop page's colours; hover a pixel to name it)"
                                             + (off21 ? "; 2021 Crops layer switched off" : "") : "off"));
     }catch(e){ DBG.err("2026 layer: " + e.message); }
   });
@@ -5552,8 +5622,9 @@ function updateLegend(){
   const on21 = vis("wc-wintercereals"), on26 = vis("dbg-crops26");
   const lh = document.getElementById("lg-health"), lc = document.getElementById("lg-crop"), src = document.getElementById("lg-crop-src");
   if(lh) lh.hidden = !healthOn;
-  if(lc) lc.hidden = !(on21 || on26);
-  if(src){ src.textContent = on26 ? "2025–26 season · test map" : I18N[lang].cropSrc21; }
+  if(lc) lc.hidden = !on21;
+  const l26 = document.getElementById("lg-crop26"); if(l26) l26.hidden = !on26;
+  if(src) src.textContent = I18N[lang].cropSrc21;
   lg.hidden = !healthOn && !(on21 || on26);
 }
 function applyHealthVisibility(){
