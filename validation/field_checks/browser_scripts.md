@@ -68,3 +68,29 @@ return {picked:true, n:c.length, screened, secs:(Date.now()-t0)/1000}; })()
 - Evergreen fields (orchards, reeds) can pass the April/May test. The July ≤ 0.20 check excludes them.
 - Near the Mosul Dam lake, `ndviForWindow` can return null or throw. Skip those points.
 - "2026 ours: not processed yet" means the tile hasn't been run yet. Skip the field.
+
+## rc: read the published map inside the field under a logged point (28 Nov 2026)
+Used for the re-check of the northern fields on the 27 Nov map. Run in the live app with `?debug=1` after pressing "2026 layer" once (that loads `CropLayer` and the map's `index.json`). It uses the app's own globals (`map`, `mapIdle`, `wholeFieldAt`, `fieldOffScreen`, `wholeFieldFull`, `__sweeping`, `FIELD_MAX_HA`, `polyCentroid`, `pointInRing`, `geomBbox`, `geomAreaMeters`, `resolveFieldId`) and counts pixels exactly as the app's crop check (`read26`) does. It does not tap the field, so no NDVI or 2021 lookups start and nothing is added to the recent-fields list. One field takes 3–6 s. The browser tool stops a call after 45 s, so run the loop without waiting for it and poll the results in `localStorage.__rc_res`; keep a copy of localStorage first and put it back afterwards.
+
+```js
+window.__rcRead = async ([n, lat, lon]) => { const sleep = ms => new Promise(r => setTimeout(r, ms)), ll = {lng: lon, lat};
+  map.jumpTo({center: [lon, lat], zoom: 16}); await mapIdle(8000); await sleep(400);
+  let f = wholeFieldAt(ll, null); if (!f) { await sleep(1500); f = wholeFieldAt(ll, null); } if (!f) return {n, err: "no field under point"};
+  let ha = geomAreaMeters(f.geometry) / 1e4;
+  if (ha <= FIELD_MAX_HA && fieldOffScreen(f)) { __sweeping = true; try { f = (await wholeFieldFull(f, ll)) || f; } finally { __sweeping = false; } ha = geomAreaMeters(f.geometry) / 1e4; }
+  if (ha > FIELD_MAX_HA) return {n, ha, err: "over cap"};
+  const c = polyCentroid(f.geometry); if (!(CropLayer.index.processed || []).some(t => pointInRing(c[0], c[1], t.ring))) return {n, ha, err: "not processed"};
+  const bb = geomBbox(f.geometry), [x0, y0] = CropLayer.lonLatTo3857(bb[0], bb[1]), [x1, y1] = CropLayer.lonLatTo3857(bb[2], bb[3]);
+  const area = CropLayer.maskToPolygon(await CropLayer.readArea([x0, y0, x1, y1], 0), f.geometry);
+  const probe = {data: new Uint8Array(area.data.length).fill(1), width: area.width, height: area.height, x0: area.x0, y1: area.y1, res: area.res};
+  CropLayer.maskToPolygon(probe, f.geometry);
+  const cl = CropLayer.classes(), by = {}; let px = 0;
+  for (let i = 0; i < area.data.length; i++) { if (!probe.data[i]) continue; px++; const v = area.data[i];
+    const k = v === 0 ? "not cropland" : cl[(v % 100) - 1] + (v > 200 ? " doubtful" : v > 100 ? " less-sure" : " sure"); by[k] = (by[k] || 0) + 1; }
+  const sum = re => Object.entries(by).filter(([k]) => re.test(k)).reduce((s, [, v]) => s + v, 0), P = v => Math.round(1000 * v / px) / 10;
+  const conf = sum(/^(wheat|barley|rye|oats) (sure|less-sure)$/), top = sum(/^(wheat|barley|rye|oats) /);
+  return {n, ha: +ha.toFixed(2), id: resolveFieldId(f), px, conf: P(conf), top: P(top), wheat: P(sum(/^wheat (sure|less-sure)$/)), barley: P(sum(/^barley (sure|less-sure)$/))};
+};
+```
+
+Gotcha: the coordinates in the log are the centre of the field's bounding box (from `pl`), so for an irregular field they can fall in a neighbouring outline or between outlines. Compare the outline's size with the logged one before scoring.

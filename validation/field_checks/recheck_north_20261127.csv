@@ -1,0 +1,135 @@
+field,lat,lon,set,reality,verdict_7nov_map,confident_7nov_pct,topcrop_7nov_pct,category,ftw_id_now,outline_ha_now,confident_27nov_pct,topcrop_27nov_pct,map_reading_27nov,verdict_27nov_map
+10,36.78354,42.56077,random,,Pending,0,,outline changed,FTW-1NF775,16.42,0.0,65.4,doubtful cereal,
+11,36.74435,42.48754,random,cereal,Yes,63,100,compared,FTW-1TCTW4,9.16,86.6,99.7,wheat,Yes
+12,36.17636,43.51135,random,cereal,Yes,64,,compared,FTW-1BMA7H,63.83,70.1,83.5,wheat,Yes
+13,36.62872,43.4452,random,,Not scored,42,,outline changed,FTW-V4Q8CL,408.97,51.0,71.1,wheat,
+14,36.60637,43.48111,random,cereal,Yes,95,,compared,FTW-1TYUMB,4.01,94.8,99.8,wheat,Yes
+15,36.11254,44.34594,random,not cereal,Yes,0,,compared,FTW-1JSXJ5,0.1,0.0,0.0,not cereal,Yes
+16,36.67155,43.64522,random,cereal,Yes,51,93,compared,FTW-1I37BX,27.51,93.1,99.4,wheat,Yes
+17,35.63427,44.88966,random,not cereal,Yes,0,,compared,FTW-19K628,1.91,0.0,0.5,not cereal,Yes
+19,36.49467,43.70179,random,cereal,Yes,70,100,compared,FTW-1P4V10,17.34,96.6,100.0,wheat,Yes
+20,35.27471,44.0102,random,not cereal,Yes,24,44,compared,FTW-140K9U,35.94,33.1,43.1,not cereal,Yes
+21,36.82044,42.6131,random,cereal,Partly,19,99,compared,FTW-R0FH4Q,13.63,82.4,100.0,wheat,Yes
+22,36.60866,43.24129,random,cereal,Yes,87,100,compared,FTW-1J1ZJQ,2.66,94.4,100.0,wheat,Yes
+24,35.05346,44.67586,random,,Not scored,0,82,not scored before,FTW-LO4JYD,4.42,70.6,96.9,wheat,
+27,36.34433,43.50516,random,not cereal,Yes,1,31,compared,FTW-1HY49V,11.75,5.6,43.6,not cereal,Yes
+28,35.24725,44.16344,random,,Pending,,,not scored before,FTW-1YL478,52.01,49.9,76.7,doubtful cereal,
+29,36.48604,42.52008,random,,Not scored,0,,no reading (over cap),,668.72,,,over cap,
+31,35.3294,44.39742,random,cereal,Yes,93,98,outline changed,FTW-JUNTT9,293.57,22.0,44.7,not cereal,
+33,35.24997,44.72002,random,cereal,Partly,12,59,compared,FTW-1KM5UE,5.62,67.2,100.0,barley,Yes
+34,35.40749,43.4616,random,,Not scored,31,,not scored before,FTW-PF8Y1S,88.67,36.6,55.2,doubtful cereal,
+35,36.04102,43.64284,random,cereal,Yes,97,,outline changed,FTW-H1BUMJ,7.88,98.2,100.0,wheat,
+37,36.51937,43.04614,random,cereal,Partly,27,89,compared,FTW-Y3N7QD,64.26,61.0,94.0,wheat,Yes
+40,36.11617,43.86058,random,cereal,Yes,95,,compared,FTW-2EJF1X,2.99,95.7,99.7,wheat,Yes
+42,35.51664,44.87662,random,cereal,No,8,45,compared,FTW-7G7CAZ,1.4,14.7,52.9,doubtful cereal,Partly
+44,37.19162,42.77918,random,cereal,Partly,11,97,compared,FTW-1KTROH,5.25,14.2,97.2,doubtful cereal,Partly
+45,35.71871,45.10393,random,not cereal,Yes,0,,compared,FTW-1K1QI7,1.51,0.0,29.2,not cereal,Yes
+48,36.53147,42.72238,random,not cereal,Yes,0,,compared,FTW-4IF77B,26.01,0.1,1.2,not cereal,Yes
+49,35.18788,44.21516,random,cereal,Yes,88,,compared,FTW-1L168P,12.82,97.0,100.0,wheat,Yes
+51,36.731,43.81117,random,cereal,Yes,68,92,compared,FTW-15SYX7,60.44,84.7,98.7,wheat,Yes
+52,35.51759,44.34628,random,cereal,Partly,12,58,no reading (no field under point),,,,,no field under point,
+53,35.34001,44.69077,random,not cereal,Yes,0,,outline changed,FTW-CXM74V,29.6,7.7,24.1,not cereal,
+54,35.46146,45.07407,random,not cereal,Yes,0,,compared,FTW-YK4UZ9,33.99,0.2,3.9,not cereal,Yes
+55,35.04802,44.44921,random,cereal,Yes,95,100,compared,FTW-DTIVDK,4.79,97.0,100.0,wheat,Yes
+56,35.60213,44.46829,random,cereal,Partly,37,100,compared,FTW-1F5HN0,5.0,95.7,100.0,wheat,Yes
+59,36.52831,43.47958,random,cereal,Partly,,,compared,FTW-1BZS2U,145.05,32.8,62.4,doubtful cereal,Partly
+60,35.51703,44.76873,random,cereal,Partly,31,52,no reading (no field under point),,,,,no field under point,
+63,36.53868,44.25869,random,cereal,Yes,67,82,no reading (no field under point),,,,,no field under point,
+64,36.13919,44.16243,random,cereal,Partly,26,54,outline changed,FTW-PJAC5T,49.65,39.4,60.7,doubtful cereal,
+65,35.34501,44.46396,random,cereal,Yes,84,100,outline changed,FTW-16KQV1,5.74,70.3,99.8,wheat,
+74,35.90097,44.08114,random,cereal,Yes,70,97,compared,FTW-15SHRD,98.87,79.3,98.4,wheat,Yes
+75,35.84119,44.00883,random,cereal,Partly,37,76,compared,FTW-ZT6I1R,154.92,67.6,88.5,wheat,Yes
+76,36.52296,43.1358,random,cereal,Partly,41,100,compared,FTW-1GFDS2,1.46,71.6,100.0,wheat,Yes
+77,35.40875,43.66217,random,,Not scored,11,78,outline changed,FTW-1HOEQC,11.62,16.3,82.5,doubtful cereal,
+78,35.3133,44.09452,random,cereal,Yes,53,63,compared,FTW-HFOP3V,17.2,56.3,62.7,wheat,Yes
+82,36.17303,43.86208,random,cereal,Yes,72,99,compared,FTW-1VM0W8,14.67,84.9,99.2,wheat,Yes
+85,36.32656,44.18977,random,cereal,Partly,12,58,no reading (no field under point),,,,,no field under point,
+86,36.50262,44.12803,random,cereal,No,0,43,compared,FTW-JMT678,1.6,5.5,98.3,doubtful cereal,Partly
+89,36.76232,42.41297,random,cereal,Yes,85,100,compared,FTW-93W3ZO,4.6,92.9,100.0,wheat,Yes
+90,35.48519,44.95513,random,cereal,No,9,40,compared,FTW-1070RX,3.76,34.9,93.1,doubtful cereal,Partly
+91,35.82345,44.02683,random,cereal,Yes,73,97,no reading (no field under point),,,,,no field under point,
+92,36.51861,43.02827,random,cereal,Partly,0,89,compared,FTW-1N0UKG,6.38,68.8,100.0,wheat,Yes
+95,35.07196,43.79525,random,not cereal,Yes,30,42,outline changed,FTW-1BGQ6N,21.31,85.3,96.3,wheat,
+97,36.3813,43.52189,random,cereal,No,0,39,compared,FTW-4OV8FN,5.67,3.9,65.7,doubtful cereal,Partly
+98,35.58544,44.47887,random,cereal,Yes,80,96,compared,FTW-BM2TB2,50.7,95.0,96.3,wheat,Yes
+99,36.78015,43.5605,random,,Not scored,7,62,not scored before,FTW-TBVDUS,0.26,3.4,100.0,doubtful cereal,
+100,36.22288,43.80558,random,cereal,Partly,16,78,compared,FTW-1COUTB,51.95,39.6,80.6,doubtful cereal,Partly
+101,35.51589,44.35329,random,cereal,Partly,7,75,outline changed,FTW-1E53I2,16.28,43.0,94.4,doubtful cereal,
+102,36.2828,43.5152,random,cereal,No,4,34,compared,FTW-Q94EF8,2.5,36.6,97.1,doubtful cereal,Partly
+103,36.27328,43.58451,random,cereal,Partly,11,85,compared,FTW-1V647R,120.81,45.4,92.9,doubtful cereal,Partly
+104,35.27323,44.33801,random,cereal,Yes,84,91,compared,FTW-TMOJ6V,62.55,78.6,91.9,wheat,Yes
+105,35.30032,45.2237,random,,Not scored,0,26,not scored before,FTW-91TWBZ,4.12,38.8,93.8,doubtful cereal,
+108,36.58802,43.50536,random,cereal,Yes,52,99,outline changed,FTW-MU0ZYS,25.08,72.2,98.8,wheat,
+109,35.34079,45.61483,random,cereal,Partly,40,67,compared,FTW-NT3UN5,37.67,51.4,79.0,wheat,Yes
+110,36.2536,43.54646,random,cereal,Partly,9,61,compared,FTW-1PDDX2,27.9,27.3,76.5,doubtful cereal,Partly
+111,35.63512,44.76839,random,,Not scored,9,28,not scored before,FTW-PEPK4Z,123.9,18.0,54.4,doubtful cereal,
+112,35.95577,44.25348,random,,Not scored,0,,not scored before,FTW-ZFLA0V,1.07,0.0,0.0,not cereal,
+115,36.05597,44.33298,random,cereal,Yes,70,97,outline changed,FTW-1E79N9,3.65,99.8,100.0,wheat,
+117,35.18335,43.87385,random,not cereal,Yes,7,31,compared,FTW-IAI62U,94.12,21.6,57.7,doubtful cereal,Yes
+118,36.27772,44.00085,random,,Not scored,7,73,outline changed,FTW-1187E3,2.85,17.7,97.8,doubtful cereal,
+121,35.37649,43.91018,random,not cereal,Yes,1,,compared,FTW-1JMS3Y,2.91,1.5,47.7,not cereal,Yes
+123,35.82691,43.91679,random,not cereal,Yes,6,,compared,FTW-14NGH6,1.81,7.5,51.8,doubtful cereal,Yes
+125,36.56572,42.60183,random,cereal,Partly,16,69,no reading (over cap),,673.67,,,over cap,
+126,35.41287,43.47357,random,cereal,Yes,65,75,outline changed,FTW-QYA1IG,25.67,52.0,80.4,wheat,
+128,35.17455,44.30073,random,,Not scored,1,,not scored before,FTW-RY4M21,12.27,2.8,6.9,not cereal,
+132,36.89945,42.73214,random,cereal,Yes,67,97,compared,FTW-K0MUXP,213.23,69.9,96.1,wheat,Yes
+133,35.18277,45.34475,random,not cereal,Yes,20,34,compared,FTW-9VW459,48.14,30.0,35.2,not cereal,Yes
+136,35.46039,44.47442,random,,Not scored,0,,no reading (no field under point),,,,,no field under point,
+137,36.588,42.62363,random,cereal,No,10,39,compared,FTW-17THFY,46.14,50.2,87.2,barley,Yes
+138,35.44957,44.24759,random,cereal,Yes,84,90,compared,FTW-1Y7YRD,39.52,84.7,90.1,wheat,Yes
+139,35.14876,43.98106,random,not cereal,Yes,0,,outline changed,FTW-1SA9H8,61.63,0.2,5.7,not cereal,
+143,37.18066,42.53371,random,cereal,Partly,16,51,outside Iraq,,,,,no field under point,
+144,35.27902,44.44347,random,cereal,Partly,11,100,compared,FTW-IYTE9A,1.19,93.1,100.0,wheat,Yes
+145,36.63606,43.43305,random,cereal,Yes,58,72,compared,FTW-1SCLBX,54.39,53.7,69.4,wheat,Yes
+146,35.61648,44.57759,random,,Not scored,1,19,no reading (no field under point),,,,,no field under point,
+147,36.03778,44.50128,random,cereal,Partly,21,65,no reading (no field under point),,,,,no field under point,
+149,37.05247,42.41198,random,cereal,Partly,5,53,compared,FTW-1TWR8V,236.18,23.6,84.5,doubtful cereal,Partly
+150,36.7678,43.65722,random,cereal,No,18,49,compared,FTW-ZOQO22,163.8,25.2,61.5,doubtful cereal,Partly
+151,36.66678,43.67191,random,cereal,Yes,82,99,compared,FTW-LEJKBX,17.11,87.2,99.9,wheat,Yes
+153,36.70802,43.74591,random,cereal,Yes,88,100,compared,FTW-190MON,4.76,97.8,100.0,wheat,Yes
+154,35.5809,44.12718,random,cereal,Yes,96,98,compared,FTW-T5Z6DF,89.44,98.4,100.0,wheat,Yes
+156,36.77835,42.20739,random,not cereal,Yes,0,,compared,FTW-1B7WWO,12.85,0.0,0.6,not cereal,Yes
+157,35.33068,45.64932,random,cereal,No,11,37,compared,FTW-1NWXBQ,19.57,54.4,98.3,wheat,Yes
+161,36.95748,42.62279,random,cereal,Partly,23,77,outline changed,FTW-1OV9NO,235.71,21.7,65.1,doubtful cereal,
+162,35.01492,44.50936,random,cereal,Yes,95,100,compared,FTW-MAYWWZ,2.37,98.4,100.0,wheat,Yes
+165,35.24475,44.09852,random,cereal,Yes,76,92,compared,FTW-S53KAJ,62.87,77.8,89.6,wheat,Yes
+166,35.33414,44.43992,random,cereal,Yes,57,90,compared,FTW-FKMV72,127.69,63.6,88.4,wheat,Yes
+168,35.80964,43.65498,random,cereal,Partly,0,64,outline changed,FTW-IJM783,11.61,32.1,90.1,doubtful cereal,
+169,36.10143,43.64761,random,cereal,Yes,53,89,compared,FTW-1SWWW5,87.03,57.3,89.3,wheat,Yes
+170,35.5385,45.01911,random,cereal,Yes,95,100,compared,FTW-G2GVWD,2.22,100.0,100.0,barley,Yes
+172,36.32866,43.82085,random,,Not scored,40,71,not scored before,FTW-1KQCWD,15.57,15.9,55.3,doubtful cereal,
+173,35.06416,43.85524,random,not cereal,Yes,28,45,outline changed,FTW-SBJEL0,64.33,70.7,85.7,wheat,
+174,35.08858,45.5342,random,,Not scored,2,29,no reading (no field under point),,,,,no field under point,
+176,36.71071,43.30002,random,cereal,No,4,46,compared,FTW-HQJAVD,8.28,22.7,80.2,doubtful cereal,Partly
+177,34.96673,44.47514,random,cereal,Yes,81,92,compared,FTW-MTXHR7,127.29,86.7,94.6,wheat,Yes
+178,36.56779,42.22136,random,cereal,No,0,27,outline changed,FTW-C8F710,6.8,7.9,51.7,doubtful cereal,
+180,35.1953,45.35176,random,cereal,Yes,90,99,compared,FTW-1CVNUG,5.29,93.0,99.5,wheat,Yes
+181,36.37137,43.86725,random,cereal,Partly,23,90,compared,FTW-1P61WE,133.06,43.6,92.2,doubtful cereal,Partly
+183,35.28392,43.77535,random,cereal,Yes,60,71,compared,FTW-1UMDWE,75.43,68.8,80.1,barley,Yes
+184,36.12142,44.34156,random,cereal,Partly,26,79,compared,FTW-19BJS6,3.0,37.2,82.8,doubtful cereal,Partly
+185,35.76914,43.92726,random,cereal,Partly,37,73,compared,FTW-KT9F0G,53.9,51.4,72.0,wheat,Yes
+186,35.16732,45.36505,random,cereal,No,0,39,compared,FTW-19ALWY,3.61,4.1,70.8,doubtful cereal,Partly
+188,36.10103,43.90493,late,cereal,Partly,39,81,compared,FTW-A08PC4,24.79,15.5,65.5,doubtful cereal,Partly
+189,36.57686,42.39791,late,cereal,Yes,93,100,outline changed,FTW-1VINU8,9.72,93.7,100.0,barley,
+190,36.74772,42.32912,late,cereal,Yes,67,97,compared,FTW-1FVUDO,34.57,91.9,99.4,wheat,Yes
+191,36.69566,42.68395,late,cereal,Partly,34,86,compared,FTW-GNWJG3,2.65,94.2,99.7,wheat,Yes
+192,36.56922,43.68215,late,cereal,Partly,3,64,compared,FTW-1XRHEW,7.32,20.7,96.8,doubtful cereal,Partly
+193,36.93017,42.12708,late,cereal,No,7,31,outside Iraq,,,,,no field under point,
+194,36.50351,42.77737,late,cereal,Partly,10,81,compared,FTW-1MW20I,0.93,20.2,81.7,doubtful cereal,Partly
+195,36.62964,42.54669,late,cereal,No,0,13,compared,FTW-6MWONZ,56.61,3.3,13.6,not cereal,No
+196,36.64963,42.3337,late,cereal,Yes,54,71,compared,FTW-1NB57M,9.12,71.4,76.9,wheat,Yes
+197,36.65951,42.16648,late,cereal,Partly,47,91,compared,FTW-TF1S89,425.27,85.6,97.6,wheat,Yes
+198,36.62735,43.56852,late,not cereal,Yes,0,,compared,FTW-10M9UG,30.9,0.0,1.3,not cereal,Yes
+199,36.58454,42.18166,late,cereal,Partly,0,63,compared,FTW-UI10LU,23.16,0.0,45.5,not cereal,No
+200,37.03006,42.44549,late,cereal,Partly,23,75,outline changed,FTW-Z9H9DW,103.34,28.3,89.3,doubtful cereal,
+201,37.0149,42.24593,late,,Not scored,10,37,outside Iraq,,,,,no field under point,
+202,36.9012,42.18247,late,,Not scored,0,,outside Iraq,FTW-KWTJ0N,1.06,0.0,62.7,doubtful cereal,
+203,36.80921,42.27935,late,cereal,Partly,22,70,compared,FTW-1IIB67,44.71,57.4,85.6,wheat,Yes
+204,36.96026,42.14896,late,,Not scored,1,24,outside Iraq,,,,,no field under point,
+205,36.62443,42.21633,late,cereal,Partly,5,65,compared,FTW-A1T996,10.07,13.7,58.1,doubtful cereal,Partly
+206,36.88018,42.10112,late,,Not scored,1,34,outside Iraq,,,,,no field under point,
+207,36.76416,42.15044,late,cereal,Partly,36,70,compared,FTW-155F6U,44.26,56.1,70.0,wheat,Yes
+208,36.97899,42.30576,late,cereal,No,0,0,compared,FTW-1VNNWA,7.66,0.0,0.0,not cereal,No
+209,36.8972,42.41082,late,cereal,No,3,34,compared,FTW-9UQV7R,14.54,12.0,59.7,doubtful cereal,Partly
+210,36.74781,42.35126,late,cereal,Yes,64,73,compared,FTW-S6E7GO,50.69,66.5,73.1,wheat,Yes
+211,36.74444,42.28191,late,cereal,Yes,81,99,compared,FTW-1MLOMR,12.97,95.4,99.2,wheat,Yes
