@@ -11,6 +11,7 @@
    - 2021 layers: winter cereals and temporary crops, read from the Terrascope WMTS.
    - Uses only tiles in the published `index.json`. Tiles that finished after publish are skipped and reported in the log.
    - Rules: top_crop, p50, p70_all, p70 (the default).
+   - In `compare_2021.json` the fields without a rule name (`wc26`, `wc_both`, `wc_f1`, `wc_ratio_2026_to_2021`, `wc_*_also_*`) are the **top_crop** rule; the default is in `wc26_p70` / `rule_p70`. Since `docs-2026.11.29-a` the file says so in its `read_me` field and the notebook prints both. Details for readers: `crops/DATA.md`.
 4. Run `tools/r2_upload.ipynb` (Colab): it copies `publish/2026/` from Drive to the R2 bucket `ifh-data`, served at `https://data.iraqfarmshealth.com/crops/2026/`. Run it once with `GO = False` to preview, then with `GO = True`; it ends with "ALL FILES MATCH". Do **not** upload the cells to the repo. The page `crops/index.html` + `crops/crop-layer.js` (iraqfarmshealth.com/crops/) and the app's debug crop layer stream the map from R2.
 
 ## Decision: "confident cereal" = wheat + barley ≥ 70% (2026-10-29)
@@ -28,13 +29,13 @@
   - kept in downloads
 - Statistics use `ha_cereal70`. WorldCereal's top-crop total is shown as a secondary line.
 - The Check tab and the difference map use rule p70 by default. A legend switch selects the top-crop map.
-- The speck filter removes only ~1%, because WorldCereal already smooths with a 5×5 majority vote. 0.1 ha is kept; a larger threshold would remove real smallholder plots, for example around Hilla.
+- The speck filter moves only ~1% of confident cereal to doubtful (nothing is deleted), because WorldCereal already smooths with a 5×5 majority vote. 0.1 ha is kept; a larger threshold would push real smallholder plots into doubtful, for example around Hilla.
 - The threshold may need revisiting visually (Erbil, Hilla) now that it is stricter.
 
 ## Runs and season (updated 12 Nov 2026)
 - **Main run** `iraq_winter2026`: WorldCereal's own crop calendar, so 206 of 218 tiles have the season 1 Dec 2025 – 31 May 2026 (data window Jun 2025 – May 2026); 12 tiles on the northern border and in the far east run to June–August. FAO/GEOGLAM puts Iraq's wheat end of season at 1 July, so the calendar cuts the season about a month early for late fields.
 - **Season pilot** `iraq_pilot_season_jun` (4 tiles, 1 Nov 2025 – 30 Jun 2026; results in `validation/season_pilot/`): the later season helped in the north (7 of 18 wrong fields became right) but did not pass the pre-agreed rule; the south was unchanged. Decision (2 Nov): re-run every tile centred at or north of 34.8°N with the later season. Published as `crops/2026p/`.
-- **North run** `iraq_winter2026_north` (`RUN_MODE = "north"`): 65 tiles (the 68 northern tiles minus the 3 northern pilot tiles), season 1 Nov 2025 – 30 Jun 2026, or later where WorldCereal's calendar ends later (8 tiles end 31 Jul or 31 Aug; `NORTH_SEASON_END = "later"`). Runs from 1 Dec 2026, when credits renew. 17 of these tiles were already finished by the main run and are re-run.
+- **North run** `iraq_winter2026_north` (`RUN_MODE = "north"`): 65 tiles (the 68 northern tiles minus the 3 northern pilot tiles), season 1 Nov 2025 – 30 Jun 2026, or later where WorldCereal's calendar ends later (8 tiles end 31 Jul or 31 Aug; `NORTH_SEASON_END = "later"`). Done 21 Nov 2026: 65 of 65 tiles, on November and CDSE research credits. 17 of these tiles had already been finished by the main run and were replaced.
 - **Publishing merges the runs**: north > pilot > main for each tile. `sources.json` records which run each tile came from.
 
 ## Status
@@ -86,13 +87,13 @@
 - Pixel codes (also in `index.json` → `codes`):
   - 0 = not cropland / not processed
   - 1 + WorldCereal class index (1 wheat, 2 barley … 24 no_crop)
-  - +100 where WorldCereal's own confidence is below 60%
+  - +100 "less sure": the winning class's probability is below 60%. A label only: there is no minimum probability, and every class keeps all its pixels.
   - +200 = doubtful cereal (wheat + barley probability below 70%, or a speck under 0.1 ha)
 - `overview.tif` (national, 76 m; nodata 0 and colour table since 8 Nov), `iraq_crops_10m.tif` (national, 10 m, one COG with the cells' own zoomed-out levels and colour table; made by `national_cog.py` in the publish notebook since 28 Nov, about 300 MB and 6 min; every tile written, empty ones too, because GeoLibre stops drawing at a tile stored as empty (sparse); main map only, `cog_10m` in `index.json`; left out of the publish zip), `iraq_crops.vrt` + `iraq_crops_ovr1..5.vrt`, `iraq_crops.qml` (labels written with `quoteattr`), `legend.csv`, `index.json`, `compare_2021.json`, `stats*.json/csv`, `boundaries.geojson`, `sources.json`.
 
 ## Statistics
 - Counted at native 10 m in UTM from each tile, masked to its own UTM zone, and summed by district (geoBoundaries gbOpen IRQ ADM2) → governorate → region.
-- Per class: `ha`, `ha_sure` and, for cereals, `ha_cereal70`.
+- Per class: `ha` (all tiers, doubtful included), `ha_sure` (code without +100/+200) and, for cereals, `ha_cereal70` (confident cereal: the figure to quote). Since `docs-2026.11.29-a`, `stats.json` explains its fields in `read_me`. Reader's guide: `crops/DATA.md`.
 - District → governorate: the ADM1 unit each district overlaps most, plus overrides for Baghdad's outer districts, Hindiya → Karbala, and Halabcha → Halabja.
 - Kurdistan Region = Duhok, Erbil, Sulaymaniyah, Halabja.
 

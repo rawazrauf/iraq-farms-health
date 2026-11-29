@@ -4,6 +4,8 @@ A stratified random accuracy assessment of the northern part of the Iraq Farms H
 
 **Status:** protocol written and sample drawn on 27 Nov 2026, **before any northern reference curve was fetched or labelled.** Nothing in sections 1–6 is to be changed after the curves come in; any later change is added as a dated note and reported both ways.
 
+> **Which figures to quote.** Only the amendment 2 figures below (also the third block of `expected_output.txt`, "amendment 2, the headline"). The first block of `expected_output.txt` (curve labels before the amendments: winter-crop area 5.47 Mha, producer's accuracy 0.30, and by map class doubtful 71%, other crop 77%, no crop 29%, not cropland 56%) counts spring grassland as crop. It is kept to show why the reference was amended, not as a result. The amended shares by map class are: confident cereal 76%, doubtful 44%, other crop 49%, no crop 5%, not cropland 6% (section 7). These figures cover the 68 northern tiles only; they are not national, and they do not add to the southern figures as a national total (the southern tiles finished after 7 Nov are not assessed). Codes and area fields of the map: [`../../crops/DATA.md`](../../crops/DATA.md).
+
 **Results (27 Nov 2026; second labeller's check added 28 Nov, section 8):** the curve labels alone could not separate rain-fed crops from the spring green-up of natural grassland, so the reference was amended twice after the key was opened (section 7). With winter crop counted only on farmed land (amendment 2; unclear points left out; 95% intervals):
 
 | Map product | Map area | User's accuracy (winter crop) | Producer's accuracy | Overall accuracy |

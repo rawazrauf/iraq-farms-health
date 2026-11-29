@@ -10,7 +10,7 @@ How the map's wheat and barley area compares with the official survey figures of
 - **Year = harvest year.** The 2025 report is the season sown in autumn 2024 and harvested in 2025. The map's 2025-26 season corresponds to a **2026** report, which was not yet published on 28 Nov 2026.
 
 ## What the survey covers
-- **Never the Kurdistan Region** (Duhok, Erbil, Sulaymaniyah, Halabja). The map has 0.55 Mha of confident cereal there that has no official counterpart.
+- **Not the Kurdistan Region** (Duhok, Erbil, Sulaymaniyah, Halabja): none of these reports includes it, so the map's 0.55 Mha of confident cereal there has no counterpart in them. The Region has official figures of its own: the Kurdistan Region Statistics Office (KRSO, KRG Ministry of Planning) publishes planted areas from the KRG Ministry of Agriculture and Water Resources, for example 4,409,376 donums of wheat (1.10 Mha) and 509,405 donums of barley in 2022-23 ([KRSO agriculture indicators](https://krso.gov.krd/en/indicator/agriculture/agriculture), read 29 Nov 2026), and earlier winter-crop surveys (2012-13, 2016-17). They are not in this folder yet and use their own boundaries (for example the Garmiyan administration).
 - **2016–2018 also leave out Nineveh, Salah ad-Din and Anbar** (and in 2016–2018 Hawija district of Kirkuk and some villages of Diyala), so their totals are not comparable with later years. **2019–2025 leave out "some villages"** in Nineveh, Kirkuk, Diyala, Anbar and Salah ad-Din (footnote to Table 1 of each report).
 - The governorate tables are labelled *private sector* (القطاع الخاص).
 - **Units:** the Iraqi donum, 2,500 m² (0.25 ha); production in tonnes. `compare_map.py` converts to hectares.
@@ -46,5 +46,6 @@ python compare_map.py --stats 2026/stats.json --compare compare_2021.json      #
 5. **Same season, 2021 (ESA WorldCereal 2021 against IHSA 2021):** ESA's map is closer to harvested than to planted area. In drought-hit Nineveh it found 0.22 Mha against 0.26 Mha harvested and 1.52 Mha planted. Elsewhere ESA is 0.9–2.8 times the harvested area, highest in Basra, Maysan, Kirkuk and Diyala. This is a check of the 2021 layer that the crop page's Check tab compares against, not of our map.
 
 ## Next
+- Add the Kurdistan Region's own series (KRSO / KRG Ministry of Agriculture) for the four Kurdistan governorates, with links and checksums as for IHSA.
 - Add the **2026 report** when IHSA publishes it: the first same-season comparison for the map. One line in `sources.csv`, then the two commands above.
 - Then compare by district where the survey's governorate and the map's differ (Kirkuk, Salah ad-Din, Nineveh, Diyala).

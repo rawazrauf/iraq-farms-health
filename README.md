@@ -54,10 +54,15 @@ For a full description of the data sources, the NDVI calculation, and the tool's
 
 ## Crop map and how it was checked
 
-The site also shows a 2025-26 winter-cereal map of Iraq (served from `https://data.iraqfarmshealth.com/crops/2026/`), made with the ESA WorldCereal models at 10 m resolution. Its accuracy has been checked against each location's own Sentinel-2 history:
+The site also shows a 2025-26 winter-cereal map of Iraq (served from `https://data.iraqfarmshealth.com/crops/2026/`), made with the ESA WorldCereal models at 10 m resolution. **Before quoting a number from it, read [`crops/DATA.md`](crops/DATA.md):** it explains the pixel codes, the three area figures each class has (`ha`, `ha_cereal70`, `ha_sure`), which one to quote, and the misreadings that have already happened.
+
+Its accuracy has been checked against each location's own Sentinel-2 history, for the "confident cereal" map (the default):
 
 - **Southern tiles (67 tiles, 10.5 Mha), stratified random sample of 575 points:** where the map says "confident cereal", a winter crop grew 96% of the time (95% CI 92–99%). The map catches 71% (65–77%) of the winter-crop area. Winter-crop area 1.91 Mha (1.75–2.06), against 1.41 Mha mapped.
-- **Northern tiles:** field checks showed rain-fed cereal is often under-counted. These tiles are being re-run with a later season and will then be assessed the same way.
+- **Northern tiles (68 tiles, 8.35 Mha), 570 points, provisional:** a winter crop grew on farmland 76% of the time (67–84%). The map catches 52% (47–57%). Winter crop on farmland 2.50 Mha (2.24–2.75), against 1.71 Mha mapped.
+- **Not yet assessed:** the southern tiles finished after 7 Nov 2026 (78 tiles in the publish of 27 Nov). The two assessed areas are not the whole country, so their estimates do not add up to a national total.
+
+Details, limits and the order in which things were done: [`validation/`](validation/README.md).
 
 **Crop colours.** The crop page's colours are based on the USDA NASS Cropland Data Layer, the US national crop map: barley magenta, rye and oats purple, cropland with no crop khaki. Wheat is a brighter gold than CDL's brown, which was hard to see over Iraq's dry soil, and the minor classes are muted greens so that wheat and barley stand out. Summer-crop labels stay one blue. The QGIS style (`iraq_crops.qml`) and `index.json` keep their earlier colours.
 
@@ -92,7 +97,7 @@ This repository is deployed via **GitHub Pages** with a custom domain.
 | `LICENSE` | MIT licence for the code. |
 | `README.md` | This file. |
 | `METHODOLOGY.md` | How the data is derived, and its limitations. |
-| `crops/` | The published crop map layers (map cells, statistics, boundaries). |
+| `crops/` | The crop page, its map code, the season pilot layer (`2026p/`) and [`DATA.md`](crops/DATA.md), the guide to the crop map's codes and numbers. The 2025-26 map itself is on R2. |
 | `tools/` | Notebooks that build and publish the crop map (WorldCereal on CDSE openEO). |
 | `validation/` | How the crop map was checked: method, data, scripts and results. |
 
@@ -102,9 +107,9 @@ The map library (MapLibre GL JS) and PMTiles are loaded from a public CDN (jsDel
 
 ## Data sources & credits
 
-- **Satellite imagery:** [Copernicus Sentinel-2](https://sentinel.esa.int/web/sentinel/missions/sentinel-2) (European Space Agency), accessed via [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/). Contains modified Copernicus Sentinel data 2024–2026.
+- **Satellite imagery (field readings and validation curves):** [Copernicus Sentinel-2](https://sentinel.esa.int/web/sentinel/missions/sentinel-2) (European Space Agency), accessed via [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/). Contains modified Copernicus Sentinel data 2024–2026. The crop map is not made from this copy; see the next lines.
 - **Field boundaries:** [Fields of the World](https://fieldsofthe.world/) (FTW).
-- **Crop map 2025-26:** [ESA WorldCereal](https://esa-worldcereal.org/) models, run on the [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/) (openEO).
+- **Crop map 2025-26:** [ESA WorldCereal](https://esa-worldcereal.org/) models (2.8.1), run on the [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/) (openEO); the models read Sentinel-2, Sentinel-1 and weather data through openEO there, not from Planetary Computer.
 - **Winter cereals 2021 (🌾 Crops):** [ESA WorldCereal 2021](https://esa-worldcereal.org/) products (CC BY 4.0), served by [VITO Terrascope](https://terrascope.be/).
 - **Rainfall:** [Open-Meteo](https://open-meteo.com/) historical weather API (CC BY 4.0), built on ECMWF's ERA5 / ERA5-Land reanalyses and IFS model. Generated using Copernicus Climate Change Service information.
 - **Surface water:** [JRC Global Surface Water](https://global-surface-water.appspot.com/) (EC Joint Research Centre / Google).
