@@ -41,7 +41,7 @@ The map (`gaps_map.png`) shows farmland inside a tile in green and farmland in n
 - The tile seams are not a significant source of gaps.
 - FTW at confidence ≥ 0.22 includes some land that isn't farmed, so 446 km² is an upper bound on the farmland missed.
 
-**Decision:** no extra tiles. The crop map's totals leave out up to 0.4% of FTW farmland nationally. In Al-Anbar that rises to 4.5%, and in Al-Basrah and Al-Muthanna to about 2%. Governorate figures for those three should be read with this in mind.
+**Decision (7 Nov):** no extra tiles. *(Revisited 1 Dec with the interactive check below: 19 top-up tiles.)* The crop map's totals leave out up to 0.4% of FTW farmland nationally. In Al-Anbar that rises to 4.5%, and in Al-Basrah and Al-Muthanna to about 2%. Governorate figures for those three should be read with this in mind.
 
 Since 8 Nov 2026 the crop page's governorate table marks these three with † and gives the shares in a note under the table (English, Arabic, Kurdish).
 
@@ -58,3 +58,19 @@ Since 8 Nov 2026 the crop page's governorate table marks these three with † an
 **Review and areas (1 Dec):** each gap row has ✓ needed / ✗ not needed; the last scan, the marks and the drawn areas are kept in the browser (localStorage, keys `ifhcov-*`), so a review can continue later. "Draw area" takes clicks on the map (click the first corner again or press Finish to close). "Download" saves `coverage_areas_<date>.geojson`: one polygon per area with its name, hectares, the 40 km run tiles it touches and any processed footprint it overlaps, plus the marks and the scan settings. That file is the input for any extra tiles.
 
 A tile is worth adding only for real cropland of about 2,000 ha or more (the planner's own threshold was 20 km² of FTW farmland).
+
+## Extra tiles (decision 1 Dec 2026)
+
+Rawaz reviewed the gap scan on the map (12 rows marked needed) and drew 10 areas around the farmland worth adding: [`review_areas_2026-12-01.geojson`](review_areas_2026-12-01.geojson) (the file the tool downloaded, with the marks and scan settings). About 410,600 ha of them lie outside the processed footprints (publish of 27 Nov plus the two pending tiles).
+
+The areas were drawn roughly, and a WorldCereal job is a rectangle, so they were turned into job rectangles by a fixed rule, per 40 km grid square and UTM zone:
+
+1. Take the drawn area minus every processed footprint.
+2. Take its UTM bounding box, add 1,000 m on each side (the planner's own buffer), round outwards to 10 m.
+3. Clip to the grid square. Pieces under 50 ha are dropped; pieces of two areas in one square share one rectangle.
+
+Result: [`extra_tiles_2026.geojson`](extra_tiles_2026.geojson), 19 tiles, 5,311 km², of which 219 km² lie inside existing footprints (dropped again at publishing). The rectangles cover about 30% more than the drawn areas: triangles (Areas 4 and 9) roughly double, and Areas 2 and 3 share the whole square `irq_37N_E0720_N3920_40k_x` (1,600 km²; one rectangle per area would save only ~200 km²). Rawaz looked at them over his areas on this map and approved them on 1 Dec. Shrinking each rectangle to the FTW or NDVI farmland inside the areas was offered and not chosen.
+
+Each tile keeps its grid square's name with `_x` (e.g. `irq_38N_E0240_N3920_40k_x`), so it can never be mistaken for a main-plan tile. Every feature carries its exact UTM extent (`epsg_utm`, `utm_extent_m`), the areas it serves, the drawn hectares outside the footprints and a season hint (the season itself is set in Colab: north season at or north of 34.8°N, WorldCereal's calendar south of it; 15 and 4 tiles). The file can be dropped into this map's **Plan** box to see the tiles dashed yellow.
+
+Run and publish: `RUN_MODE = "extra"` in `tools/worldcereal_iraq.ipynb`; `tools/worldcereal_publish.ipynb` lays the extra run under all other runs (see `tools/crop-layer-publishing.md`). The publish change was tested on synthetic runs with a known answer (hectares and cells matched to 0.1 ha; without an extra run the output is byte-identical to the previous script).

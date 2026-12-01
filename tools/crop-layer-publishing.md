@@ -36,7 +36,8 @@
 - **Main run** `iraq_winter2026`: WorldCereal's own crop calendar, so 206 of 218 tiles have the season 1 Dec 2025 – 31 May 2026 (data window Jun 2025 – May 2026); 12 tiles on the northern border and in the far east run to June–August. FAO/GEOGLAM puts Iraq's wheat end of season at 1 July, so the calendar cuts the season about a month early for late fields.
 - **Season pilot** `iraq_pilot_season_jun` (4 tiles, 1 Nov 2025 – 30 Jun 2026; results in `validation/season_pilot/`): the later season helped in the north (7 of 18 wrong fields became right) but did not pass the pre-agreed rule; the south was unchanged. Decision (2 Nov): re-run every tile centred at or north of 34.8°N with the later season. Published as `crops/2026p/`.
 - **North run** `iraq_winter2026_north` (`RUN_MODE = "north"`): 65 tiles (the 68 northern tiles minus the 3 northern pilot tiles), season 1 Nov 2025 – 30 Jun 2026, or later where WorldCereal's calendar ends later (8 tiles end 31 Jul or 31 Aug; `NORTH_SEASON_END = "later"`). Done 21 Nov 2026: 65 of 65 tiles, on November and CDSE research credits. 17 of these tiles had already been finished by the main run and were replaced.
-- **Publishing merges the runs**: north > pilot > main for each tile. `sources.json` records which run each tile came from.
+- **Extra run** `iraq_winter2026_extra` (`RUN_MODE = "extra"`, Dec 2026): 19 top-up tiles (names end `_x`) for farmland the coverage review found outside every planned tile (`validation/coverage/`). The rectangles are in `validation/coverage/extra_tiles_2026.geojson` (5,311 km², ~1,070 credits before correction); step 1 downloads that file. Tiles centred at or north of 34.8°N take the north run's season, the others WorldCereal's calendar.
+- **Publishing merges the runs**: north > pilot > main for each tile, then the extra run **under** all of them (`--extra`): an extra pixel inside any published main/north/pilot tile is dropped, in the cells and in the statistics (there clipped to that tile's UTM zone, the part the tile counts itself). Extra tiles add area only; no existing pixel changes, nothing is counted twice. `sources.json` records which run each tile came from (`"extra": true` for top-up tiles); the 2021 comparison reads extra tiles last for the same reason.
 
 ## Status
 - **Published 7 Nov 2026** (generated 12:54 UTC, repo commit `969b4aa` at 14:41 UTC, an id from before the 28 Nov history clean-up; the map assessed in `validation/accuracy_south_2026/`, kept as the release `crops-2026-assessed` with the zip attached): 87 of 218 tiles, 84 from the main run and 3 from the pilot. 67 cells, 178 MB.
@@ -108,7 +109,7 @@
 - The page loads `crop-layer.js?v=…`; bump `?v=` in `crops/index.html` whenever `crop-layer.js` changes.
 
 ## Pending
-- Southern main-run tiles still to run, then the north run from 1 Dec.
+- Southern main-run tiles still to run (Najaf, batch_08), then the extra run (`RUN_MODE = "extra"`, one batch).
 - Republish (north > pilot > main), rerun `worldcereal_compare_2021.ipynb`, then check: the crop page's "Season windows", a cell and the overview in GeoLibre and QGIS, a browser download, and summer-crop or tobacco-type labels on the shores of Mosul Dam, Dukan and Darbandikhan.
 - Northern field checks re-scored; northern accuracy assessment; then revisit the 70% rule.
 - Iraq Farms Health shows the 2025-26 layer to the public only after that, and only on Rawaz's go (debug-only until then).
