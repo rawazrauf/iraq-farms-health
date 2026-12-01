@@ -31,12 +31,19 @@ legend{font-weight:600;padding:0 4px}
 .tag{display:inline-block;font-size:11px;padding:0 5px;border-radius:4px;background:#e8e0c8}
 .tag.plan{background:#ffe680}
 #prog{height:6px;background:#e3e6df;border-radius:3px;overflow:hidden;margin:6px 0}#prog i{display:block;height:100%;width:0;background:#a8551b}
+.mk{font:12px/1 system-ui,sans-serif;padding:4px 6px;margin:2px 0 0 0;border:1px solid #9aa7a0;background:#fff;color:#13242e;border-radius:4px;cursor:pointer}
+.mk.on.yes{background:#1a7a30;border-color:#1a7a30;color:#fff}.mk.on.no{background:#8a8f8c;border-color:#8a8f8c;color:#fff}
+#gaps tr.yes td{background:#e3f3e3}#gaps tr.no td{color:#8a8f8c}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+#areas{list-style:none;padding:0;margin:6px 0}#areas li{display:flex;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid #e3e6df}
+#areas input{flex:1;min-width:0;font:inherit;padding:3px 5px}#areas .small{white-space:nowrap}
+#drawhint{display:none;position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#13242e;color:#fff;padding:6px 12px;border-radius:6px;font-size:13px;z-index:5;max-width:90%}
 .maplibregl-popup-content{font:12px/1.4 system-ui,sans-serif;max-width:260px}
 @media(max-width:700px){#map{inset:0 0 45% 0}#side{top:55%;width:100%;border-left:0;border-top:1px solid #cfd6d0}}
 </style>
 </head>
 <body>
-<div id="map"></div>
+<div id="map"></div><div id="drawhint">Click corners · click the first corner or press Finish to close · Esc cancels</div>
 <div id="side">
   <h1>Crop map coverage check</h1>
   <p class="small">Is any farmland outside the tiles the 2025-26 crop map processed? Background: EOxCloudless 2025. Click the map for the tile under a point.</p>
@@ -64,6 +71,13 @@ legend{font-weight:600;padding:0 4px}
     <div id="prog"><i></i></div>
     <p class="small" id="scaninfo"></p>
     <table id="gaps"></table>
+  </fieldset>
+  <fieldset><legend>Areas to process</legend>
+    <p class="small">Mark each gap ✓ needed or ✗ not needed in the list above. Then draw the needed farmland: press <b>Draw area</b>, click the corners on the map, and click the first corner again (or press Finish) to close it. Everything is kept in this browser. When done, <b>Download</b> and send the file to Claude.</p>
+    <div class="row"><button id="draw">Draw area</button><button class="ghost" id="undo" disabled>Undo corner</button><button class="ghost" id="finish" disabled>Finish</button><button class="ghost" id="cancel" disabled>Cancel</button></div>
+    <ul id="areas"></ul>
+    <div class="row"><button id="dl">Download areas + marks (.geojson)</button></div>
+    <p class="small" id="dlinfo"></p>
   </fieldset>
   <p class="small">Sources: processed footprints from <code>index.json</code> of the published map (data.iraqfarmshealth.com/crops/2026/); field outlines: Fields of the World, Iraq file (zoom 13 detail); NDVI: Copernicus Sentinel-2 L2A via Microsoft Planetary Computer (+1000 offset removed); WorldCereal 2021 temporary crops: ESA, via VITO Terrascope; picture: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> 2025 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025), CC BY-NC-SA 4.0. Method notes: <a href="https://github.com/rawazrauf/iraq-farms-health/tree/main/validation/coverage" target="_blank" rel="noopener">validation/coverage</a>.</p>
 </div>
@@ -97,6 +111,9 @@ const ndviPixels = async (z, x, y, signal) => {    // -> RGBA data of the grey N
   const c = new OffscreenCanvas(256, 256).getContext("2d", {willReadFrequently: true});
   c.drawImage(await createImageBitmap(await r.blob()), 0, 0); return c.getImageData(0, 0, 256, 256).data; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get: (k, d) => { try{ const v = localStorage.getItem("ifhcov-" + k); return v ? JSON.parse(v) : d; }catch{ return d; } },
+               set: (k, v) => { try{ localStorage.setItem("ifhcov-" + k, JSON.stringify(v)); }catch{} }};
+let MARKS = store.get("marks", {}), AREAS = store.get("areas", []), LAST = store.get("scan", null);
 const proj4 = (await import("https://cdn.jsdelivr.net/npm/proj4@2.12.1/+esm")).default;
 const utmDef = z => `+proj=utm +zone=${z} +datum=WGS84 +units=m +no_defs`;
 const tileSquare = name => {            // irq_38N_E0320_N3560_40k -> lon/lat ring of the full square
@@ -104,8 +121,9 @@ const tileSquare = name => {            // irq_38N_E0320_N3560_40k -> lon/lat ri
   const z = +m[1], e = +m[2]*1000, n = +m[3]*1000, s = +m[4]*1000, t = proj4(utmDef(z), "EPSG:4326");
   return [[e,n],[e+s,n],[e+s,n+s],[e,n+s],[e,n]].map(p => t.forward(p));
 };
+const TR = {};
 const tileNameAt = (lon, lat) => {
-  const z = Math.floor((lon + 180) / 6) + 1, [e, n] = proj4("EPSG:4326", utmDef(z)).forward([lon, lat]);
+  const z = Math.floor((lon + 180) / 6) + 1, [e, n] = (TR[z] = TR[z] || proj4("EPSG:4326", utmDef(z))).forward([lon, lat]);
   return `irq_${z}N_E${String(Math.floor(e/40000)*40).padStart(4,"0")}_N${String(Math.floor(n/40000)*40).padStart(4,"0")}_40k`;
 };
 const inRing = (pt, ring) => { let c = false; for(let i = 0, j = ring.length - 1; i < ring.length; j = i++){
@@ -172,10 +190,17 @@ map.on("load", () => {
   map.addLayer({id:"pend", type:"line", source:"pend", paint:{"line-color":"#ffd400", "line-width":2.2, "line-dasharray":[2, 1.5]}});
   map.addLayer({id:"gap", type:"circle", source:"gap", paint:{"circle-color":"#ff2a2a", "circle-opacity":0.75, "circle-stroke-color":"#fff",
     "circle-stroke-width":1, "circle-radius":["interpolate", ["linear"], ["sqrt", ["get", "ha"]], 10, 4, 160, 22]}});
+  map.addSource("areas", {type:"geojson", data: areasGeo()}); map.addSource("draft", {type:"geojson", data: fc([])});
+  map.addLayer({id:"areas-fill", type:"fill", source:"areas", paint:{"fill-color":"#ffd400", "fill-opacity":0.25}});
+  map.addLayer({id:"areas-line", type:"line", source:"areas", paint:{"line-color":"#ffd400", "line-width":2.5}});
+  map.addLayer({id:"draft-line", type:"line", source:"draft", paint:{"line-color":"#ffffff", "line-width":2, "line-dasharray":[2, 1]}});
+  map.addLayer({id:"draft-pt", type:"circle", source:"draft", filter:["==", ["geometry-type"], "Point"], paint:{"circle-radius":5, "circle-color":"#ffd400", "circle-stroke-color":"#13242e", "circle-stroke-width":1.5}});
+  if(LAST) showGaps(LAST);
   const vis = (cb, ids) => $(cb).addEventListener("change", e => ids.forEach(i => map.setLayoutProperty(i, "visibility", e.target.checked ? "visible" : "none")));
   vis("l-fp", ["fp", "fp-fill"]); vis("l-pend", ["pend"]); vis("l-ftw", ["ftw"]); vis("l-wc", ["wc"]); vis("l-ndvi", ["ndvi"]); vis("l-iraq", ["iraq"]); vis("l-gap", ["gap"]);
 });
 map.on("click", e => {
+  if(DRAW) return addCorner(e);
   const pt = [e.lngLat.lng, e.lngLat.lat];
   const inFp = FP.filter(f => inRing(pt, f.ring)).map(f => f.tile), inPend = PEND.filter(f => inRing(pt, f.ring));
   const name = tileNameAt(pt[0], pt[1]), lat = pt[1].toFixed(5), lon = pt[0].toFixed(5);
@@ -264,17 +289,80 @@ $("scan").addEventListener("click", async () => {
     $("scaninfo").textContent = `${done} / ${tiles.length} map tiles · ${Math.round((Date.now() - t0) / 1000)} s`; }, 500);
   await Promise.all(Array.from({length: W}, async () => { while(i < tiles.length){ const t = tiles[i++]; try{ await one(t); }catch(e){ errors++; } done++; } }));
   clearInterval(tick); $("prog").firstChild.style.width = "100%";
-  const list = Object.values(groups).map(g => ({name: g.name, ha: g.ha, f: g.f, v: g.v, w: g.w, lon: g.wx / g.ha, lat: g.wy / g.ha,
-      planned: PEND.some(p => p.tile === g.name)})).filter(g => g.ha >= 10).sort((a, b) => b.ha - a.ha);
-  map.getSource("gap").setData(fc(list.map(g => ({type: "Feature", properties: {ha: g.ha, name: g.name}, geometry: {type: "Point", coordinates: [g.lon, g.lat]}}))));
+  const list = Object.values(groups).map(g => ({name: g.name, ha: Math.round(g.ha), f: Math.round(g.f), v: Math.round(g.v), w: Math.round(g.w),
+      lon: +(g.wx / g.ha).toFixed(4), lat: +(g.wy / g.ha).toFixed(4), planned: PEND.some(p => p.tile === g.name)})).filter(g => g.ha >= 10).sort((a, b) => b.ha - a.ha);
   const src = ["FTW 2025" + (use24 ? " + 2024" : ""), useNdvi ? `NDVI ≥ ${THR.toFixed(2)}` : "", useWc ? "WorldCereal 2021" : ""].filter(Boolean).join(" or ");
-  $("scaninfo").textContent = `${src}: ${Math.round(totOut).toLocaleString()} ha outside the footprints, ${(100 * totOut / (totIn + totOut)).toFixed(2)}% of the farmland found; ${list.length} blocks of 10 ha or more.` + (errors ? ` ${errors} map tiles failed to load.` : "") + " Click a row to go there.";
-  const num = v => Math.round(v).toLocaleString();
-  $("gaps").innerHTML = `<tr><th>Would-be tile</th><th>ha, any</th><th>FTW</th>${useNdvi ? "<th>NDVI</th>" : ""}${useWc ? "<th>WC21</th>" : ""}</tr>` + list.map((g, k) =>
-    `<tr data-k="${k}"><td>${esc(g.name.replace(/^irq_/, "").replace(/_40k$/, ""))} ${g.planned ? '<span class="tag plan">in plan</span>' : ""}<br><span class="small">${g.lat.toFixed(3)}, ${g.lon.toFixed(3)}</span></td><td>${num(g.ha)}</td><td>${num(g.f)}</td>${useNdvi ? `<td>${num(g.v)}</td>` : ""}${useWc ? `<td>${num(g.w)}</td>` : ""}</tr>`).join("");
-  $("gaps").querySelectorAll("tr[data-k]").forEach(tr => tr.addEventListener("click", () => { const g = list[+tr.dataset.k]; map.flyTo({center: [g.lon, g.lat], zoom: 12}); }));
-  $("scan").disabled = false;
+  LAST = {when: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", publish: idx.generated_utc, src, useNdvi, useWc, list,
+          info: `${src}: ${Math.round(totOut).toLocaleString()} ha outside the footprints, ${(100 * totOut / (totIn + totOut)).toFixed(2)}% of the farmland found; ${list.length} blocks of 10 ha or more.` + (errors ? ` ${errors} map tiles failed to load.` : "")};
+  store.set("scan", LAST); showGaps(LAST); $("scan").disabled = false;
 });
+
+// ---------------------------------------------------------------- gap list with marks (kept in this browser)
+function showGaps(S){
+  const num = v => Math.round(v).toLocaleString(), list = S.list;
+  map.getSource("gap").setData(fc(list.map(g => ({type: "Feature", properties: {ha: g.ha, name: g.name}, geometry: {type: "Point", coordinates: [g.lon, g.lat]}}))));
+  const nYes = list.filter(g => MARKS[g.name] === "yes").length, nNo = list.filter(g => MARKS[g.name] === "no").length;
+  $("scaninfo").textContent = `${S.info} Scan of ${S.when}. Marked: ${nYes} needed, ${nNo} not needed, ${list.length - nYes - nNo} to look at. Click a row to go there.`;
+  $("gaps").innerHTML = `<tr><th>Would-be tile</th><th>ha, any</th><th>FTW</th>${S.useNdvi ? "<th>NDVI</th>" : ""}${S.useWc ? "<th>WC21</th>" : ""}</tr>` + list.map((g, k) => {
+    const m = MARKS[g.name] || "";
+    return `<tr data-k="${k}" class="${m}"><td>${esc(g.name.replace(/^irq_/, "").replace(/_40k$/, ""))} ${g.planned ? '<span class="tag plan">in plan</span>' : ""}<br><span class="small">${g.lat.toFixed(3)}, ${g.lon.toFixed(3)}</span><br>`
+      + `<button class="mk yes${m === "yes" ? " on" : ""}" data-m="yes">✓ needed</button> <button class="mk no${m === "no" ? " on" : ""}" data-m="no">✗ not needed</button></td>`
+      + `<td>${num(g.ha)}</td><td>${num(g.f)}</td>${S.useNdvi ? `<td>${num(g.v)}</td>` : ""}${S.useWc ? `<td>${num(g.w)}</td>` : ""}</tr>`; }).join("");
+  $("gaps").querySelectorAll("tr[data-k]").forEach(tr => tr.addEventListener("click", ev => {
+    const g = list[+tr.dataset.k], b = ev.target.closest("button.mk");
+    if(b){ MARKS[g.name] = MARKS[g.name] === b.dataset.m ? undefined : b.dataset.m; if(!MARKS[g.name]) delete MARKS[g.name]; store.set("marks", MARKS); showGaps(S); return; }
+    map.flyTo({center: [g.lon, g.lat], zoom: 12}); }));
+}
+
+// ---------------------------------------------------------------- drawing areas
+let DRAW = null;                                    // corners of the area being drawn, or null
+const R_EARTH = 6378137;
+const ringHa = ring => { let a = 0; for(let i = 0; i < ring.length - 1; i++){ const [x1, y1] = ring[i], [x2, y2] = ring[i + 1];
+  a += (x2 - x1) * Math.PI / 180 * (2 + Math.sin(y1 * Math.PI / 180) + Math.sin(y2 * Math.PI / 180)); } return Math.abs(a * R_EARTH * R_EARTH / 2) / 1e4; };
+const tilesOf = ring => {                           // 40 km run tiles the area touches (corners + a grid of ~2 km, at most 60 x 60, inside)
+  const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]), set = new Set(ring.map(p => tileNameAt(p[0], p[1])));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sx = Math.max(0.02, (x1 - x0) / 60), sy = Math.max(0.02, (y1 - y0) / 60);
+  for(let x = x0; x <= x1; x += sx) for(let y = y0; y <= y1; y += sy) if(inRing([x, y], ring)) set.add(tileNameAt(x, y));
+  return [...set].sort(); };
+function areasGeo(){ return fc(AREAS.map(a => ({type: "Feature", properties: {name: a.name}, geometry: {type: "Polygon", coordinates: [a.ring]}}))); }
+function drawDraft(){ const pts = DRAW || [];
+  map.getSource("draft").setData(fc([...pts.map(p => ({type: "Feature", properties: {}, geometry: {type: "Point", coordinates: p}})),
+    ...(pts.length > 1 ? [{type: "Feature", properties: {}, geometry: {type: "LineString", coordinates: pts}}] : [])]));
+  $("undo").disabled = !pts.length; $("finish").disabled = pts.length < 3; }
+function setDraw(on){ DRAW = on ? [] : null; $("draw").disabled = on; $("cancel").disabled = !on; $("drawhint").style.display = on ? "block" : "none";
+  map.getCanvas().style.cursor = on ? "crosshair" : ""; on ? map.doubleClickZoom.disable() : map.doubleClickZoom.enable(); drawDraft(); }
+function addCorner(e){
+  const p = [+e.lngLat.lng.toFixed(5), +e.lngLat.lat.toFixed(5)];
+  if(DRAW.length >= 3){ const a = map.project(DRAW[0]), b = map.project(p); if(Math.hypot(a.x - b.x, a.y - b.y) < 12) return finish(); }
+  DRAW.push(p); drawDraft(); }
+function finish(){ if(!DRAW || DRAW.length < 3) return; const ring = [...DRAW, DRAW[0]];
+  AREAS.push({name: `Area ${AREAS.length + 1}`, ring}); store.set("areas", AREAS); setDraw(false); showAreas(); }
+function showAreas(){
+  map.getSource("areas") && map.getSource("areas").setData(areasGeo());
+  $("areas").innerHTML = AREAS.map((a, k) => `<li data-k="${k}"><input value="${esc(a.name)}" aria-label="Area name"><span class="small">${Math.round(ringHa(a.ring)).toLocaleString()} ha</span>`
+    + `<button class="mk" data-a="go">Show</button><button class="mk" data-a="del">Delete</button></li>`).join("") || '<li class="small">No areas drawn yet.</li>';
+  $("areas").querySelectorAll("li[data-k]").forEach(li => { const a = AREAS[+li.dataset.k];
+    li.querySelector("input").addEventListener("change", e => { a.name = e.target.value.trim() || a.name; store.set("areas", AREAS); map.getSource("areas").setData(areasGeo()); });
+    li.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      if(b.dataset.a === "del"){ AREAS.splice(+li.dataset.k, 1); store.set("areas", AREAS); showAreas(); }
+      else { const xs = a.ring.map(p => p[0]), ys = a.ring.map(p => p[1]); map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], {padding: 60, maxZoom: 13}); } })); }); }
+$("draw").addEventListener("click", () => setDraw(true));
+$("cancel").addEventListener("click", () => setDraw(false));
+$("undo").addEventListener("click", () => { if(DRAW){ DRAW.pop(); drawDraft(); } });
+$("finish").addEventListener("click", finish);
+document.addEventListener("keydown", e => { if(e.key === "Escape" && DRAW) setDraw(false); });
+$("dl").addEventListener("click", () => {
+  const feats = AREAS.map(a => ({type: "Feature", properties: {name: a.name, ha: Math.round(ringHa(a.ring)), tiles: tilesOf(a.ring),
+    processed_in: [...new Set(FP.filter(f => a.ring.some(p => inRing(p, f.ring))).map(f => f.tile))]}, geometry: {type: "Polygon", coordinates: [a.ring]}}));
+  const marks = (LAST ? LAST.list : []).filter(g => MARKS[g.name]).map(g => ({tile: g.name, mark: MARKS[g.name], ha: g.ha, lat: g.lat, lon: g.lon}));
+  const out = {type: "FeatureCollection", features: feats, ifh_coverage: {made: new Date().toISOString(), publish: idx.generated_utc,
+    scan: LAST ? {when: LAST.when, src: LAST.src} : null, marks}};
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type: "application/geo+json"}));
+  a.download = `coverage_areas_${new Date().toISOString().slice(0, 10)}.geojson`; document.body.appendChild(a); a.click(); a.remove();
+  $("dlinfo").textContent = `Saved ${feats.length} area(s) and ${marks.length} mark(s). Put the file in Desktop/Claude and tell Claude.`;
+});
+map.on("load", showAreas);
 </script>
 </body>
 </html>
