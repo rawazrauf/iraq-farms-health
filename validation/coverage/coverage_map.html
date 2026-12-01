@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Crop map coverage check</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<style>
+/* Validation tool, not part of the app: is all of Iraq's farmland inside the crop map's processed tiles?
+   EOX 2025 picture, processed footprints, FTW field outlines and WorldCereal 2021 cropland; a gap scan
+   lists farmland outside every footprint, largest first. English only, not linked from the site. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#13242e}
+#map{position:absolute;inset:0 340px 0 0}
+#side{position:absolute;top:0;right:0;bottom:0;width:340px;overflow:auto;background:#fbfbf2;border-left:1px solid #cfd6d0;padding:12px 14px}
+h1{font-size:17px;margin:0 0 4px}
+p{margin:6px 0}
+.small{font-size:12px;color:#4b5b63}
+label{display:flex;gap:8px;align-items:center;margin:5px 0;cursor:pointer}
+.sw{width:18px;height:12px;flex:none;border-radius:2px}
+button{font:inherit;padding:7px 12px;border:1px solid #13242e;background:#13242e;color:#fff;border-radius:6px;cursor:pointer}
+button.ghost{background:#fff;color:#13242e}
+button:disabled{opacity:.5;cursor:default}
+fieldset{border:1px solid #cfd6d0;border-radius:8px;margin:10px 0;padding:6px 10px}
+legend{font-weight:600;padding:0 4px}
+#gaps{width:100%;border-collapse:collapse;font-size:12px}
+#gaps td,#gaps th{padding:4px 3px;border-bottom:1px solid #e3e6df;text-align:right;white-space:nowrap}
+#gaps td:first-child,#gaps th:first-child{text-align:left;white-space:normal}
+#gaps tr{cursor:pointer}#gaps tr:hover td{background:#eef4f0}
+.tag{display:inline-block;font-size:11px;padding:0 5px;border-radius:4px;background:#e8e0c8}
+.tag.plan{background:#ffe680}
+#prog{height:6px;background:#e3e6df;border-radius:3px;overflow:hidden;margin:6px 0}#prog i{display:block;height:100%;width:0;background:#a8551b}
+.maplibregl-popup-content{font:12px/1.4 system-ui,sans-serif;max-width:260px}
+@media(max-width:700px){#map{inset:0 0 45% 0}#side{top:55%;width:100%;border-left:0;border-top:1px solid #cfd6d0}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="side">
+  <h1>Crop map coverage check</h1>
+  <p class="small">Is any farmland outside the tiles the 2025-26 crop map processed? Background: EOxCloudless 2025. Click the map for the tile under a point.</p>
+  <fieldset><legend>Layers</legend>
+    <label><input type="checkbox" id="l-fp" checked><span class="sw" style="border:2px solid #00e5ff"></span><span>Processed footprints (<span id="nfp">…</span>)</span></label>
+    <label><input type="checkbox" id="l-pend" checked><span class="sw" style="border:2px dashed #ffd400"></span>Planned, not yet published</label>
+    <label><input type="checkbox" id="l-ftw" checked><span class="sw" style="border:2px solid #ff2ad4"></span>FTW 2025 fields (zoom 9+)</label>
+    <label><input type="checkbox" id="l-ndvi" checked><span class="sw" style="background:linear-gradient(90deg,#b8e186,#1a7a30)"></span><span>Green in Mar–Apr 2026 (peak NDVI ≥ <span class="thr">0.50</span>)</span></label>
+    <label><input type="checkbox" id="l-wc"><span class="sw" style="background:#ff7a00"></span>WorldCereal 2021 cropland</label>
+    <label><input type="checkbox" id="l-iraq" checked><span class="sw" style="border:2px solid #fff;background:#555"></span>Governorates</label>
+    <label><input type="checkbox" id="l-gap" checked><span class="sw" style="background:#ff2a2a;border-radius:9px"></span>Gaps found by the scan</label>
+  </fieldset>
+  <fieldset><legend>Plan (optional)</legend>
+    <p class="small">Drop in <b>plan/grid_all.geojson</b> from the run folder in Drive (iraq_winter2026). Planned tiles that are not in the publish are shown dashed yellow, and the scan marks gaps inside them as “in plan”.</p>
+    <input type="file" id="planfile" accept=".geojson,.json">
+    <p class="small" id="planinfo"></p>
+  </fieldset>
+  <fieldset><legend>Gap scan</legend>
+    <p class="small">Scans all of Iraq at about 60 m (web-map zoom 11): field area inside Iraq, outside every processed footprint and the yellow tiles, where the crop map itself has no code. Grouped by the 40 km tile it would belong to. The NDVI source is the highest NDVI of Sentinel-2 scenes from 1 Mar to 30 Apr 2026 with ≤ 20% cloud: anything green this spring, crops or not (spring grass in the north, marsh reeds), so look at each block.</p>
+    <label><input type="checkbox" id="sndvi" checked>Green in Mar–Apr 2026 (Sentinel-2 peak NDVI)</label>
+    <label>NDVI threshold <input type="number" id="thr" value="0.50" min="0.2" max="0.9" step="0.05" style="width:70px;font:inherit"></label>
+    <label><input type="checkbox" id="s24">Also FTW 2024</label>
+    <label><input type="checkbox" id="swc">Also WorldCereal 2021 (slower, ~10 min)</label>
+    <button id="scan">Find gaps</button>
+    <div id="prog"><i></i></div>
+    <p class="small" id="scaninfo"></p>
+    <table id="gaps"></table>
+  </fieldset>
+  <p class="small">Sources: processed footprints from <code>index.json</code> of the published map (data.iraqfarmshealth.com/crops/2026/); field outlines: Fields of the World, Iraq file (zoom 13 detail); NDVI: Copernicus Sentinel-2 L2A via Microsoft Planetary Computer (+1000 offset removed); WorldCereal 2021 temporary crops: ESA, via VITO Terrascope; picture: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> 2025 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025), CC BY-NC-SA 4.0. Method notes: <a href="https://github.com/rawazrauf/iraq-farms-health/tree/main/validation/coverage" target="_blank" rel="noopener">validation/coverage</a>.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pmtiles@4.4.1/dist/pmtiles.js"></script>
+<script type="module">
+const DATA = "https://data.iraqfarmshealth.com/crops/2026/";
+const FTW_URL = "https://tiles.iraqfarmshealth.com/fields/Iraq.pmtiles";
+// Planned tiles known to be missing from the publish (1 Dec 2026): re-downloaded / running.
+const PENDING = {"irq_38N_E0320_N3560_40k": "finished, re-downloaded 1 Dec, not yet published",
+                 "irq_38N_E0400_N3520_40k": "Najaf, running 1 Dec"};
+const PC = "https://planetarycomputer.microsoft.com/api/data/v1";
+// Peak greenness of spring 2026: Sentinel-2 L2A scenes 1 Mar - 30 Apr 2026, cloud <= 20%, highest NDVI per pixel.
+// PC serves bands with ESA's +1000 offset (METHODOLOGY / validation/ndvi_offset): NDVI = (B08-B04)/(B08+B04-2000);
+// -1999 keeps the denominator off zero. (PC's tile renderer rejects the app's where() form.)
+const NDVI_E = "(B08_b1-B04_b1)/(B08_b1+B04_b1-1999)";
+const $ = id => document.getElementById(id);
+let THR = 0.5;
+const pcFetch = async (url, signal) => { for(const ms of [0, 800, 2000, 5000]){ if(ms) await new Promise(r => setTimeout(r, ms));
+  try{ const r = await fetch(url, {signal}); if(r.ok) return r; if(r.status === 204 || r.status === 404) return null; }catch(e){ if(e.name === "AbortError") throw e; } } return null; };
+let SID = null;
+const sidReady = fetch(PC + "/mosaic/register", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({
+  collections: ["sentinel-2-l2a"], filter_lang: "cql2-json", filter: {op: "and", args: [
+    {op: "anyinteracts", args: [{property: "datetime"}, {interval: ["2026-03-01T00:00:00Z", "2026-04-30T23:59:59Z"]}]},
+    {op: "<=", args: [{property: "eo:cloud_cover"}, 20]}]}, sortby: [{field: "eo:cloud_cover", direction: "asc"}]})})
+  .then(r => r.json()).then(j => SID = j.searchid).catch(() => null);
+const ndviTile = (z, x, y) => `${PC}/mosaic/${SID}/tiles/WebMercatorQuad/${z}/${x}/${y}.png?collection=sentinel-2-l2a&assets=B08&assets=B04`
+  + `&expression=${encodeURIComponent(NDVI_E)}&rescale=0,1&pixel_selection=highest`;
+const ndviPixels = async (z, x, y, signal) => {    // -> RGBA data of the grey NDVI tile (grey = NDVI x 255), or null
+  await sidReady; if(!SID) return null; const r = await pcFetch(ndviTile(z, x, y), signal); if(!r) return null;
+  const c = new OffscreenCanvas(256, 256).getContext("2d", {willReadFrequently: true});
+  c.drawImage(await createImageBitmap(await r.blob()), 0, 0); return c.getImageData(0, 0, 256, 256).data; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const proj4 = (await import("https://cdn.jsdelivr.net/npm/proj4@2.12.1/+esm")).default;
+const utmDef = z => `+proj=utm +zone=${z} +datum=WGS84 +units=m +no_defs`;
+const tileSquare = name => {            // irq_38N_E0320_N3560_40k -> lon/lat ring of the full square
+  const m = name.match(/_(\d+)N_E(\d+)_N(\d+)_(\d+)k$/); if(!m) return null;
+  const z = +m[1], e = +m[2]*1000, n = +m[3]*1000, s = +m[4]*1000, t = proj4(utmDef(z), "EPSG:4326");
+  return [[e,n],[e+s,n],[e+s,n+s],[e,n+s],[e,n]].map(p => t.forward(p));
+};
+const tileNameAt = (lon, lat) => {
+  const z = Math.floor((lon + 180) / 6) + 1, [e, n] = proj4("EPSG:4326", utmDef(z)).forward([lon, lat]);
+  return `irq_${z}N_E${String(Math.floor(e/40000)*40).padStart(4,"0")}_N${String(Math.floor(n/40000)*40).padStart(4,"0")}_40k`;
+};
+const inRing = (pt, ring) => { let c = false; for(let i = 0, j = ring.length - 1; i < ring.length; j = i++){
+  const [xi, yi] = ring[i], [xj, yj] = ring[j];
+  if((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
+const ringsOf = g => g.type === "Polygon" ? [g.coordinates[0]] : g.type === "MultiPolygon" ? g.coordinates.map(p => p[0]) : [];
+
+// ---------------------------------------------------------------- data
+const [idx, bnd] = await Promise.all([fetch(DATA + "index.json", {cache:"no-cache"}).then(r => r.json()),
+                                      fetch(DATA + "boundaries.geojson").then(r => r.json())]);
+const FP = idx.processed.map(p => ({tile: p.tile, run: p.run, ring: p.ring}));
+const processedNames = new Set(FP.map(f => f.tile));
+$("nfp").textContent = `${FP.length} of ${idx.tiles_planned} tiles, publish ${idx.generated_utc} UTC`;
+let PEND = Object.entries(PENDING).filter(([t]) => !processedNames.has(t)).map(([tile, note]) => ({tile, note, ring: tileSquare(tile)}));
+const fc = arr => ({type:"FeatureCollection", features: arr});
+const fpGeo = () => fc(FP.map(f => ({type:"Feature", properties:{tile:f.tile, run:f.run}, geometry:{type:"Polygon", coordinates:[f.ring]}})));
+const pendGeo = () => fc(PEND.map(f => ({type:"Feature", properties:{tile:f.tile, note:f.note}, geometry:{type:"Polygon", coordinates:[f.ring]}})));
+
+// ---------------------------------------------------------------- map
+const pm = new pmtiles.Protocol(); maplibregl.addProtocol("pmtiles", pm.tile);
+maplibregl.addProtocol("ndvi", async (params, ac) => {      // ndvi://z/x/y -> green where peak NDVI >= THR, clear elsewhere
+  const [z, x, y] = params.url.replace("ndvi://", "").split("?")[0].split("/").map(Number);
+  const d = await ndviPixels(z, x, y, ac.signal), c = new OffscreenCanvas(256, 256), g = c.getContext("2d"), img = g.createImageData(256, 256);
+  if(d) for(let i = 0; i < d.length; i += 4){ const v = d[i] / 255; if(!d[i + 3] || v < THR) continue;
+    const t = Math.min(1, (v - THR) / 0.35); img.data[i] = 184 - 158 * t; img.data[i + 1] = 225 - 103 * t; img.data[i + 2] = 134 - 86 * t; img.data[i + 3] = 215; }
+  g.putImageData(img, 0, 0); return {data: await (await c.convertToBlob({type: "image/png"})).arrayBuffer()};
+});
+maplibregl.addProtocol("eoxretry", async (params, ac) => {      // same retries as the app (build 17-c)
+  const url = params.url.replace(/^eoxretry:\/\//, "https://"); let last;
+  for(const [i, ms] of [0, 600, 1500, 3500].entries()){
+    if(ms) await new Promise(r => setTimeout(r, ms));
+    try{ const r = await fetch(url, {signal: ac.signal, cache: i ? "reload" : "default"});
+         if(r.ok) return {data: await r.arrayBuffer()}; last = new Error("EOX " + r.status); }
+    catch(e){ if(e.name === "AbortError") throw e; last = e; }
+  } throw last;
+});
+const wcUrl = "https://wmts.terrascope.be/wmts?service=WMTS&request=GetTile&version=1.0.0"
+  + "&layer=esa-worldcereal-temporarycrops-10m-2021-v1_classification&style=default&format=image%2Fpng&tilematrixset=EPSG:3857"
+  + "&TileMatrix={z}&TileRow={y}&TileCol={x}&TIME=2021-01-01&name=classification&assets=classification&nodata=255"
+  + "&colormap=" + encodeURIComponent(JSON.stringify({"100": "#ff7a00"}));
+const q = new URLSearchParams(location.search);
+const map = new maplibregl.Map({container:"map", hash:false, maxZoom:16, minZoom:4, attributionControl:{compact:true},
+  center:[+q.get("lon") || 43.7, +q.get("lat") || 33.2], zoom:+q.get("z") || 5.6,
+  style:{version:8, sources:{
+    eox:{type:"raster", tiles:["eoxretry://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg"], tileSize:256, maxzoom:14,
+         attribution:'EOxCloudless 2025 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025), CC BY-NC-SA 4.0'},
+    ndvi:{type:"raster", tiles:["ndvi://{z}/{x}/{y}"], tileSize:256, minzoom:7, maxzoom:14, attribution:"Sentinel-2 NDVI Mar–Apr 2026 (Planetary Computer)"},
+    wc:{type:"raster", tiles:[wcUrl], tileSize:256, maxzoom:13, attribution:"ESA WorldCereal 2021 (VITO Terrascope)"},
+    ftw:{type:"vector", url:"pmtiles://" + FTW_URL, attribution:"Fields of the World"},
+    iraq:{type:"geojson", data:bnd}, fp:{type:"geojson", data:fpGeo()}, pend:{type:"geojson", data:pendGeo()},
+    gap:{type:"geojson", data:fc([])}},
+  layers:[{id:"eox", type:"raster", source:"eox"}]}});
+map.addControl(new maplibregl.NavigationControl(), "top-left");
+$("thr").addEventListener("change", () => { const v = parseFloat($("thr").value); if(!(v > 0 && v < 1)) return; THR = v;
+  document.querySelectorAll(".thr").forEach(e => e.textContent = v.toFixed(2));
+  const src = map.getSource("ndvi"); if(src) src.setTiles(["ndvi://{z}/{x}/{y}?t=" + v]); });
+map.on("load", () => {
+  map.addLayer({id:"wc", type:"raster", source:"wc", paint:{"raster-opacity":0.75}, layout:{visibility:"none"}});
+  map.addLayer({id:"ndvi", type:"raster", source:"ndvi", paint:{"raster-opacity":0.85}});
+  map.addLayer({id:"iraq", type:"line", source:"iraq", paint:{"line-color":"#fff", "line-width":1, "line-opacity":0.7}});
+  map.addLayer({id:"ftw", type:"line", source:"ftw", "source-layer":"2025", minzoom:9, paint:{"line-color":"#ff2ad4", "line-width":1}});
+  map.addLayer({id:"fp-fill", type:"fill", source:"fp", paint:{"fill-color":"#00e5ff", "fill-opacity":0.06}});
+  map.addLayer({id:"fp", type:"line", source:"fp", paint:{"line-color":"#00e5ff", "line-width":1.6}});
+  map.addLayer({id:"pend", type:"line", source:"pend", paint:{"line-color":"#ffd400", "line-width":2.2, "line-dasharray":[2, 1.5]}});
+  map.addLayer({id:"gap", type:"circle", source:"gap", paint:{"circle-color":"#ff2a2a", "circle-opacity":0.75, "circle-stroke-color":"#fff",
+    "circle-stroke-width":1, "circle-radius":["interpolate", ["linear"], ["sqrt", ["get", "ha"]], 10, 4, 160, 22]}});
+  const vis = (cb, ids) => $(cb).addEventListener("change", e => ids.forEach(i => map.setLayoutProperty(i, "visibility", e.target.checked ? "visible" : "none")));
+  vis("l-fp", ["fp", "fp-fill"]); vis("l-pend", ["pend"]); vis("l-ftw", ["ftw"]); vis("l-wc", ["wc"]); vis("l-ndvi", ["ndvi"]); vis("l-iraq", ["iraq"]); vis("l-gap", ["gap"]);
+});
+map.on("click", e => {
+  const pt = [e.lngLat.lng, e.lngLat.lat];
+  const inFp = FP.filter(f => inRing(pt, f.ring)).map(f => f.tile), inPend = PEND.filter(f => inRing(pt, f.ring));
+  const name = tileNameAt(pt[0], pt[1]), lat = pt[1].toFixed(5), lon = pt[0].toFixed(5);
+  const status = inFp.length ? "Processed: " + inFp.map(esc).join(", ")
+    : inPend.length ? "Planned, not yet published: " + esc(inPend[0].tile) + " (" + esc(inPend[0].note) + ")"
+    : "<b>Outside every processed footprint.</b> Would be tile " + esc(name);
+  new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`${status}<br>${lat}, ${lon}<br>
+    <a href="/?debug=1&lang=en&lat=${lat}&lon=${lon}&z=14" target="_blank">App (debug)</a> ·
+    <a href="/crops/?lat=${lat}&lon=${lon}&z=12" target="_blank">Crop page</a> ·
+    <a href="https://www.google.com/maps/@${lat},${lon},2000m/data=!3m1!1e3" target="_blank" rel="noopener">Google</a>`).addTo(map);
+});
+
+// ---------------------------------------------------------------- plan file (optional)
+$("planfile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const gj = JSON.parse(await f.text()); let n = 0, missing = [];
+    for(const ft of gj.features || []){
+      const t = ft.properties && ft.properties.tile_name; if(!t) continue; n++;
+      if(processedNames.has(t) || PEND.some(p => p.tile === t)) continue;
+      for(const ring of ringsOf(ft.geometry)) missing.push({tile:t, note:"planned, not in the publish", ring});
+    }
+    PEND = PEND.concat(missing); map.getSource("pend").setData(pendGeo());
+    $("planinfo").textContent = `${n} planned tiles in the file; ${new Set(missing.map(m => m.tile)).size} more not in the publish (dashed yellow).`;
+  }catch(err){ $("planinfo").textContent = "Could not read that file: " + err.message; }
+});
+
+// ---------------------------------------------------------------- gap scan
+$("scan").addEventListener("click", async () => {
+  $("scan").disabled = true; $("gaps").innerHTML = ""; $("scaninfo").textContent = "Loading libraries…";
+  const [{VectorTile}, PbfMod, GT] = await Promise.all([import("https://cdn.jsdelivr.net/npm/@mapbox/vector-tile@2.0.3/+esm"),
+    import("https://cdn.jsdelivr.net/npm/pbf@4.0.1/+esm"), import("https://cdn.jsdelivr.net/npm/geotiff@2.1.3/+esm")]);
+  const Pbf = PbfMod.default, use24 = $("s24").checked, useWc = $("swc").checked, useNdvi = $("sndvi").checked;
+  const ftw = new pmtiles.PMTiles(FTW_URL);
+  const ov = await (await GT.fromUrl(DATA + "overview.tif")).getImage();
+  const Z = 11, N = 2 ** Z, R = 20037508.342789244, RES = 2 * R / N / 256;
+  const bb = ov.getBoundingBox(), ox = Math.round((bb[0] + R) / RES), oy = Math.round((R - bb[3]) / RES), OW = ov.getWidth(), OH = ov.getHeight();
+  const lx = l => (l + 180) / 360 * N * 256, ly = a => { const s = Math.sin(a * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * N * 256; };
+  const x2lon = x => x / (N * 256) * 360 - 180, y2lat = y => 180 / Math.PI * Math.atan(Math.sinh(Math.PI - 2 * Math.PI * y / (N * 256)));
+  const iraqRings = bnd.features.flatMap(f => f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates);
+  const cover = FP.map(f => [f.ring]).concat(PEND.map(f => [f.ring]));
+  const ctx = () => new OffscreenCanvas(256, 256).getContext("2d", {willReadFrequently: true});
+  const draw = (c, polys, tx, ty) => { c.clearRect(0, 0, 256, 256); c.fillStyle = "#fff"; c.beginPath();
+    for(const poly of polys) for(const ring of poly){ ring.forEach((p, i) => { const X = lx(p[0]) - tx * 256, Y = ly(p[1]) - ty * 256; i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.closePath(); }
+    c.fill("evenodd"); return c.getImageData(0, 0, 256, 256).data; };
+  const wcTile = (x, y) => wcUrl.replace("{z}", Z).replace("{x}", x).replace("{y}", y);
+  const x0 = Math.floor(lx(38.79) / 256), x1 = Math.floor(lx(48.62) / 256), y0 = Math.floor(ly(37.39) / 256), y1 = Math.floor(ly(29.05) / 256);
+  const tiles = []; for(let x = x0; x <= x1; x++) for(let y = y0; y <= y1; y++) tiles.push([x, y]);
+  const groups = {}; let done = 0, totIn = 0, totOut = 0, errors = 0; const t0 = Date.now();
+  async function one([x, y]){
+    const ci = ctx(), iraq = draw(ci, iraqRings, x, y); let any = false; for(let i = 3; i < iraq.length; i += 4) if(iraq[i]){ any = true; break; }
+    if(!any) return;
+    const fp = draw(ctx(), cover, x, y), cf = ctx(), layers = {};
+    const r = await ftw.getZxy(Z, x, y);
+    if(r && r.data){ const vt = new VectorTile(new Pbf(new Uint8Array(r.data)));
+      for(const ln of use24 ? ["2025", "2024"] : ["2025"]){ const L = vt.layers[ln]; if(!L) continue; cf.clearRect(0, 0, 256, 256); cf.fillStyle = "#fff"; cf.beginPath();
+        const k = 256 / L.extent; for(let i = 0; i < L.length; i++) for(const ring of L.feature(i).loadGeometry()){ ring.forEach((p, j) => j ? cf.lineTo(p.x * k, p.y * k) : cf.moveTo(p.x * k, p.y * k)); cf.closePath(); }
+        cf.fill("evenodd"); layers[ln] = cf.getImageData(0, 0, 256, 256).data; } }
+    if(useWc){ for(let a = 0; a < 3; a++){ try{ const resp = await fetch(wcTile(x, y)); if(resp.status !== 200) break;
+      const c = ctx(); c.drawImage(await createImageBitmap(await resp.blob()), 0, 0); layers.wc = c.getImageData(0, 0, 256, 256).data; break; }catch(e){ if(a === 2) errors++; } } }
+    if(useNdvi){ const d = await ndviPixels(Z, x, y); if(d) layers.ndvi = d; }
+    if(!Object.keys(layers).length) return;
+    let code = null; const px0 = x * 256 - ox, py0 = y * 256 - oy;
+    if(px0 + 256 > 0 && py0 + 256 > 0 && px0 < OW && py0 < OH){
+      const wx0 = Math.max(0, px0), wy0 = Math.max(0, py0), wx1 = Math.min(OW, px0 + 256), wy1 = Math.min(OH, py0 + 256);
+      const ras = (await ov.readRasters({window: [wx0, wy0, wx1, wy1]}))[0]; code = new Uint8Array(65536); const ww = wx1 - wx0;
+      for(let yy = wy0; yy < wy1; yy++) for(let xx = wx0; xx < wx1; xx++) code[(yy - py0) * 256 + (xx - px0)] = ras[(yy - wy0) * ww + (xx - wx0)]; }
+    const pxha = (RES * Math.cos(y2lat(y * 256 + 128) * Math.PI / 180)) ** 2 / 1e4;
+    let n = 0, sx = 0, sy = 0, nN = 0, nF = 0, nW = 0;
+    for(let p = 0; p < 65536; p++){ const i = p * 4 + 3; if(!iraq[i]) continue;
+      const hit = {}; let farm = false;
+      for(const k in layers){ const L = layers[k];
+        const on = k === "ndvi" ? (L[i] && L[i - 3] / 255 >= THR) : k === "wc" ? (L[i] && L[i - 3] > 128) : L[i] > 0;
+        if(on){ hit[k] = 1; farm = true; } }
+      if(!farm) continue;
+      if(fp[i] || (code && code[p])){ totIn += pxha; continue; }
+      totOut += pxha; n++; sx += p % 256; sy += p >> 8;
+      if(hit.ndvi) nN++; if(hit["2025"] || hit["2024"]) nF++; if(hit.wc) nW++; }
+    if(!n) return;
+    const lon = x2lon(x * 256 + sx / n), lat = y2lat(y * 256 + sy / n), name = tileNameAt(lon, lat);
+    const g = groups[name] = groups[name] || {name, ha: 0, wx: 0, wy: 0, f: 0, v: 0, w: 0};
+    g.ha += n * pxha; g.wx += lon * n * pxha; g.wy += lat * n * pxha; g.f += nF * pxha; g.v += nN * pxha; g.w += nW * pxha;
+  }
+  let i = 0; const W = useWc || useNdvi ? 8 : 12;
+  const tick = setInterval(() => { $("prog").firstChild.style.width = (100 * done / tiles.length) + "%";
+    $("scaninfo").textContent = `${done} / ${tiles.length} map tiles · ${Math.round((Date.now() - t0) / 1000)} s`; }, 500);
+  await Promise.all(Array.from({length: W}, async () => { while(i < tiles.length){ const t = tiles[i++]; try{ await one(t); }catch(e){ errors++; } done++; } }));
+  clearInterval(tick); $("prog").firstChild.style.width = "100%";
+  const list = Object.values(groups).map(g => ({name: g.name, ha: g.ha, f: g.f, v: g.v, w: g.w, lon: g.wx / g.ha, lat: g.wy / g.ha,
+      planned: PEND.some(p => p.tile === g.name)})).filter(g => g.ha >= 10).sort((a, b) => b.ha - a.ha);
+  map.getSource("gap").setData(fc(list.map(g => ({type: "Feature", properties: {ha: g.ha, name: g.name}, geometry: {type: "Point", coordinates: [g.lon, g.lat]}}))));
+  const src = ["FTW 2025" + (use24 ? " + 2024" : ""), useNdvi ? `NDVI ≥ ${THR.toFixed(2)}` : "", useWc ? "WorldCereal 2021" : ""].filter(Boolean).join(" or ");
+  $("scaninfo").textContent = `${src}: ${Math.round(totOut).toLocaleString()} ha outside the footprints, ${(100 * totOut / (totIn + totOut)).toFixed(2)}% of the farmland found; ${list.length} blocks of 10 ha or more.` + (errors ? ` ${errors} map tiles failed to load.` : "") + " Click a row to go there.";
+  const num = v => Math.round(v).toLocaleString();
+  $("gaps").innerHTML = `<tr><th>Would-be tile</th><th>ha, any</th><th>FTW</th>${useNdvi ? "<th>NDVI</th>" : ""}${useWc ? "<th>WC21</th>" : ""}</tr>` + list.map((g, k) =>
+    `<tr data-k="${k}"><td>${esc(g.name.replace(/^irq_/, "").replace(/_40k$/, ""))} ${g.planned ? '<span class="tag plan">in plan</span>' : ""}<br><span class="small">${g.lat.toFixed(3)}, ${g.lon.toFixed(3)}</span></td><td>${num(g.ha)}</td><td>${num(g.f)}</td>${useNdvi ? `<td>${num(g.v)}</td>` : ""}${useWc ? `<td>${num(g.w)}</td>` : ""}</tr>`).join("");
+  $("gaps").querySelectorAll("tr[data-k]").forEach(tr => tr.addEventListener("click", () => { const g = list[+tr.dataset.k]; map.flyTo({center: [g.lon, g.lat], zoom: 12}); }));
+  $("scan").disabled = false;
+});
+</script>
+</body>
+</html>
