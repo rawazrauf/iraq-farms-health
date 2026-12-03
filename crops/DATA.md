@@ -3,7 +3,7 @@
 Read this before quoting any number from the crop map. It explains the pixel codes, the three area figures each class has, which figure to quote, and the traps that have already caught readers (people and AI tools alike).
 
 - **The map:** `https://data.iraqfarmshealth.com/crops/2026/` (Cloudflare R2; overwritten by each publish).
-- **Frozen, assessed copies:** GitHub releases `crops-2026-assessed` (southern assessment, publish of 7 Nov 2026) and `crops-2026-north-assessed` (northern assessment, publish of 27 Nov 2026). Quote a release when a number must stay checkable.
+- **Frozen, assessed copies:** GitHub releases `crops-2026-assessed` (southern assessment, publish of 7 Nov 2026) and `crops-2026-north-assessed` (northern assessment, publish of 27 Nov 2026); `crops-2026-complete` (publish of 3 Dec 2026, all 237 tiles, not assessed as a whole) with the 2021 comparison and the national 10 m file. Quote a release when a number must stay checkable. List and checksums: `crops/releases/`.
 - **The crop page** (`iraqfarmshealth.com/crops/`) shows the same files.
 - How the map was made: `METHODOLOGY.md` §8 and `tools/crop-layer-publishing.md`. How it was checked: `validation/`.
 
@@ -62,7 +62,7 @@ In the CSV files these are `wheat_ha`, `wheat_ha_cereal70`, `wheat_ha_sure` and 
 - `cells/z9_<x>_<y>.tif`: one web-map z9 tile each, EPSG:3857 (Web Mercator), 6656 px at 11.76 m. On the ground a pixel is 11.76 × cos(latitude) m wide, about 9.3–10.3 m across Iraq (29–37.4°N), so its area is 11.76² × cos²(latitude) m².
 - `iraq_crops_10m.tif`: the same pixels as one national COG. `overview.tif`: 76 m, for whole-country viewing. `iraq_crops.vrt`: virtual mosaic of the cells.
 - A pixel count from these files must be corrected by cos²(latitude) row by row. Even then it will differ slightly from `stats.json`, which is counted on the original 10 m UTM grid.
-- `index.json` lists the cells with their size in MB to two decimals, not their exact bytes. The release zips come with per-file SHA-256 (`validation/accuracy_*_2026/data/assessed_map_sha256.txt`).
+- `index.json` lists the cells with their size in MB to two decimals, not their exact bytes. The release zips come with per-file SHA-256 (`validation/accuracy_*_2026/data/assessed_map_sha256.txt`; `crops/releases/crops-2026-complete/` for the 3 Dec release).
 
 ## Comparison with WorldCereal 2021 (`compare_2021.json`)
 
