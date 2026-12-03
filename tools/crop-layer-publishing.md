@@ -56,6 +56,7 @@
 - `CREDIT_BUDGET` should be ~9,500, below the monthly balance.
 - Options if more are needed: an account upgrade to 20,000 per month, if eligible, or buying credits through CREODIAS.
 - The batch tool counts only jobs that ran and failed (error, canceled) as attempts, so refusals keep a tile's retries. A batch where no job could start is renamed `batch_NN_nostart_*` and the tool stops (NO_START).
+- Compute usage per job (credits, CPU, memory, job time, data read, input pixels, result sizes): `tools/worldcereal_usage.ipynb`, read-only, run once per login (client credentials, then personal) and then its report step. It writes `usage.csv` and `usage_summary.json` to `worldcereal/usage/` in Drive. CDSE keeps job results 90 days after a job ends, so run it before the oldest jobs (October pilot) pass that point.
 
 ## Early comparison with WorldCereal 2021 (37 tiles, 5.94 Mha processed, 2026-10-28)
 - An early agreement check, not an accuracy figure. The accuracy assessment of the 67 southern tiles is in `validation/accuracy_south_2026/`; its headline: where the map says confident cereal, a winter crop grew 96% of the time (95% CI 92–99%), and the map catches 71% (65–77%) of the winter-crop area.
