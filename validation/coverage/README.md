@@ -41,9 +41,9 @@ The map (`gaps_map.png`) shows farmland inside a tile in green and farmland in n
 - The tile seams are not a significant source of gaps.
 - FTW at confidence ≥ 0.22 includes some land that isn't farmed, so 446 km² is an upper bound on the farmland missed.
 
-**Decision (7 Nov):** no extra tiles. *(Revisited 1 Dec with the interactive check below: 19 top-up tiles.)* The crop map's totals leave out up to 0.4% of FTW farmland nationally. In Al-Anbar that rises to 4.5%, and in Al-Basrah and Al-Muthanna to about 2%. Governorate figures for those three should be read with this in mind.
+**Decision (7 Nov):** no extra tiles. *(Revisited 1 Dec with the interactive check below: 19 top-up tiles.)* The crop map's totals leave out up to 0.4% of FTW farmland nationally. In Al-Anbar that rises to 4.5%, and in Al-Basrah and Al-Muthanna to about 2%. Governorate figures for those three should be read with this in mind. *(Superseded by the recheck of 3 Dec at the end of this page: 0.3%, Al-Anbar 4.2%.)*
 
-Since 8 Nov 2026 the crop page's governorate table marks these three with † and gives the shares in a note under the table (English, Arabic, Kurdish).
+Since 8 Nov 2026 the crop page's governorate table marks these three with † and gives the shares in a note under the table (English, Arabic, Kurdish). Since 3 Dec it gives the rechecked shares.
 
 ## Interactive check on the published map (1 Dec 2026)
 
@@ -74,3 +74,37 @@ Result: [`extra_tiles_2026.geojson`](extra_tiles_2026.geojson), 19 tiles, 5,311 
 Each tile keeps its grid square's name with `_x` (e.g. `irq_38N_E0240_N3920_40k_x`), so it can never be mistaken for a main-plan tile. Every feature carries its exact UTM extent (`epsg_utm`, `utm_extent_m`), the areas it serves, the drawn hectares outside the footprints and a season hint (the season itself is set in Colab: north season at or north of 34.8°N, WorldCereal's calendar south of it; 15 and 4 tiles). The file can be dropped into this map's **Plan** box to see the tiles dashed yellow.
 
 Run and publish: `RUN_MODE = "extra"` in `tools/worldcereal_iraq.ipynb`; `tools/worldcereal_publish.ipynb` lays the extra run under all other runs (see `tools/crop-layer-publishing.md`). The publish change was tested on synthetic runs with a known answer (hectares and cells matched to 0.1 ha; without an extra run the output is byte-identical to the previous script).
+
+## Recheck on the published map (3 Dec 2026)
+
+![Processed tiles of the 3 Dec 2026 publish, by run, with FTW farmland and the farmland in no tile](coverage_2026-12-03.png)
+
+The 7 Nov check was repeated on the map published on 3 Dec 2026 (237 tiles: main 150, north 65, pilot 3, extra 19). The method is the same, with one change: the tiles are the published footprints (`index.json` → `processed`, the 19 extra tiles included) instead of the main run's plan. `tools/worldcereal_coverage_gaps.ipynb` now does this by default (`FOOTPRINTS`).
+
+The computation was run in the browser against the live data, with the same FTW confidence map (~460 m), the same geoBoundaries ADM1 and the same pixel-centre rule. As a control, it was first run with the footprints of the main-run tiles only, and it reproduced the 7 Nov table exactly: 446 km² in no tile, Al-Anbar 240 km² (4.5%), Al-Muthanna 58, Maysan 40, Al-Basrah 36, Ninawa 35, and 52 of 1,058 km² near the seams.
+
+| | 7 Nov (plan) | 3 Dec (published footprints) |
+|---|---|---|
+| FTW farmland in Iraq | 117,018 km² | 117,018 km² |
+| in no tile | 446 km² (0.4%) | **395 km² (0.3%)** |
+| of which within ~10 km of 42°E / 48°E | 52 km² | 41 km² |
+
+| Governorate | Farmland (km²) | In no tile, 7 Nov | In no tile, 3 Dec | Share, 3 Dec |
+|---|---|---|---|---|
+| Al-Anbar | 5,382 | 240 | 225 | **4.2%** |
+| Al-Muthanna | 2,811 | 58 | 58 | **2.1%** |
+| Al-Basrah | 1,636 | 36 | 36 | **2.2%** |
+| Maysan | 7,669 | 40 | 28 | 0.4% |
+| Ninawa | 12,807 | 35 | 16 | 0.1% |
+| An-Najaf | 1,656 | 15 | 15 | 0.9% |
+| Dhi Qar | 7,512 | 9 | 9 | 0.1% |
+| Salah al-Din | 9,650 | 6 | 2 | 0.0% |
+| Dohuk | 3,460 | 3 | 3 | 0.1% |
+| Wasit, Diyala, Erbil | | 3 | 3 | 0.0% |
+| Karbala, Babil, Baghdad, Al-Qadisiyah, Kirkuk, Al-Sulaimaniyah | | 0 | 0 | 0.0% |
+
+**Reading.** The extra tiles closed only 51 km² of this gap (289 farmland pixels now inside an extra tile). That is expected. The planner already drew each tile around the farmland this map shows, so what it left out are the scattered patches of the western desert, the far south and the border strips, none of them big enough for a tile. The extra tiles target something else: the fields that the review found on FTW 2025 outlines and on spring-2026 greenness (about 4,100 km² in the drawn areas), which this coarser map mostly rates below 0.22. So the two checks measure different things, and both stay upper bounds.
+
+The crop page's footnote now gives these figures: Anbar 4.2%, Basra 2.2%, Muthanna 2.1%; Iraq as a whole 0.3%.
+
+**Figure.** `coverage_2026-12-03.png` is drawn by `coverage_figure.py` from `coverage_2026-12-03_data.json`, the inputs exported from the live data on 3 Dec: the 237 footprints with their run, ADM1 simplified to 0.01° for drawing, FTW farmland per 4×4 block, and the 2,192 farmland pixels in no tile. Running the script again gives the same image byte for byte.

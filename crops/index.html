@@ -398,7 +398,7 @@ const T = {
   complete:"All {p} planned tiles processed.",
   csv:"CSV",csvR:"Regions",csvG:"Governorates",csvD:"Districts",
   seasonsT:"Season windows",seasonsP:"WorldCereal reads each tile over one season window. Not every tile uses the same window:",seasonsOne:"WorldCereal read every tile over the same season window:",seasonsN:"{n} tiles",seasonsN1:"1 tile",seasonsLate:"Most tiles use the window from WorldCereal's own crop calendar. A later window, from 1 November to at least 30 June, is used for {n} in northern Iraq, because a pilot showed it catches late-harvested fields better there.",seasonsLink:"The season pilot",
-  gapNote:"† Some farmland in these governorates lies outside every processed tile and is not counted, so their totals may be slightly low. Share of their farmland (Fields of the World) outside the tiles, at most: {list}. Elsewhere it is under 1%; for Iraq as a whole, 0.4%.",gapLink:"How this was checked",gapTip:"Up to {p}% of this governorate's farmland is outside the processed tiles and not counted",
+  gapNote:"† Some farmland in these governorates lies outside every processed tile and is not counted, so their totals may be slightly low. Share of their farmland (Fields of the World) outside the tiles, at most: {list}. Elsewhere it is under 1%; for Iraq as a whole, 0.3%.",gapLink:"How this was checked",gapTip:"Up to {p}% of this governorate's farmland is outside the processed tiles and not counted",
   statsNote:"Wheat and barley count only confident cereal: WorldCereal's wheat + barley probability at least {c}%, in patches of at least {m} ha (isolated specks are left out), counted at 10 m. The smaller line is WorldCereal's own top-crop map, which includes the doubtful pixels. Areas outside the processed tiles are not counted. Generated {g} UTC.",
   aoiTitle:"1. Choose an area",aoiDraw:"Draw a box",aoiDrawing:"Drag on the map…",aoiView:"Current map view",aoiGov:"Governorate…",aoiNone:"No area chosen yet.",
   aoiArea:"{name}: {km} km²",dlTitle:"2. Download GeoTIFF",detail:"Detail",dlGo:"Download",dlWorking:"Reading…",
@@ -434,7 +434,7 @@ const T = {
   complete:"عولجت جميع المربعات المخططة ({p}).",
   csv:"CSV",csvR:"الأقاليم",csvG:"المحافظات",csvD:"الأقضية",
   seasonsT:"نوافذ الموسم",seasonsP:"يقرأ WorldCereal كل مربع ضمن نافذة موسم واحدة، ولا تستخدم كل المربعات النافذة نفسها:",seasonsOne:"قرأ WorldCereal كل المربعات ضمن نافذة الموسم نفسها:",seasonsN:"{n} مربعاً",seasonsN1:"مربع واحد",seasonsN2:"مربعان",seasonsN3:"{n} مربعات",seasonsLate:"تستخدم معظم المربعات النافذة المأخوذة من تقويم المحاصيل الخاص بـ WorldCereal. وتُستخدم نافذة أطول لـ {n} في شمال العراق، من 1 تشرين الثاني حتى 30 حزيران على الأقل، لأن تجربة أولية أظهرت أنها تلتقط الحقول المتأخرة الحصاد هناك بشكل أفضل.",seasonsLink:"التجربة الأولية للموسم",
-  gapNote:"† بعض الأراضي الزراعية في هذه المحافظات تقع خارج كل المربعات المعالَجة ولا تُحسب، لذا قد تكون أرقامها أقل قليلاً. نسبة أراضيها الزراعية (Fields of the World) خارج المربعات، في أقصى حد: {list}. وفي المحافظات الأخرى أقل من 1%، وفي العراق ككل 0.4%.",gapLink:"كيف جرى التحقق",gapTip:"حتى {p}% من الأراضي الزراعية في هذه المحافظة خارج المربعات المعالَجة ولا تُحسب",
+  gapNote:"† بعض الأراضي الزراعية في هذه المحافظات تقع خارج كل المربعات المعالَجة ولا تُحسب، لذا قد تكون أرقامها أقل قليلاً. نسبة أراضيها الزراعية (Fields of the World) خارج المربعات، في أقصى حد: {list}. وفي المحافظات الأخرى أقل من 1%، وفي العراق ككل 0.3%.",gapLink:"كيف جرى التحقق",gapTip:"حتى {p}% من الأراضي الزراعية في هذه المحافظة خارج المربعات المعالَجة ولا تُحسب",
   statsNote:"يُحسب القمح والشعير من الحبوب المؤكدة فقط: احتمال القمح + الشعير لدى WorldCereal {c}% على الأقل، ضمن رقع لا تقل عن {m} هكتار (تُستبعد البقع المعزولة)، بدقة 10 م. السطر الأصغر هو خريطة المحصول الأرجح لـ WorldCereal نفسها، وتشمل البكسلات المشكوك فيها. المناطق خارج المربعات المعالَجة غير محسوبة. أُنشئت {g} بالتوقيت العالمي.",
   aoiTitle:"١. اختر منطقة",aoiDraw:"ارسم مستطيلاً",aoiDrawing:"اسحب على الخريطة…",aoiView:"عرض الخريطة الحالي",aoiGov:"محافظة…",aoiNone:"لم تُختر منطقة بعد.",
   aoiArea:"{name}: {km} كم²",dlTitle:"٢. تنزيل GeoTIFF",detail:"الدقة",dlGo:"تنزيل",dlWorking:"جارٍ القراءة…",
@@ -470,7 +470,7 @@ const T = {
   complete:"هەموو {p} چوارگۆشە پلاندانراوەکان پرۆسێس کراون.",
   csv:"CSV",csvR:"هەرێمەکان",csvG:"پارێزگاکان",csvD:"قەزاکان",
   seasonsT:"پەنجەرەکانی وەرز",seasonsP:"WorldCereal هەر چوارگۆشەیەک لە یەک پەنجەرەی وەرزدا دەخوێنێتەوە، و هەموو چوارگۆشەکان هەمان پەنجەرە بەکارناهێنن:",seasonsOne:"WorldCereal هەموو چوارگۆشەکانی لە هەمان پەنجەرەی وەرزدا خوێندەوە:",seasonsN:"{n} چوارگۆشە",seasonsLate:"زۆربەی چوارگۆشەکان ئەو پەنجەرەیە بەکاردەهێنن کە لە ساڵنامەی بەرهەمی خودی WorldCereal ـەوە هاتووە. {n} لە باکووری عێراق پەنجەرەیەکی درەنگتر بەکاردەهێنن، لە 1ی تشرینی دووەمەوە تا لانیکەم 30ی حوزەیران، چونکە تاقیکردنەوەیەکی سەرەتایی پیشانیدا کە باشتر کێڵگە درەنگ دروێنەکراوەکان دەگرێت لەوێ.",seasonsLink:"تاقیکردنەوەی سەرەتایی وەرز",
-  gapNote:"† هەندێک زەوی کشتوکاڵی لەم پارێزگایانەدا لە دەرەوەی هەموو چوارگۆشە پرۆسێسکراوەکانە و نەژمێردراوە، بۆیە لەوانەیە ژمارەکانیان کەمێک کەمتر بن. ڕێژەی زەوی کشتوکاڵییان (Fields of the World) لە دەرەوەی چوارگۆشەکان، لانی زۆر: {list}. لە پارێزگاکانی تر کەمترە لە 1%، و بۆ هەموو عێراق 0.4%.",gapLink:"چۆن پشکنرا",gapTip:"تا {p}%ی زەوی کشتوکاڵی ئەم پارێزگایە لە دەرەوەی چوارگۆشە پرۆسێسکراوەکانە و نەژمێردراوە",
+  gapNote:"† هەندێک زەوی کشتوکاڵی لەم پارێزگایانەدا لە دەرەوەی هەموو چوارگۆشە پرۆسێسکراوەکانە و نەژمێردراوە، بۆیە لەوانەیە ژمارەکانیان کەمێک کەمتر بن. ڕێژەی زەوی کشتوکاڵییان (Fields of the World) لە دەرەوەی چوارگۆشەکان، لانی زۆر: {list}. لە پارێزگاکانی تر کەمترە لە 1%، و بۆ هەموو عێراق 0.3%.",gapLink:"چۆن پشکنرا",gapTip:"تا {p}%ی زەوی کشتوکاڵی ئەم پارێزگایە لە دەرەوەی چوارگۆشە پرۆسێسکراوەکانە و نەژمێردراوە",
   statsNote:"گەنم و جۆ تەنها دانەوێڵەی دڵنیا دەژمێردرێن: ئەگەری گەنم + جۆی WorldCereal لانیکەم {c}%، لە پارچەی لانیکەم {m} هێکتار (پەڵە تاکەکان دەرکراون)، بە وردی 10 م. هێڵە بچووکەکە نەخشەی ئەگەرترین بەرهەمی خودی WorldCereal ـە، کە پیکسڵە گوماناوییەکانیش لەخۆ دەگرێت. ناوچەکانی دەرەوەی چوارگۆشە پرۆسێسکراوەکان نەژمێردراون. دروستکراوە {g} UTC.",
   aoiTitle:"١. ناوچەیەک هەڵبژێرە",aoiDraw:"چوارگۆشەیەک بکێشە",aoiDrawing:"لەسەر نەخشە ڕابکێشە…",aoiView:"دیمەنی ئێستای نەخشە",aoiGov:"پارێزگا…",aoiNone:"هێشتا ناوچە هەڵنەبژێردراوە.",
   aoiArea:"{name}: {km} کم²",dlTitle:"٢. داگرتنی GeoTIFF",detail:"وردی",dlGo:"داگرتن",dlWorking:"خوێندنەوە…",
@@ -672,12 +672,12 @@ function renderStats(){
   renderGapNote();
   $("#statsnote").textContent = t("statsNote",{t:s.confidence_threshold, c:s.cereal_threshold || 70, m:s.min_patch_ha || 0.1, g:s.generated_utc});
 }
-/* Farmland outside every processed tile, from validation/coverage (7 Nov 2026): share of
-   Fields of the World farmland (confidence >= 0.22) in no tile, an upper bound. Only
-   governorates at 2% or more are marked; the rest are under 1%, Iraq as a whole 0.4%.
-   The north run uses the same tiles, so this does not change when it is merged. */
+/* Farmland outside every processed tile, from validation/coverage: share of Fields of the
+   World farmland (confidence >= 0.22) in no processed tile, an upper bound. Checked again on
+   3 Dec 2026 against the published footprints, the 19 extra tiles included (Anbar 4.5 -> 4.2%;
+   Iraq 0.4 -> 0.3%). Only governorates at 2% or more are marked; the rest are under 1%. */
 const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const COVERAGE_GAP = {Anbar:4.5, Basra:2.2, Muthanna:2.1};
+const COVERAGE_GAP = {Anbar:4.2, Basra:2.2, Muthanna:2.1};
 const COVERAGE_URL = "https://github.com/rawazrauf/iraq-farms-health/tree/main/validation/coverage";
 function renderGapNote(){
   const gm = Object.fromEntries(STATS.governorates.map(g => [g.name, g]));

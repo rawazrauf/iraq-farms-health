@@ -60,7 +60,7 @@ Its accuracy has been checked against each location's own Sentinel-2 history, fo
 
 - **Southern tiles (67 tiles, 10.5 Mha), stratified random sample of 575 points:** where the map says "confident cereal", a winter crop grew 96% of the time (95% CI 92–99%). The map catches 71% (65–77%) of the winter-crop area. Winter-crop area 1.91 Mha (1.75–2.06), against 1.41 Mha mapped.
 - **Northern tiles (68 tiles, 8.35 Mha), 570 points, provisional:** a winter crop grew on farmland 76% of the time (67–84%). The map catches 52% (47–57%). Winter crop on farmland 2.50 Mha (2.24–2.75), against 1.71 Mha mapped.
-- **Not yet assessed:** the southern tiles finished after 7 Nov 2026 (78 tiles in the publish of 27 Nov). The two assessed areas are not the whole country, so their estimates do not add up to a national total.
+- **Not yet assessed:** the southern tiles finished after 7 Nov 2026 (83 tiles) and the 19 extra tiles from the coverage review, 102 of the 237 tiles in the publish of 3 Dec. Coverage of the processed tiles: [`validation/coverage`](validation/coverage) (figure and recheck of 3 Dec). The two assessed areas are not the whole country, so their estimates do not add up to a national total.
 
 Details, limits and the order in which things were done: [`validation/`](validation/README.md).
 
