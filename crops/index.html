@@ -15,7 +15,7 @@
 :root{
   --ink:#14261B; --paper:#F3EFE4; --card:#FBF9F3; --clay:#B4552D; --canal:#1E6E5A; --wheat:#D9A441;
   --line:#C9BFA8; --muted:#5E6B60; --panel:rgba(243,239,228,.95); --shadow:0 2px 14px rgba(20,38,27,.18);
-  --c-wheat:#F0B000; --c-barley:#E2007F; --c-other:#7FA88A; --c-nocrop:#BFBF7A; --c-off:#6F86B5;   /* crop colours: see CROP_COLORS */
+  --c-wheat:#F0B000; --c-barley:#E2007F; --c-other:#7FA88A; --c-nocrop:#BFBF7A; --c-off:#6F86B5;   /* crop colours: start values only; legendColors() sets them from index.json */
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
   --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px);
   --font:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Kufi Arabic",sans-serif;
@@ -725,9 +725,10 @@ document.querySelectorAll("#govtable th").forEach(th => th.onclick = () => {
 /* ------------------------------------------------------------------ about */
 /* Season windows actually used, from index.json "processed" (one entry per tile, with its run
    and season). Tiles differ: the main run takes each tile's window from WorldCereal's crop
-   calendar; the season pilot and the north run use a later window (from 1 Nov, ending no
-   earlier than 30 Jun; NORTH_SEASON_END "later" keeps a later calendar end). */
-const MAIN_RUN = "iraq_winter2026";
+   calendar; the season pilot, the north run and the northern extra tiles use a later window
+   (from 1 Nov, ending no earlier than 30 Jun; NORTH_SEASON_END "later" keeps a later calendar
+   end). The later window is counted by its November start, not by run: the extra run mixes
+   both (3 Dec 2026: 15 later, 4 calendar). */
 function tilesN(n){                             // "3 tiles", with Arabic number agreement
   if(n===1 && T[LANG].seasonsN1) return t("seasonsN1");
   if(n===2 && T[LANG].seasonsN2) return t("seasonsN2");
@@ -739,7 +740,7 @@ function seasonsHtml(){
   if(!P.length) return "";
   const by = new Map();
   for(const p of P){ const k = (p.season||[]).join("|"); by.set(k, (by.get(k)||0) + 1); }
-  const late = P.filter(p => p.run && p.run !== MAIN_RUN).length;
+  const late = P.filter(p => ((p.season||[])[0]||"").slice(5,7) === "11").length;
   const fmtD = d => LANG==="en"
     ? new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})
     : `<bdi dir="ltr">${d}</bdi>`;
@@ -1245,21 +1246,16 @@ document.addEventListener("click", async e => {
   const old = b.textContent; b.textContent = t("copied"); setTimeout(() => b.textContent = old, 1400);
 });
 
-/* Crop colours on this page, by WorldCereal class. Based on the USDA NASS Cropland Data Layer (CDL, the US national crop
-   map; Earth Engine USDA/NASS/CDL class table), with two changes made after checking the live map over Iraq (26 Nov 2026):
-   - wheat is a brighter gold than CDL's winter-wheat brown (#A87000), which disappeared over dry soil, on dark centre
-     pivots and at country scale;
-   - the minor classes are muted greens and sage instead of CDL's bright salmon, teal, lime and pink, so wheat and barley
-     lead the picture; they match the single "Other crops" swatch in the legend, and the pop-up names the class.
-   Barley, rye, oats and cropland-with-no-crop keep their CDL colours (Barley, Rye, Oats, Fallow/Idle Cropland).
-   Summer-only classes are drawn in one blue (CropLayer.OFF_SEASON_COLOR) whatever is set here; their CDL colours are kept. */
-const CROP_COLORS = {
-  wheat:"#F0B000", barley:"#E2007F", rye:"#AE017E", oats:"#A15889", no_crop:"#BFBF7A",
-  other_temporary_crops:"#7FA88A", tobacco:"#7FA88A", vegetables:"#8FB08A", dry_pulses_legumes:"#7DB0A8",
-  grass_fodder_crops:"#A9C28C", potatoes:"#94A27A", beet:"#8FA89E", rapeseed_rape:"#B5C27E", other_oilseed:"#B5C27E",
-  maize:"#FFD400", sorghum:"#FF9E0F", rice:"#00A9E6", millet:"#73004C", sunflower:"#FFFF00", soy_soybeans:"#267300",
-  groundnuts:"#70A800", fibre_crops:"#FF2626", cassava:"#732600", sugar_cane:"#B380FF"
-};
+/* Crop colours come from the published index.json (codes.colors), written by the publish notebook's PALETTE (based on
+   the USDA NASS Cropland Data Layer; see tools/worldcereal_publish.ipynb). The same colours are in iraq_crops.qml,
+   legend.csv and the colour table of every COG, so the page, QGIS, GeoLibre and downloads agree. Summer-only classes
+   are drawn in one blue (CropLayer.OFF_SEASON_COLOR). This only puts the legend swatches in step. */
+function legendColors(){
+  const cls = CropLayer.classes(), cols = CropLayer.colors(), root = document.documentElement.style;
+  for(const [v, c] of [["--c-wheat","wheat"],["--c-barley","barley"],["--c-other","other_temporary_crops"],["--c-nocrop","no_crop"]]){
+    const i = cls.indexOf(c); if(i >= 0 && cols[i]) root.setProperty(v, cols[i]);
+  }
+}
 
 /* ------------------------------------------------------------------ start */
 (async function start(){
@@ -1267,10 +1263,7 @@ const CROP_COLORS = {
   applyLang();
   try{
     INDEX = await CropLayer.init(DATA);
-    // This page's own crop colours (CROP_COLORS). index.json and iraq_crops.qml keep their own colours; this page's
-    // map, pop-ups, legend and coloured GeoTIFF downloads use these.
-    INDEX.codes.colors = CropLayer.classes().map((c, i) => CROP_COLORS[c] || INDEX.codes.colors[i]);
-    CropLayer._buildLut();
+    legendColors();
     $("#season").textContent = INDEX.season;
     const [st, bd] = await Promise.all([
       fetch(DATA+"stats.json",{cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null),

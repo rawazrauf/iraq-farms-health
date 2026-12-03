@@ -40,13 +40,18 @@
 - **Publishing merges the runs**: north > pilot > main for each tile, then the extra run **under** all of them (`--extra`): an extra pixel inside any published main/north/pilot tile is dropped, in the cells and in the statistics (there clipped to that tile's UTM zone, the part the tile counts itself). Extra tiles add area only; no existing pixel changes, nothing is counted twice. `sources.json` records which run each tile came from (`"extra": true` for top-up tiles); the 2021 comparison reads extra tiles last for the same reason.
 
 ## Status
+- **Published 3 Dec 2026** (generated 01:24 UTC, on R2; the first complete map, kept as the release `crops-2026-complete`): 237 of 237 tiles (150 main, 65 north, 3 pilot, 19 extra), 115 cells, plus `iraq_crops_10m.tif` and the 2021 comparison. 135 of the 237 tiles are assessed (south on the 7 Nov map, north on the 27 Nov map); the 83 southern tiles finished after 7 Nov and the 19 extra tiles are not.
+  - Checked 3 Dec: the crop page's "Season windows" lists 154 tiles on 1 Dec – 31 May, 75 on 1 Nov – 30 Jun, 5 on 1 Nov – 31 Aug and 3 on 1 Nov – 31 Jul. `index.json`, `legend.csv`, `iraq_crops.qml` and the colour tables of `overview.tif`, the cells and `iraq_crops_10m.tif` hold the same colours. A 10 m download of the current view (492 × 576 px) is identical to the same window of `iraq_crops_10m.tif`, and its colour table is the same.
+  - Summer-only labels: 10,113 ha in the whole map (0.13% of cropland). Inside boxes round the lakes: Mosul Dam 193 ha, Dukan 8 ha, Darbandikhan 12 ha, against 377 ha at Lake Hamrin. The largest clusters, about 150–390 ha per 10 km square, are along the Lesser Zab (near Altun Kupri, 35.74°N 44.19°E, and at 35.45°N 43.84°E), at Lake Hamrin and at the Hawizeh marshes: river and lake ground, as before. Tobacco is 77,810 ha in the whole map, most of it in Nineveh (34,578 ha), Erbil (13,177 ha) and Duhok (10,473 ha, 7.2% of Duhok's cropland); 6,247 ha of it is in the Mosul Dam box. The crop page and the app show tobacco as "other crop" (label often wrong) and summer-only labels as "not a winter crop".
+  - GeoLibre still draws `overview.tif` with a viridis-like colour ramp at first load instead of the file's own palette (its bug, see 8 Nov); the workaround is unchanged.
+- **Published 27 Nov 2026** (the map assessed in `validation/accuracy_north_2026/`, kept as the release `crops-2026-north-assessed`): 213 of 218 tiles.
 - **Published 7 Nov 2026** (generated 12:54 UTC, repo commit `969b4aa` at 14:41 UTC, an id from before the 28 Nov history clean-up; the map assessed in `validation/accuracy_south_2026/`, kept as the release `crops-2026-assessed` with the zip attached): 87 of 218 tiles, 84 from the main run and 3 from the pilot. 67 cells, 178 MB.
   - The 84 main-run tiles are the 67 southern tiles that were assessed plus 17 northern tiles finished before northern tiles were held back.
   - Southern tiles not yet in the published layer: 83 of the 150 planned south of 34.8°N (main run; to be confirmed against the run folder's status).
 - 8 Nov: `overview.tif` rewritten with nodata 0 and a colour table (same pixels); `iraq_crops.qml` labels escaped (`&lt;`), so QGIS loads it.
 - 8 Nov: labels that can't be right in a winter map are shown differently on the crop page and in the app (the data keep WorldCereal's codes): summer-only crops (rice, maize, sorghum, sunflower, cotton and others, ~3,200 ha) as "not a winter crop"; tobacco and rapeseed as "other crop" (label often wrong). See `METHODOLOGY.md` §8.
-- 26–27 Nov: new crop colours. The crop page draws them since `crops-2026.11.26-b` (`CROP_COLORS` in `crops/index.html`: based on the USDA NASS Cropland Data Layer, wheat gold `#F0B000`, barley magenta `#E2007F`, rye and oats purple, cropland with no crop khaki, minor classes muted greens). `PALETTE` in `worldcereal_publish.ipynb` now holds the same colours, so the next publish writes them into `index.json`, `iraq_crops.qml`, `legend.csv` and the colour table of `overview.tif` and every cell. The files published on 7 Nov keep the old colours until then.
-- The 2025-26 layer is **not shown to the public in the app** (debug mode only) until the north is processed and validated.
+- 26–27 Nov: new crop colours, based on the USDA NASS Cropland Data Layer: wheat gold `#F0B000`, barley magenta `#E2007F`, rye and oats purple, cropland with no crop khaki, minor classes muted greens. They are `PALETTE` in `worldcereal_publish.ipynb`, which writes them into `index.json`, `iraq_crops.qml`, `legend.csv` and the colour table of `overview.tif` and every cell. The crop page drew them from its own list (`CROP_COLORS`) until the 3 Dec map carried them; since `crops-2026.12.03-a` it takes them from `index.json` only. The season pilot `crops/2026p/` keeps the old colours.
+- The 2025-26 layer is **not shown to the public in the app** (debug mode only) until Rawaz says go (to-do item 23).
 - Earlier: 26 Oct overview bug fixed (MODE resampling includes 0); 27 Oct zoom-hint bug fixed; 28 Oct first publish (37 tiles); 29 Oct switch to the wheat + barley probability.
 
 ## Credits (CDSE openEO)
@@ -110,8 +115,7 @@
 - The page loads `crop-layer.js?v=…`; bump `?v=` in `crops/index.html` whenever `crop-layer.js` changes.
 
 ## Pending
-- Southern main-run tiles still to run (Najaf, batch_08), then the extra run (`RUN_MODE = "extra"`, one batch).
-- Republish (north > pilot > main), rerun `worldcereal_compare_2021.ipynb`, then check: the crop page's "Season windows", a cell and the overview in GeoLibre and QGIS, a browser download, and summer-crop or tobacco-type labels on the shores of Mosul Dam, Dukan and Darbandikhan.
-- Northern field checks re-scored; northern accuracy assessment; then revisit the 70% rule.
+- Class names for `iraq_crops_10m.tif` in QGIS: a Raster Attribute Table sidecar (`iraq_crops_10m.tif.aux.xml`) made by `national_cog.py` and uploaded by `r2_upload.ipynb`.
+- Assess the 102 tiles not yet assessed (83 southern finished after 7 Nov, 19 extra) on the 3 Dec map; then revisit the 70% rule.
 - Iraq Farms Health shows the 2025-26 layer to the public only after that, and only on Rawaz's go (debug-only until then).
 - Arabic and Kurdish strings on the crop page: native check (Kurdish by Rawaz).
