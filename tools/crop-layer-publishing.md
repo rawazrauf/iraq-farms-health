@@ -96,7 +96,7 @@
   - 1 + WorldCereal class index (1 wheat, 2 barley … 24 no_crop)
   - +100 "less sure": the winning class's probability is below 60%. A label only: there is no minimum probability, and every class keeps all its pixels.
   - +200 = doubtful cereal (wheat + barley probability below 70%, or a speck under 0.1 ha)
-- `overview.tif` (national, 76 m; nodata 0 and colour table since 8 Nov), `iraq_crops_10m.tif` (national, 10 m, one COG with the cells' own zoomed-out levels and colour table; made by `national_cog.py` in the publish notebook since 28 Nov, about 300 MB and 6 min; every tile written, empty ones too, because GeoLibre stops drawing at a tile stored as empty (sparse); main map only, `cog_10m` in `index.json`; left out of the publish zip), `iraq_crops.vrt` + `iraq_crops_ovr1..5.vrt`, `iraq_crops.qml` (labels written with `quoteattr`), `legend.csv`, `index.json`, `compare_2021.json`, `stats*.json/csv`, `boundaries.geojson`, `sources.json`.
+- `overview.tif` (national, 76 m; nodata 0 and colour table since 8 Nov), `iraq_crops_10m.tif` (national, 10 m, one COG with the cells' own zoomed-out levels and colour table; made by `national_cog.py` in the publish notebook since 28 Nov, about 300 MB and 6 min; every tile written, empty ones too, because GeoLibre stops drawing at a tile stored as empty (sparse); main map only, `cog_10m` in `index.json`; left out of the publish zip), `iraq_crops_10m.tif.aux.xml` (class names as a raster attribute table, from `legend.csv`, also by `national_cog.py`, since 3 Dec; `--rat-only` writes just this file), `iraq_crops.vrt` + `iraq_crops_ovr1..5.vrt`, `iraq_crops.qml` (labels written with `quoteattr`), `legend.csv`, `index.json`, `compare_2021.json`, `stats*.json/csv`, `boundaries.geojson`, `sources.json`.
 
 ## Statistics
 - Counted at native 10 m in UTM from each tile, masked to its own UTM zone, and summed by district (geoBoundaries gbOpen IRQ ADM2) → governorate → region.
@@ -115,7 +115,6 @@
 - The page loads `crop-layer.js?v=…`; bump `?v=` in `crops/index.html` whenever `crop-layer.js` changes.
 
 ## Pending
-- Class names for `iraq_crops_10m.tif` in QGIS: a Raster Attribute Table sidecar (`iraq_crops_10m.tif.aux.xml`) made by `national_cog.py` and uploaded by `r2_upload.ipynb`.
 - Assess the 102 tiles not yet assessed (83 southern finished after 7 Nov, 19 extra) on the 3 Dec map; then revisit the 70% rule.
 - Iraq Farms Health shows the 2025-26 layer to the public only after that, and only on Rawaz's go (debug-only until then).
 - Arabic and Kurdish strings on the crop page: native check (Kurdish by Rawaz).

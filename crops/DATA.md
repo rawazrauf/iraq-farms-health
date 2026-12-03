@@ -60,7 +60,7 @@ In the CSV files these are `wheat_ha`, `wheat_ha_cereal70`, `wheat_ha_sure` and 
 ## Map cells and the national file
 
 - `cells/z9_<x>_<y>.tif`: one web-map z9 tile each, EPSG:3857 (Web Mercator), 6656 px at 11.76 m. On the ground a pixel is 11.76 × cos(latitude) m wide, about 9.3–10.3 m across Iraq (29–37.4°N), so its area is 11.76² × cos²(latitude) m².
-- `iraq_crops_10m.tif`: the same pixels as one national COG. `overview.tif`: 76 m, for whole-country viewing. `iraq_crops.vrt`: virtual mosaic of the cells.
+- `iraq_crops_10m.tif`: the same pixels as one national COG. `iraq_crops_10m.tif.aux.xml` beside it names every code (class, less sure / doubtful, a note on summer-crop and often-wrong labels) for QGIS and GDAL. `overview.tif`: 76 m, for whole-country viewing. `iraq_crops.vrt`: virtual mosaic of the cells.
 - A pixel count from these files must be corrected by cos²(latitude) row by row. Even then it will differ slightly from `stats.json`, which is counted on the original 10 m UTM grid.
 - `index.json` lists the cells with their size in MB to two decimals, not their exact bytes. The release zips come with per-file SHA-256 (`validation/accuracy_*_2026/data/assessed_map_sha256.txt`; `crops/releases/crops-2026-complete/` for the 3 Dec release).
 
