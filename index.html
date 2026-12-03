@@ -1102,7 +1102,7 @@ function dbgUrl(u){
 }
 
 /* ---------- constants ---------- */
-const BUILD = "2026.11.28-c";  // bump on each deploy so screenshots self-identify
+const BUILD = "2026.12.03-a";  // bump on each deploy so screenshots self-identify
 /* Where the map opens (a link's ?lat=&lon= always wins):
    - first visit: on the guide's sample field, so the guide and the map agree;
    - once the guide has been seen (finished or skipped): the whole country, to
@@ -1500,7 +1500,7 @@ const CROPDBG = (function(){
                         + (top3.length ? ` · ${top3.join(" · ")}` : ""),
                     right: `cereal ${pct(conf, n)}`};
     }
-    if(r26.notProcessed) f.__crop26 = __crop26ByKey[fieldKey(f)] = {text: `2025-26 map (test${LAYER !== "2026" ? ", " + LAYER : ""}): area not processed yet`, right: ""};
+    if(r26.notProcessed) f.__crop26 = __crop26ByKey[fieldKey(f)] = {text: `2025-26 map (test${LAYER !== "2026" ? ", " + LAYER : ""}): outside the processed area`, right: ""};
       return out; };
     const early26 = part26.then(r26 => {
       const out = fmt26(r26);
@@ -1531,7 +1531,7 @@ const CROPDBG = (function(){
     try{
       const idx = await init();
       if(c && !inProcessed(idx, c[0], c[1]))
-        return {notProcessed: `${LAYER} ours: not processed yet (${idx.tiles_finished}/${idx.tiles_planned} tiles done)`};
+        return {notProcessed: `${LAYER} ours: outside the processed area (${idx.tiles_finished}/${idx.tiles_planned} tiles processed)`};
       const b = geomBbox(f.geometry);
       const [x0, y0] = CropLayer.lonLatTo3857(b[0], b[1]), [x1, y1] = CropLayer.lonLatTo3857(b[2], b[3]);
       const area = CropLayer.maskToPolygon(await CropLayer.readArea([x0, y0, x1, y1], 0), f.geometry);
@@ -1582,7 +1582,9 @@ const CROPDBG = (function(){
       if(my !== seq) return;                                  // the mouse left, the map moved or a click came meanwhile
       const d = CropLayer.describe(code);
       const sw = !d.cls ? "transparent" : d.note === "offseason" ? CropLayer.OFF_SEASON_COLOR : CropLayer.colors()[(code % 100) - 1];
-      const what = !d.cls ? "Not cropland (or not processed)"
+      // code 0 inside a processed tile = not cropland; outside every tile nothing was mapped (3 Dec 2026)
+      const idx = CropLayer.index, out = idx && (idx.processed || []).length && !inProcessed(idx, lng, lat);
+      const what = !d.cls ? (out ? "Outside the processed area" : "Not cropland")
         : d.note === "offseason" ? `<b>Not a winter crop</b> · WorldCereal's label: ${nice(d.cls)}`
         : d.note === "unreliable" ? `<b>Other crop</b> · WorldCereal's label: ${nice(d.cls)}`
         : `<b>${nice(d.cls)}</b>${d.doubtful ? " · doubtful (below 70% or a speck)" : d.less ? " · less sure" : ""}`;
