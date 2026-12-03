@@ -1,51 +1,47 @@
-# Official wheat and barley statistics (IHSA), 2016–2025
+# Validation of the Iraq Farms Health crop map
 
-How the map's wheat and barley area compares with the official survey figures of Iraq's statistics authority, the Iraqi Statistics and Geographic Information Systems Authority (IHSA, هيأة الإحصاء ونظم المعلومات الجغرافية, Ministry of Planning). Its Directorate of Agricultural Statistics publishes one report a year, *إنتاج الحنطة والشعير* (Wheat and Barley Production), with planted, harvested and damaged area and production by governorate.
+This folder holds how the 2025-26 winter-cereal map (published at `https://data.iraqfarmshealth.com/crops/2026/`; each assessed version is attached to a GitHub release) was checked, the data behind each check, and the scripts to repeat them. Anyone following the same steps on the same inputs should get the same numbers. Where that isn't fully possible (for example, if Planetary Computer reprocesses scenes), the folder says so and includes a script that measures the difference.
 
-**This is context, not an accuracy assessment.** The survey and the map count different things in different ways (below), and so far no report covers the season the map shows. The accuracy of the map is measured in [`accuracy_south_2026`](../accuracy_south_2026) and [`accuracy_north_2026`](../accuracy_north_2026).
+| Study | What it answers | Kind of evidence |
+|---|---|---|
+| [`accuracy_south_2026`](accuracy_south_2026) | How accurate is the map in the 67 finished southern tiles, and how much winter-crop area is there? | Stratified random sample, 575 pixels (375 + a 200-point top-up of "not cropland"), Olofsson et al. (2014) estimators |
+| [`accuracy_north_2026`](accuracy_north_2026) | The same for the 68 northern tiles (north re-run with the later season) | Stratified random sample, 570 pixels from the frozen 27 Nov publish; protocol fixed before any curve was fetched; reference amended with a land-use check after the key was opened (provisional) |
+| [`accuracy_national_2026`](accuracy_national_2026/PROTOCOL.md) | **Planned:** one national assessment of the published 3 Dec map (all 237 tiles), replacing the two regional ones | **Draft protocol, open for comment, not yet registered; nothing drawn or labelled.** About 1,800 stratified random points labelled from imagery (farmed land, winter crop), 400 of them also by two independent researchers |
+| [`field_checks`](field_checks) | Where and how does the map go wrong, field by field? | 203 fields read from their Sentinel-2 curves and monthly images (202 in two sets, plus field 212 as a single case); northern fields re-scored on the 27 Nov map (87 comparable: cereal No 10 → 0) |
+| [`season_pilot`](season_pilot) | Does a later season window (to 30 June) fix the northern errors? | Same fields, before and after, against pre-agreed pass rules |
+| [`coverage`](coverage) | How much farmland falls outside the processed tiles? | FTW farmland checked against the tile plan: 99.6% covered |
+| [`official_stats`](official_stats) | How does the map's wheat + barley area compare with the official statistics (IHSA; KRSO for the Kurdistan Region), by governorate? | IHSA's yearly wheat and barley reports 2016–2025 (planted, harvested, damaged area); KRSO's 1970–2024 summary for the Kurdistan Region, which IHSA leaves out (area, yield, production; there the map's confident cereal is 0.44 times the official area); context, not accuracy: no report covers the map's season yet |
+| [`ndvi_offset`](ndvi_offset) | Does the app's NDVI need the Sentinel-2 +1000 offset removed? | Yes: Copernicus Browser matched the corrected formula on 140 of 140 dates; fixed in build 2026.11.07-b |
 
-## Sources
-- The ten reports, harvest years 2016–2025, are PDFs from IHSA's site, listed with their links, sizes and SHA-256 in [`sources.csv`](sources.csv) (index page: <https://ihsa.gov.iq/ar/DynamicPage/Menu/62>, downloaded 28 Nov 2026 by Rawaz Rauf). The reports themselves are not copied into this repository.
-- The site also offers Excel versions of the 2017, 2019 and 2021 reports. Every governorate cell of the 2019 and 2021 wheat and barley tables (270 cells) matches the figures read from the PDFs.
-- **Year = harvest year.** The 2025 report is the season sown in autumn 2024 and harvested in 2025. The map's 2025-26 season corresponds to a **2026** report, which was not yet published on 28 Nov 2026.
+**Related tools elsewhere in the repo:**
+- `tools/worldcereal_compare_2021.ipynb`: agreement with ESA WorldCereal 2021, by governorate.
+- `tools/worldcereal_coverage_gaps.ipynb`: the notebook behind [`coverage`](coverage).
+- `METHODOLOGY.md`: how the map and the app's field readings are made.
 
-## What the survey covers
-- **Not the Kurdistan Region** (Duhok, Erbil, Sulaymaniyah, Halabja): none of these reports includes it, so the map's 0.55 Mha of confident cereal there has no counterpart in them. The Region has official figures of its own: the Kurdistan Region Statistics Office (KRSO, KRG Ministry of Planning) publishes planted areas from the KRG Ministry of Agriculture and Water Resources, for example 4,409,376 donums of wheat (1.10 Mha) and 509,405 donums of barley in 2022-23 ([KRSO agriculture indicators](https://krso.gov.krd/en/indicator/agriculture/agriculture), read 29 Nov 2026), and earlier winter-crop surveys (2012-13, 2016-17). They are not in this folder yet and use their own boundaries (for example the Garmiyan administration).
-- **2016–2018 also leave out Nineveh, Salah ad-Din and Anbar** (and in 2016–2018 Hawija district of Kirkuk and some villages of Diyala), so their totals are not comparable with later years. **2019–2025 leave out "some villages"** in Nineveh, Kirkuk, Diyala, Anbar and Salah ad-Din (footnote to Table 1 of each report).
-- The governorate tables are labelled *private sector* (القطاع الخاص).
-- **Units:** the Iraqi donum, 2,500 m² (0.25 ha); production in tonnes. `compare_map.py` converts to hectares.
-- **Planted vs harvested:** "planted" (المساحة المزروعة) includes area later recorded as damaged (المتضررة, mostly drought on rain-fed land) and, for barley, cut green as fodder (العلف الأخضر). In dry years the gap is large: in 2021, 3.14 Mha planted, 1.77 Mha harvested.
-- Governorate boundaries are the survey's own. The map uses geoBoundaries (see `stats.json` → `boundaries`), so disputed districts can be counted in a different governorate. The map's district table lets readers regroup them.
+## Before quoting these results
+- **Quote the "confident cereal" figures** (the map's default) and say which part of the country they cover. The accuracy figures belong to that map product, not to the "confident + doubtful" map and not to the full area of a class (`ha` in `stats.json`). Codes and area fields: [`../crops/DATA.md`](../crops/DATA.md).
+- **The two assessments cover 135 of the 237 tiles** of the 3 Dec 2026 publish (213 on 27 Nov): 67 southern tiles (publish of 7 Nov) and 68 northern tiles. The 83 southern tiles finished after 7 Nov and the 19 extra tiles from the coverage review are not assessed yet. The two winter-crop estimates (1.91 and 2.50 Mha) do not add up to a national total.
+- **The reference is "winter crop", not cereal and not wheat.** User's accuracy and area are upper bounds for cereal.
+- **North: quote the amended figures only** (amendment 2, the headline of [`accuracy_north_2026`](accuracy_north_2026)). The first block of its `expected_output.txt` (curve labels before the amendments: 5.47 Mha, PA 0.30, 56% of "not cropland" points with a winter crop) counts spring grassland as crop and is kept only to show why the reference was amended.
+- **Missed crop:** of the winter crop the default map misses, "doubtful cereal" holds the largest part in both assessments (south 0.31 of 0.56 Mha, north 0.63 of 1.20 Mha), then "not cropland" and "other crop". "No crop" holds little: of the sampled points the map calls "no crop", 6% (south) and 5% (north) had a winter crop.
+- **The second labeller in the north is not independent** (the project owner, who had seen the overall results). His check suggests the reference is conservative; it is not an independent accuracy assessment.
+- **Official statistics are context, not accuracy** ([`official_stats`](official_stats)).
 
-## Files
-| File | What it is |
-|---|---|
-| `sources.csv` | The ten PDF reports: harvest year, link, pages, bytes, SHA-256 |
-| `data/ihsa_wheat_barley_2016_2025.csv` | One row per year, crop and governorate: planted, harvested, damaged and green-fodder area (donum), production (t). Barley's fodder column is empty where a report has none. |
-| `parse_ihsa_pdf.py` | Reads Tables "by governorate" (wheat and barley) from each report's text and checks every column against its Total row |
-| `compare_map.py` | The comparison below, from the CSV and the map's `stats.json` (and `compare_2021.json` for the 2021 part) |
-| `expected_output.txt` | Output of `compare_map.py` for the publish of 27 Nov 2026 |
+## Main results so far (27 Nov 2026)
+- **South (accuracy assessment, 575 points).** Where the default map says "confident cereal", a winter crop grew 96% of the time (95% CI 92–99%). The map catches 71% (65–77%) of the winter-crop area. The winter-crop area in the southern tiles is 1.91 Mha (1.75–2.06), against 1.41 Mha mapped. A 200-point top-up of the "not cropland" class (8 Nov) narrowed the intervals by about a third without moving the estimates. More than half of the missing area is in the "doubtful cereal" class (the 70% confidence rule); the rest mostly in "not cropland" and "other crop".
+- **North (accuracy assessment, 570 points, provisional).** NDVI curves alone could not tell rain-fed crops from the spring green-up of natural grassland, so winter crop is counted only on farmed land, judged from imagery and Fields of the World outlines. Where the default map says confident cereal, a winter crop grew on farmland 76% of the time (67–84%); the map catches 52% (47–57%) of the about 2.5 Mha of winter crop on farmland, against 1.71 Mha mapped. A second labeller found more winter crop on farmland than Claude did on a 57-point subset (UA 0.80, 2.64 Mha with his answers), so these figures are probably conservative; he is not an independent labeller (project owner). As in the south, the largest part of the missed area is in doubtful cereal (0.63 of 1.20 Mha), then other crop (0.29) and not cropland (0.24). Details and caveats in [`accuracy_north_2026`](accuracy_north_2026).
+- **North (field checks).** Rain-fed cereal was often under-confident or confused with vegetables or pulses, and late fields were missed more often. The later season (north run, done 21 Nov) helped: re-scored on the 27 Nov map, random cereal fields went from Yes 30 / Partly 18 / No 10 to Yes 42 / Partly 16 / No 0 ([`field_checks`](field_checks)).
 
-## Reproduce
-```bash
-# 1. The CSV from the reports (links in sources.csv; check the SHA-256 after downloading)
-for y in 2016 2017 ... 2025; do pdftotext -layout report_$y.pdf report_$y.txt; done
-python parse_ihsa_pdf.py 2016 report_2016.txt 2017 report_2017.txt ... 2025 report_2025.txt > data/ihsa_wheat_barley_2016_2025.csv
+## Order of events
+The order matters for judging the results:
+1. Field checks first (29 Oct – 1 Nov 2026). They found the error patterns and led to the season pilot.
+2. The accuracy protocol was written before the sample was labelled (7 Nov 2026). The sample was labelled blind to the map, and the map key was only opened for the estimates.
+3. North: the protocol was written and the sample drawn on 27 Nov 2026, before any northern reference curve was fetched. The map assessed is the publish of 27 Nov 2026, frozen by checksum.
+4. North: when the key was opened the curve labels proved unable to separate crops from grassland, so the reference was amended twice (land use from imagery, then Fields of the World outlines). Both amendments were written down before they were applied, but after the key was opened; the original figures are kept for comparison.
 
-# 2. The comparison. The map's statistics: stats.json in the release crops-2026-north-assessed
-#    (crops_2026_20261127_0717.zip, folder 2026/); compare_2021.json from the same publish on data.iraqfarmshealth.com
-python compare_map.py --stats 2026/stats.json --compare compare_2021.json      # = expected_output.txt
-```
-`expected_output.txt` was made with `stats.json` SHA-256 `4d4a971eb1e36b04…` (in `../accuracy_north_2026/data/assessed_map_sha256.txt`) and `compare_2021.json` SHA-256 `6ba03a090ec43f17…`. Later publishes change the map's side of the comparison.
+## Data sources
+- **Sentinel-2 L2A:** Copernicus/ESA, via Microsoft Planetary Computer.
+- **Crop map:** ESA WorldCereal 2.8.1 models, run on CDSE openEO (input imagery read there, not from Planetary Computer).
+- **Field boundaries:** Fields of the World.
 
-## Results (publish of 27 Nov 2026; wheat + barley; 15 governorates outside the Kurdistan Region)
-1. **The national figure is within the official range.** The map's confident wheat + barley, 2.88 Mha, lies inside the area planted in 2019–2025 (1.83–3.28 Mha; median 2.51 Mha). The most recent report, 2025, is the lowest of these years (1.83 Mha planted, 1.43 Mha harvested; barley collapsed to 0.07 Mha). The northern assessment found 2025-26 a wet year, with natural grassland greening widely.
-2. **Kirkuk and Salah ad-Din are far above every official year:** 377 and 465 thousand ha against at most 187 and 247 (2.0 and 1.9 times the highest year). Possible causes, not separated yet: governorate lines (disputed districts such as Hawija, Makhmour and Tuz Khurmatu), the northern map's commission error (in the north, confident cereal is a winter crop on farmland 76% of the time), and a wetter season. The district table and a same-season report would tell these apart.
-3. **Nineveh and Qadisiyah are at or below the official range** (Nineveh 0.58 Mha against a median of 1.42 Mha planted). In Nineveh the official planted area includes large rain-fed areas later recorded as damaged; the harvested area there ranged from 0.12 to 1.58 Mha.
-4. **The rest are within or somewhat above the range** (0.8–1.4 times the highest year), against medians that the map exceeds by 1.2–2.4 times. With only one season of map, this says little either way.
-5. **Same season, 2021 (ESA WorldCereal 2021 against IHSA 2021):** ESA's map is closer to harvested than to planted area. In drought-hit Nineveh it found 0.22 Mha against 0.26 Mha harvested and 1.52 Mha planted. Elsewhere ESA is 0.9–2.8 times the harvested area, highest in Basra, Maysan, Kirkuk and Diyala. This is a check of the 2021 layer that the crop page's Check tab compares against, not of our map.
-
-## Next
-- Add the Kurdistan Region's own series (KRSO / KRG Ministry of Agriculture) for the four Kurdistan governorates, with links and checksums as for IHSA.
-- Add the **2026 report** when IHSA publishes it: the first same-season comparison for the map. One line in `sources.csv`, then the two commands above.
-- Then compare by district where the survey's governorate and the map's differ (Kirkuk, Salah ad-Din, Nineveh, Diyala).
+Attribution terms are listed in the repo's main `README.md`.

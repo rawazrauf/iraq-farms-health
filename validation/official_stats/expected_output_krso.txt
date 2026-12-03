@@ -1,0 +1,20 @@
+Map: season 2025-26, generated 2026-12-03 01:24, 237 of 237 tiles
+
+1. KRSO, Kurdistan Region, wheat + barley, thousand ha (Region rows; parts in brackets where they differ)
+   2018-19:    991
+   2019-20:  1,160
+   2020-21:  1,258
+   2021-22:  1,253
+   2022-23:  1,230
+   2023-24:  1,261  (parts 1,262)
+
+2. KRSO 2018-19 to 2023-24 (min, median, max) and the map, thousand ha; map = confident (>= 70%) / all wheat + barley pixels
+                              min  median   max     map as drawn      map, wide
+   Erbil                      314     441   486      290 / 470       290 / 470  
+   Duhok                      220     257   288       39 / 90        130 / 245  
+   Halabja                     14      17    20       27 / 39         27 / 39   
+   Sulaymaniyah + Garmiyan    404     500   572      191 / 369       331 / 597  
+   Kurdistan Region           991   1,241 1,261      547 / 968       778 / 1,351
+   wide = plus Duhok: Al-Shikhan, Aqra; Sulaymaniyah + Garmiyan: Kifri, Khanaqin (whole districts)
+
+   Region, map as drawn / KRSO median: confident 0.44, all wheat + barley pixels 0.78

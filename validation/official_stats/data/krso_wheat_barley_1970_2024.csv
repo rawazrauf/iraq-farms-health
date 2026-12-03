@@ -1,0 +1,457 @@
+harvest_year,season,crop,area,area_type,water,area_donum,yield_kg_per_donum,production_t
+1970,1969-70,wheat,Kurdistan Region,region,all,1026600,172.6,177197
+1971,1970-71,wheat,Kurdistan Region,region,all,924200,195.9,181019
+1972,1971-72,wheat,Kurdistan Region,region,all,1091200,248,270652
+1973,1972-73,wheat,Kurdistan Region,region,all,1036200,186,192713
+1974,1973-74,wheat,Kurdistan Region,region,all,1053700,201.2,211961
+1975,1974-75,wheat,Kurdistan Region,region,all,819200,145.3,119040
+1976,1975-76,wheat,Kurdistan Region,region,all,1144900,171.4,196252
+1977,1976-77,wheat,Kurdistan Region,region,all,1086300,163.8,177922
+1978,1977-78,wheat,Kurdistan Region,region,all,1161600,177.5,206145
+1979,1978-79,wheat,Kurdistan Region,region,all,1065400,173.4,184792
+1980,1979-80,wheat,Kurdistan Region,region,all,1172500,195.2,228909
+1981,1980-81,wheat,Kurdistan Region,region,all,1312100,203.7,267223
+1982,1981-82,wheat,Kurdistan Region,region,all,1310600,216.2,283358
+1983,1982-83,wheat,Kurdistan Region,region,all,1389900,196.4,272989
+1984,1983-84,wheat,Kurdistan Region,region,all,1667724,110.6,184491
+1985,1984-85,wheat,Kurdistan Region,region,all,1837966,241.8,444503
+1986,1985-86,wheat,Kurdistan Region,region,all,1310959,235.3,308425
+1987,1986-87,wheat,Kurdistan Region,region,all,966242,261.3,252431
+1988,1987-88,wheat,Kurdistan Region,region,all,728726,266,193870
+1989,1988-89,wheat,Kurdistan Region,region,all,806163,153,123376
+1990,1989-90,wheat,Kurdistan Region,region,all,1182316,284.9,336847
+1991,1990-91,wheat,Kurdistan Region,region,all,3225437,158.5,511147
+1992,1991-92,wheat,Kurdistan Region,region,all,1894198,164.6,311795
+1993,1992-93,wheat,Kurdistan Region,region,all,2250074,222.2,500008
+1994,1993-94,wheat,Kurdistan Region,region,all,2146654,285,611778
+1995,1994-95,wheat,Kurdistan Region,region,all,2254954,294.8,664690
+1996,1995-96,wheat,Kurdistan Region,region,all,1823101,171.5,312633
+1997,1996-97,wheat,Kurdistan Region,region,all,1453395,217,315390
+1998,1997-98,wheat,Kurdistan Region,region,all,1309675,271.6,355770
+1999,1998-99,wheat,Kurdistan Region,region,all,1102505,102.2,112694
+2000,1999-00,wheat,Kurdistan Region,region,all,1318785,184.3,243111
+2001,2000-01,wheat,Kurdistan Region,region,all,1220009,300.8,366948
+2002,2001-02,wheat,Kurdistan Region,region,all,1670747,340.4,568788
+2003,2002-03,wheat,Kurdistan Region,region,all,1482205,302.5,448339
+2004,2003-04,wheat,Kurdistan Region,region,all,1069537,300.6,321513
+2005,2004-05,wheat,Kurdistan Region,region,all,1591690,235.2,374408
+2006,2005-06,wheat,Kurdistan Region,region,all,1352448,289.8,391896
+2007,2006-07,wheat,Kurdistan Region,region,all,1609580,406.7,654601
+2008,2007-08,wheat,Kurdistan Region,region,all,1497104,144.3,216072
+2009,2008-09,wheat,Kurdistan Region,region,all,2216287,252.1,558658
+2010,2009-10,wheat,Kurdistan Region,region,all,2514205,248.5,624678
+2011,2010-11,wheat,Kurdistan Region,region,all,2601239,153.3,398752
+2012,2011-12,wheat,Kurdistan Region,region,all,2270503,167.9,381284
+2013,2012-13,wheat,Kurdistan Region,region,all,2259673,458.4,1035864
+2014,2013-14,wheat,Kurdistan Region,region,all,2660297,331.8,882585
+2015,2014-15,wheat,Kurdistan Region,region,all,3281048,334.5,1097427
+2016,2015-16,wheat,Kurdistan Region,region,all,3195596,527.8,1686784
+2017,2016-17,wheat,Kurdistan Region,region,irrigated,268945,732.9,197120
+2017,2016-17,wheat,Kurdistan Region,region,rainfed,2390141,344.1,822361
+2018,2017-18,wheat,Kurdistan Region,region,all,3774612,347.1,1310255
+2019,2018-19,wheat,Kurdistan Region,region,all,3304047,733.3,2423014
+2020,2019-20,wheat,Kurdistan Region,region,all,4114677,706.6,2907400
+2021,2020-21,wheat,Kurdistan Region,region,all,4520853,425.9,1925277
+2022,2021-22,wheat,Kurdistan Region,region,all,4500706,429.9,1934839
+2023,2022-23,wheat,Kurdistan Region,region,all,4409376,537,2369005
+2024,2023-24,wheat,Kurdistan Region,region,all,4562757,830,3784852
+1970,1969-70,wheat,Erbil,governorate,all,657600,111.8,73520
+1971,1970-71,wheat,Erbil,governorate,all,397100,76.7,30458
+1972,1971-72,wheat,Erbil,governorate,all,595900,180.3,107441
+1973,1972-73,wheat,Erbil,governorate,all,589000,125.7,74037
+1974,1973-74,wheat,Erbil,governorate,all,698800,150.6,105239
+1975,1974-75,wheat,Erbil,governorate,all,604500,89.5,54103
+1976,1975-76,wheat,Erbil,governorate,all,624000,116.4,72634
+1977,1976-77,wheat,Erbil,governorate,all,549600,87.1,47870
+1978,1977-78,wheat,Erbil,governorate,all,663000,120.9,80157
+1979,1978-79,wheat,Erbil,governorate,all,616800,113,69698
+1980,1979-80,wheat,Erbil,governorate,all,685000,156.9,107477
+1981,1980-81,wheat,Erbil,governorate,all,652900,134.9,88076
+1982,1981-82,wheat,Erbil,governorate,all,602100,165.4,99587
+1983,1982-83,wheat,Erbil,governorate,all,723200,126,91123
+1984,1983-84,wheat,Erbil,governorate,all,751200,43,32302
+1985,1984-85,wheat,Erbil,governorate,all,841804,178,149841
+1986,1985-86,wheat,Erbil,governorate,all,654455,171,111912
+1987,1986-87,wheat,Erbil,governorate,all,512575,200,102515
+1988,1987-88,wheat,Erbil,governorate,all,380981,202,76958
+1989,1988-89,wheat,Erbil,governorate,all,476429,95,45261
+1990,1989-90,wheat,Erbil,governorate,all,631610,220,138954
+1991,1990-91,wheat,Erbil,governorate,all,1498710,140,209819
+1992,1991-92,wheat,Erbil,governorate,all,973479,150,146022
+1993,1992-93,wheat,Erbil,governorate,all,756000,158,119448
+1994,1993-94,wheat,Erbil,governorate,all,736848,209,154001
+1995,1994-95,wheat,Erbil,governorate,all,803804,200,160761
+1996,1995-96,wheat,Erbil,governorate,all,658181,150,98727
+1997,1996-97,wheat,Erbil,governorate,all,424077,195,82695
+1998,1997-98,wheat,Erbil,governorate,all,442374,268.76,118892
+1999,1998-99,wheat,Erbil,governorate,all,380871,99.2,37782
+2000,1999-00,wheat,Erbil,governorate,all,477309,145,69210
+2001,2000-01,wheat,Erbil,governorate,all,362195,294.4,90324
+2002,2001-02,wheat,Erbil,governorate,all,531371,340.5,180909
+2003,2002-03,wheat,Erbil,governorate,all,537702,278.7,154320
+2004,2003-04,wheat,Erbil,governorate,all,395850,236.33,93551
+2005,2004-05,wheat,Erbil,governorate,all,467110,156,72869
+2006,2005-06,wheat,Erbil,governorate,all,507552,264,134176
+2007,2006-07,wheat,Erbil,governorate,all,537480,350,188118
+2008,2007-08,wheat,Erbil,governorate,all,623448,20,12469
+2009,2008-09,wheat,Erbil,governorate,all,715190,250,178798
+2010,2009-10,wheat,Erbil,governorate,all,793267,276.38,219245
+2011,2010-11,wheat,Erbil,governorate,all,973666,144.76,140944
+2012,2011-12,wheat,Erbil,governorate,all,628828,160.95,101292
+2013,2012-13,wheat,Erbil,governorate,all,636829,486.4,317591
+2014,2013-14,wheat,Erbil,governorate,all,1032892,326,337224
+2015,2014-15,wheat,Erbil,governorate,all,1491220,301,448869
+2016,2015-16,wheat,Erbil,governorate,all,1380049,436,601396
+2017,2016-17,wheat,Erbil,governorate,irrigated,212444,800.6,170083
+2017,2016-17,wheat,Erbil,governorate,rainfed,736539,328,241594
+2018,2017-18,wheat,Erbil,governorate,all,1524060,256,390159
+2019,2018-19,wheat,Erbil,governorate,all,1007611,750,755708
+2020,2019-20,wheat,Erbil,governorate,irrigated,493572,750,370179
+2020,2019-20,wheat,Erbil,governorate,rainfed,1266664,750,949998
+2021,2020-21,wheat,Erbil,governorate,all,1724029,490,348352
+2022,2021-22,wheat,Erbil,governorate,all,1486672,375,423954
+2023,2022-23,wheat,Erbil,governorate,all,1554363,593,921739
+2024,2023-24,wheat,Erbil,governorate,all,1816589,1000,1816589
+1970,1969-70,wheat,Sulaymaniyah,governorate,all,221800,276.1,61239
+1971,1970-71,wheat,Sulaymaniyah,governorate,all,161000,325.3,52373
+1972,1971-72,wheat,Sulaymaniyah,governorate,all,308900,306.3,94616
+1973,1972-73,wheat,Sulaymaniyah,governorate,all,268300,303.1,81322
+1974,1973-74,wheat,Sulaymaniyah,governorate,all,220800,302.6,66814
+1975,1974-75,wheat,Sulaymaniyah,governorate,all,164100,313.6,51462
+1976,1975-76,wheat,Sulaymaniyah,governorate,all,399100,228.5,91194
+1977,1976-77,wheat,Sulaymaniyah,governorate,all,388800,233.5,90785
+1978,1977-78,wheat,Sulaymaniyah,governorate,all,375800,273,102593
+1979,1978-79,wheat,Sulaymaniyah,governorate,all,319600,242.5,77503
+1980,1979-80,wheat,Sulaymaniyah,governorate,all,368600,191.8,70697
+1981,1980-81,wheat,Sulaymaniyah,governorate,all,522300,223.5,116734
+1982,1981-82,wheat,Sulaymaniyah,governorate,all,565000,229.1,129442
+1983,1982-83,wheat,Sulaymaniyah,governorate,all,464900,254.2,118178
+1984,1983-84,wheat,Sulaymaniyah,governorate,all,671512,146,98041
+1985,1984-85,wheat,Sulaymaniyah,governorate,all,742709,250,185677
+1986,1985-86,wheat,Sulaymaniyah,governorate,all,428720,223,95605
+1987,1986-87,wheat,Sulaymaniyah,governorate,all,240227,266,63900
+1988,1987-88,wheat,Sulaymaniyah,governorate,all,153994,266,40962
+1989,1988-89,wheat,Sulaymaniyah,governorate,all,136990,203,27809
+1990,1989-90,wheat,Sulaymaniyah,governorate,all,293651,315,92500
+1991,1990-91,wheat,Sulaymaniyah,governorate,all,1306468,138,180293
+1992,1991-92,wheat,Sulaymaniyah,governorate,all,595250,150,89288
+1993,1992-93,wheat,Sulaymaniyah,governorate,all,795343,171,136004
+1994,1993-94,wheat,Sulaymaniyah,governorate,all,840506,292,245428
+1995,1994-95,wheat,Sulaymaniyah,governorate,all,881850,330,291011
+1996,1995-96,wheat,Sulaymaniyah,governorate,all,657532,127,83507
+1997,1996-97,wheat,Sulaymaniyah,governorate,all,565508,213,120453
+1998,1997-98,wheat,Sulaymaniyah,governorate,all,531727,249,132400
+1999,1998-99,wheat,Sulaymaniyah,governorate,all,410184,116.8,47909
+2000,1999-00,wheat,Sulaymaniyah,governorate,all,522447,184.9,96600
+2001,2000-01,wheat,Sulaymaniyah,governorate,all,517902,270.9,140300
+2002,2001-02,wheat,Sulaymaniyah,governorate,all,653299,298.5,195010
+2003,2002-03,wheat,Sulaymaniyah,governorate,all,436760,350,152866
+2004,2003-04,wheat,Sulaymaniyah,governorate,all,280447,357,100120
+2005,2004-05,wheat,Sulaymaniyah,governorate,all,612460,244,149440
+2006,2005-06,wheat,Sulaymaniyah,governorate,all,481638,272,131006
+2007,2006-07,wheat,Sulaymaniyah,governorate,all,590850,480,283608
+2008,2007-08,wheat,Sulaymaniyah,governorate,all,421500,287.27,121084
+2009,2008-09,wheat,Sulaymaniyah,governorate,all,885645,147.47,130602
+2010,2009-10,wheat,Sulaymaniyah,governorate,all,875650,196.06,171682
+2011,2010-11,wheat,Sulaymaniyah,governorate,all,740652,203.57,50777
+2012,2011-12,wheat,Sulaymaniyah,governorate,all,930527,175.97,163749
+2013,2012-13,wheat,Sulaymaniyah,governorate,all,640117,486.9,281178
+2014,2013-14,wheat,Sulaymaniyah,governorate,all,599400,377,225698
+2015,2014-15,wheat,Sulaymaniyah,governorate,all,908400,305,277428
+2016,2015-16,wheat,Sulaymaniyah,governorate,all,817745,718,587454
+2017,2016-17,wheat,Sulaymaniyah,governorate,irrigated,3690,960.2,3543
+2017,2016-17,wheat,Sulaymaniyah,governorate,rainfed,653177,371.6,242707
+2018,2017-18,wheat,Sulaymaniyah,governorate,all,1027300,400,410920
+2019,2018-19,wheat,Sulaymaniyah,governorate,all,1137456,718,816693
+2020,2019-20,wheat,Sulaymaniyah,governorate,all,1046436,700,732505
+2021,2020-21,wheat,Sulaymaniyah,governorate,all,1080636,700,756445
+2022,2021-22,wheat,Sulaymaniyah,governorate,all,1361225,686,933758
+2023,2022-23,wheat,Sulaymaniyah,governorate,all,1243233,658,817676
+2024,2023-24,wheat,Sulaymaniyah,governorate,all,915216,650,594890
+1970,1969-70,wheat,Duhok,governorate,all,147200,288.3,42438
+1971,1970-71,wheat,Duhok,governorate,all,366100,268.2,98188
+1972,1971-72,wheat,Duhok,governorate,all,186400,368,68595
+1973,1972-73,wheat,Duhok,governorate,all,178900,208.8,37354
+1974,1973-74,wheat,Duhok,governorate,all,134100,297.6,39908
+1975,1974-75,wheat,Duhok,governorate,all,50600,266.3,13475
+1976,1975-76,wheat,Duhok,governorate,all,121800,266.2,32423
+1977,1976-77,wheat,Duhok,governorate,all,147900,265.5,39267
+1978,1977-78,wheat,Duhok,governorate,all,122800,207.4,23395
+1979,1978-79,wheat,Duhok,governorate,all,129000,291.4,37591
+1980,1979-80,wheat,Duhok,governorate,all,118900,426.7,50735
+1981,1980-81,wheat,Duhok,governorate,all,136900,455.9,62413
+1982,1981-82,wheat,Duhok,governorate,all,143500,378.6,54329
+1983,1982-83,wheat,Duhok,governorate,all,201800,315.6,63688
+1984,1983-84,wheat,Duhok,governorate,all,245012,221,54148
+1985,1984-85,wheat,Duhok,governorate,all,253453,430,108985
+1986,1985-86,wheat,Duhok,governorate,all,227784,443,100908
+1987,1986-87,wheat,Duhok,governorate,all,213440,403,86016
+1988,1987-88,wheat,Duhok,governorate,all,193751,392,75950
+1989,1988-89,wheat,Duhok,governorate,all,192744,261,50306
+1990,1989-90,wheat,Duhok,governorate,all,257055,410,105393
+1991,1990-91,wheat,Duhok,governorate,all,420259,288,121035
+1992,1991-92,wheat,Duhok,governorate,all,325469,235,76485
+1993,1992-93,wheat,Duhok,governorate,all,698731,350,244556
+1994,1993-94,wheat,Duhok,governorate,all,569300,373,212349
+1995,1994-95,wheat,Duhok,governorate,all,569300,374,212918
+1996,1995-96,wheat,Duhok,governorate,all,507388,257,130399
+1997,1996-97,wheat,Duhok,governorate,all,463810,242,112242
+1998,1997-98,wheat,Duhok,governorate,all,335574,311,104478
+1999,1998-99,wheat,Duhok,governorate,all,311450,86.7,27003
+2000,1999-00,wheat,Duhok,governorate,all,319029,242.3,77301
+2001,2000-01,wheat,Duhok,governorate,all,339912,401.1,136324
+2002,2001-02,wheat,Duhok,governorate,all,486077,396.8,192869
+2003,2002-03,wheat,Duhok,governorate,all,507743,278,141153
+2004,2003-04,wheat,Duhok,governorate,all,393240,325.1,127842
+2005,2004-05,wheat,Duhok,governorate,all,512120,297,152099
+2006,2005-06,wheat,Duhok,governorate,all,363258,349,126714
+2007,2006-07,wheat,Duhok,governorate,all,481250,380,182875
+2008,2007-08,wheat,Duhok,governorate,all,452156,182.5,82518
+2009,2008-09,wheat,Duhok,governorate,all,615452,405,249258
+2010,2009-10,wheat,Duhok,governorate,all,845288,276.53,233751
+2011,2010-11,wheat,Duhok,governorate,all,886921,233.43,207031
+2012,2011-12,wheat,Duhok,governorate,all,711148,163,116243
+2013,2012-13,wheat,Duhok,governorate,all,710008,485.9,384104
+2014,2013-14,wheat,Duhok,governorate,all,866410,327,283125
+2015,2014-15,wheat,Duhok,governorate,all,776478,431,334519
+2016,2015-16,wheat,Duhok,governorate,all,690751,477,329228
+2017,2016-17,wheat,Duhok,governorate,irrigated,6291,837.4,5268
+2017,2016-17,wheat,Duhok,governorate,rainfed,635171,400.2,254188
+2018,2017-18,wheat,Duhok,governorate,all,761277,400,304511
+2019,2018-19,wheat,Duhok,governorate,all,833143,750,624857
+2020,2019-20,wheat,Duhok,governorate,irrigated,79590,750,59693
+2020,2019-20,wheat,Duhok,governorate,rainfed,874665,750,655999
+2021,2020-21,wheat,Duhok,governorate,all,967772,750,725829
+2022,2021-22,wheat,Duhok,governorate,all,1023443,468.6,479620
+2023,2022-23,wheat,Duhok,governorate,all,965680,591,570956
+2024,2023-24,wheat,Duhok,governorate,all,964027,900,867624
+2017,2016-17,wheat,Halabja,governorate,irrigated,13,,
+2017,2016-17,wheat,Halabja,governorate,rainfed,61362,506,31066
+2018,2017-18,wheat,Halabja,governorate,all,69975,600,41985
+2019,2018-19,wheat,Halabja,governorate,all,78219,800,62575
+2020,2019-20,wheat,Halabja,governorate,all,66600,600,39960
+2021,2020-21,wheat,Halabja,governorate,all,60966,800,48772
+2022,2021-22,wheat,Halabja,governorate,all,50416,700,35291
+2023,2022-23,wheat,Halabja,governorate,all,67150,770,51730
+2024,2023-24,wheat,Halabja,governorate,all,67150,850,57078
+2013,2012-13,wheat,Garmiyan,administration,all,272719,200,52992
+2014,2013-14,wheat,Garmiyan,administration,all,161595,226,36538
+2015,2014-15,wheat,Garmiyan,administration,all,104950,349,36611
+2016,2015-16,wheat,Garmiyan,administration,all,307051,549,168706
+2017,2016-17,wheat,Garmiyan,administration,irrigated,46508,392,18227
+2017,2016-17,wheat,Garmiyan,administration,rainfed,303892,173.8,52807
+2018,2017-18,wheat,Garmiyan,administration,all,392000,415,162680
+2019,2018-19,wheat,Garmiyan,administration,all,247618,659,163180
+2020,2019-20,wheat,Garmiyan,administration,all,287150,345,99067
+2021,2020-21,wheat,Garmiyan,administration,all,687450,630,45879
+2022,2021-22,wheat,Garmiyan,administration,all,578950,107,62216
+2023,2022-23,wheat,Garmiyan,administration,all,578950,107,62216
+2024,2023-24,wheat,Garmiyan,administration,all,468000,450,210500
+2024,2023-24,wheat,Raparin,administration,all,185750,720,133740
+2024,2023-24,wheat,Soran,administration,all,22525,250,5631
+2024,2023-24,wheat,Zakho,administration,all,123500,800,98800
+1981,1980-81,barley,Kurdistan Region,region,all,729140,200.7,146323
+1982,1981-82,barley,Kurdistan Region,region,all,708100,139,98406
+1983,1982-83,barley,Kurdistan Region,region,all,757981,150.2,113878
+1984,1983-84,barley,Kurdistan Region,region,all,839631,45.5,38237
+1985,1984-85,barley,Kurdistan Region,region,all,950123,270.7,257220
+1986,1985-86,barley,Kurdistan Region,region,all,684532,240,164276
+1987,1986-87,barley,Kurdistan Region,region,all,454070,224,101722
+1988,1987-88,barley,Kurdistan Region,region,all,232410,219.9,51106
+1989,1988-89,barley,Kurdistan Region,region,all,537043,70.6,37933
+1990,1989-90,barley,Kurdistan Region,region,all,1114444,211.8,235999
+1991,1990-91,barley,Kurdistan Region,region,all,673348,117.6,79172
+1992,1991-92,barley,Kurdistan Region,region,all,701447,177.9,124819
+1993,1992-93,barley,Kurdistan Region,region,all,491592,218.5,107430
+1994,1993-94,barley,Kurdistan Region,region,all,581461,200.6,116624
+1995,1994-95,barley,Kurdistan Region,region,all,589510,200.3,118108
+1996,1995-96,barley,Kurdistan Region,region,all,448937,229.9,103218
+1997,1996-97,barley,Kurdistan Region,region,all,377702,190.5,71944
+1998,1997-98,barley,Kurdistan Region,region,all,552708,188.4,104108
+1999,1998-99,barley,Kurdistan Region,region,all,468975,100.3,47050
+2000,1999-00,barley,Kurdistan Region,region,all,678405,128.3,87039
+2001,2000-01,barley,Kurdistan Region,region,all,909076,249.2,226546
+2002,2001-02,barley,Kurdistan Region,region,all,1056275,322.7,340892
+2003,2002-03,barley,Kurdistan Region,region,all,731759,262.4,191979
+2004,2003-04,barley,Kurdistan Region,region,all,1065014,261.6,278569
+2005,2004-05,barley,Kurdistan Region,region,all,1412175,309.6,437249
+2006,2005-06,barley,Kurdistan Region,region,all,1565973,208,325754
+2007,2006-07,barley,Kurdistan Region,region,all,1736920,351.3,610118
+2008,2007-08,barley,Kurdistan Region,region,all,992855,70.2,69733
+2009,2008-09,barley,Kurdistan Region,region,all,1357670,273.2,370952
+2010,2009-10,barley,Kurdistan Region,region,all,1091295,196.1,213955
+2011,2010-11,barley,Kurdistan Region,region,all,460942,122.7,56549
+2012,2011-12,barley,Kurdistan Region,region,all,339407,123,41740
+2013,2012-13,barley,Kurdistan Region,region,all,409349,342.1,140020
+2014,2013-14,barley,Kurdistan Region,region,all,663074,293.5,194637
+2015,2014-15,barley,Kurdistan Region,region,all,939820,217.9,204758
+2016,2015-16,barley,Kurdistan Region,region,all,752280,244.1,183655
+2017,2016-17,barley,Kurdistan Region,region,irrigated,5637,390.8,2203
+2017,2016-17,barley,Kurdistan Region,region,rainfed,341451,259.9,88738
+2018,2017-18,barley,Kurdistan Region,region,all,575256,223.7,128676
+2019,2018-19,barley,Kurdistan Region,region,all,658810,427,281323
+2020,2019-20,barley,Kurdistan Region,region,all,525472,516,271153
+2021,2020-21,barley,Kurdistan Region,region,all,510836,311,158875
+2022,2021-22,barley,Kurdistan Region,region,all,511230,342.6,175142
+2023,2022-23,barley,Kurdistan Region,region,all,509405,365,185698
+2024,2023-24,barley,Kurdistan Region,region,all,481484,479,230755
+1981,1980-81,barley,Erbil,governorate,all,496038,195,96727
+1982,1981-82,barley,Erbil,governorate,all,495924,110,54552
+1983,1982-83,barley,Erbil,governorate,all,495764,131,64945
+1984,1983-84,barley,Erbil,governorate,all,516731,26,13435
+1985,1984-85,barley,Erbil,governorate,all,612389,288,176368
+1986,1985-86,barley,Erbil,governorate,all,478090,260,124303
+1987,1986-87,barley,Erbil,governorate,all,395613,220,87035
+1988,1987-88,barley,Erbil,governorate,all,197227,212,41812
+1989,1988-89,barley,Erbil,governorate,all,481640,52,25045
+1990,1989-90,barley,Erbil,governorate,all,1030435,204,210209
+1991,1990-91,barley,Erbil,governorate,all,642550,118,75821
+1992,1991-92,barley,Erbil,governorate,all,593216,190,112711
+1993,1992-93,barley,Erbil,governorate,all,267000,191,50997
+1994,1993-94,barley,Erbil,governorate,all,325705,227,73935
+1995,1994-95,barley,Erbil,governorate,all,305760,205.5,62834
+1996,1995-96,barley,Erbil,governorate,all,310412,230,71395
+1997,1996-97,barley,Erbil,governorate,all,159628,215,34320
+1998,1997-98,barley,Erbil,governorate,all,222234,152.94,33988
+1999,1998-99,barley,Erbil,governorate,all,158780,103.5,16434
+2000,1999-00,barley,Erbil,governorate,all,274948,84.8,23316
+2001,2000-01,barley,Erbil,governorate,all,325153,221.8,72119
+2002,2001-02,barley,Erbil,governorate,all,438989,343.5,150793
+2003,2002-03,barley,Erbil,governorate,all,416124,228,94876
+2004,2003-04,barley,Erbil,governorate,all,746760,234.46,175085
+2005,2004-05,barley,Erbil,governorate,all,742643,360,267351
+2006,2005-06,barley,Erbil,governorate,all,970175,175,169781
+2007,2006-07,barley,Erbil,governorate,all,966270,360,347857
+2008,2007-08,barley,Erbil,governorate,all,640505,4,2562
+2009,2008-09,barley,Erbil,governorate,all,806420,270,217733
+2010,2009-10,barley,Erbil,governorate,all,432020,139.08,60084
+2011,2010-11,barley,Erbil,governorate,all,390558,95.28,37212
+2012,2011-12,barley,Erbil,governorate,all,110176,105.59,11633
+2013,2012-13,barley,Erbil,governorate,all,137140,432.3,57088
+2014,2013-14,barley,Erbil,governorate,all,326043,322,105000
+2015,2014-15,barley,Erbil,governorate,all,416959,203,84643
+2016,2015-16,barley,Erbil,governorate,all,328000,250,82000
+2017,2016-17,barley,Erbil,governorate,irrigated,1506,577.9,1448
+2017,2016-17,barley,Erbil,governorate,rainfed,79605,304.1,24206
+2018,2017-18,barley,Erbil,governorate,all,169713,113,19178
+2019,2018-19,barley,Erbil,governorate,all,248122,650,161254
+2020,2019-20,barley,Erbil,governorate,irrigated,6437,600,3862
+2020,2019-20,barley,Erbil,governorate,rainfed,176461,600,105877
+2021,2020-21,barley,Erbil,governorate,all,148466,420,18490
+2022,2021-22,barley,Erbil,governorate,all,84365,300,11119
+2023,2022-23,barley,Erbil,governorate,all,100086,308,30862
+2024,2023-24,barley,Erbil,governorate,all,69709,750,52282
+1981,1980-81,barley,Sulaymaniyah,governorate,all,188696,200,37739
+1982,1981-82,barley,Sulaymaniyah,governorate,all,192218,190,36521
+1983,1982-83,barley,Sulaymaniyah,governorate,all,222027,186,41297
+1984,1983-84,barley,Sulaymaniyah,governorate,all,275702,60,16542
+1985,1984-85,barley,Sulaymaniyah,governorate,all,284996,223,63554
+1986,1985-86,barley,Sulaymaniyah,governorate,all,144476,148,21382
+1987,1986-87,barley,Sulaymaniyah,governorate,all,43050,198,8524
+1988,1987-88,barley,Sulaymaniyah,governorate,all,17572,198,3479
+1989,1988-89,barley,Sulaymaniyah,governorate,all,34536,204,7045
+1990,1989-90,barley,Sulaymaniyah,governorate,all,55760,270,15055
+1991,1990-91,barley,Sulaymaniyah,governorate,all,23908,86,2056
+1992,1991-92,barley,Sulaymaniyah,governorate,all,82530,100,8253
+1993,1992-93,barley,Sulaymaniyah,governorate,all,166485,184,30633
+1994,1993-94,barley,Sulaymaniyah,governorate,all,184306,123,22683
+1995,1994-95,barley,Sulaymaniyah,governorate,all,212300,166,35197
+1996,1995-96,barley,Sulaymaniyah,governorate,all,69550,170,11823
+1997,1996-97,barley,Sulaymaniyah,governorate,all,146056,154,22493
+1998,1997-98,barley,Sulaymaniyah,governorate,all,247545,200,49583
+1999,1998-99,barley,Sulaymaniyah,governorate,all,231191,100,23119
+2000,1999-00,barley,Sulaymaniyah,governorate,all,330197,141,46515
+2001,2000-01,barley,Sulaymaniyah,governorate,all,430220,240,103210
+2002,2001-02,barley,Sulaymaniyah,governorate,all,489109,293,143162
+2003,2002-03,barley,Sulaymaniyah,governorate,all,173780,340,59085
+2004,2003-04,barley,Sulaymaniyah,governorate,all,208636,344,71771
+2005,2004-05,barley,Sulaymaniyah,governorate,all,498732,241,120194
+2006,2005-06,barley,Sulaymaniyah,governorate,all,432822,241,104310
+2007,2006-07,barley,Sulaymaniyah,governorate,all,569750,351,199982
+2008,2007-08,barley,Sulaymaniyah,governorate,all,206260,269,55484
+2009,2008-09,barley,Sulaymaniyah,governorate,all,362100,225,81342
+2010,2009-10,barley,Sulaymaniyah,governorate,all,459550,205,94315
+2011,2010-11,barley,Sulaymaniyah,governorate,all,,,
+2012,2011-12,barley,Sulaymaniyah,governorate,all,179140,125,22406
+2013,2012-13,barley,Sulaymaniyah,governorate,all,146413,375,46199
+2014,2013-14,barley,Sulaymaniyah,governorate,all,189014,274,51708
+2015,2014-15,barley,Sulaymaniyah,governorate,all,379970,255,96890
+2016,2015-16,barley,Sulaymaniyah,governorate,all,236690,280,66275
+2017,2016-17,barley,Sulaymaniyah,governorate,irrigated,599,408,244
+2017,2016-17,barley,Sulaymaniyah,governorate,rainfed,152154,294,44657
+2018,2017-18,barley,Sulaymaniyah,governorate,all,299950,250,74988
+2019,2018-19,barley,Sulaymaniyah,governorate,all,299950,250,74988
+2020,2019-20,barley,Sulaymaniyah,governorate,all,248080,400,99232
+2021,2020-21,barley,Sulaymaniyah,governorate,all,266270,400,106508
+2022,2021-22,barley,Sulaymaniyah,governorate,all,277290,402.7,111651
+2023,2022-23,barley,Sulaymaniyah,governorate,all,258194,404,104288
+2024,2023-24,barley,Sulaymaniyah,governorate,all,295455,400,118182
+1981,1980-81,barley,Duhok,governorate,all,44406,266.99,11856
+1982,1981-82,barley,Duhok,governorate,all,19958,374.5,7333
+1983,1982-83,barley,Duhok,governorate,all,40190,190,7636
+1984,1983-84,barley,Duhok,governorate,all,47198,175.01,8260
+1985,1984-85,barley,Duhok,governorate,all,52738,328,17298
+1986,1985-86,barley,Duhok,governorate,all,61966,300,18590
+1987,1986-87,barley,Duhok,governorate,all,15407,400.01,6163
+1988,1987-88,barley,Duhok,governorate,all,17611,330.2,5815
+1989,1988-89,barley,Duhok,governorate,all,20867,280.01,5843
+1990,1989-90,barley,Duhok,governorate,all,28249,380.01,10735
+1991,1990-91,barley,Duhok,governorate,all,6890,187.95,1295
+1992,1991-92,barley,Duhok,governorate,all,25701,149.99,3855
+1993,1992-93,barley,Duhok,governorate,all,58107,444.01,25800
+1994,1993-94,barley,Duhok,governorate,all,71450,280,20006
+1995,1994-95,barley,Duhok,governorate,all,71450,280.99,20077
+1996,1995-96,barley,Duhok,governorate,all,68975,289.96,20000
+1997,1996-97,barley,Duhok,governorate,all,72018,210.1,15131
+1998,1997-98,barley,Duhok,governorate,all,82929,247.64,20537
+1999,1998-99,barley,Duhok,governorate,all,79004,94.9,7497
+2000,1999-00,barley,Duhok,governorate,all,73260,234.9,17209
+2001,2000-01,barley,Duhok,governorate,all,153703,333.2,51217
+2002,2001-02,barley,Duhok,governorate,all,128177,366.2,46937
+2003,2002-03,barley,Duhok,governorate,all,141855,268,38017
+2004,2003-04,barley,Duhok,governorate,all,109618,289.3,31712
+2005,2004-05,barley,Duhok,governorate,all,170800,291,49703
+2006,2005-06,barley,Duhok,governorate,all,162976,317,51663
+2007,2006-07,barley,Duhok,governorate,all,200900,310,62279
+2008,2007-08,barley,Duhok,governorate,all,146090,80,11687
+2009,2008-09,barley,Duhok,governorate,all,189150,380,71877
+2010,2009-10,barley,Duhok,governorate,all,199725,298.19,59556
+2011,2010-11,barley,Duhok,governorate,all,70384,274.74,19337
+2012,2011-12,barley,Duhok,governorate,all,50091,153.75,7701
+2013,2012-13,barley,Duhok,governorate,all,53127,395.3,22575
+2014,2013-14,barley,Duhok,governorate,all,78797,164,12929
+2015,2014-15,barley,Duhok,governorate,all,37941,243,9235
+2016,2015-16,barley,Duhok,governorate,all,37770,270,10200
+2017,2016-17,barley,Duhok,governorate,irrigated,179,449,80
+2017,2016-17,barley,Duhok,governorate,rainfed,14681,384.1,5639
+2018,2017-18,barley,Duhok,governorate,all,42040,350,14714
+2019,2018-19,barley,Duhok,governorate,all,45757,450,20591
+2020,2019-20,barley,Duhok,governorate,all,59824,750,44868
+2021,2020-21,barley,Duhok,governorate,all,41865,750,31399
+2022,2021-22,barley,Duhok,governorate,all,72560,587.6,42636
+2023,2022-23,barley,Duhok,governorate,all,77620,553,42946
+2024,2023-24,barley,Duhok,governorate,all,56500,600,33900
+2017,2016-17,barley,Halabja,governorate,rainfed,1611,390,629
+2018,2017-18,barley,Halabja,governorate,all,5123,300,1536
+2019,2018-19,barley,Halabja,governorate,all,2531,300,759
+2020,2019-20,barley,Halabja,governorate,all,945,299,283
+2021,2020-21,barley,Halabja,governorate,all,685,400,274
+2022,2021-22,barley,Halabja,governorate,all,5080,300,1524
+2023,2022-23,barley,Halabja,governorate,all,1570,382,600
+2024,2023-24,barley,Halabja,governorate,all,1570,300,471
+2013,2012-13,barley,Garmiyan,administration,all,72669,207,14158
+2014,2013-14,barley,Garmiyan,administration,all,69220,361,25000
+2015,2014-15,barley,Garmiyan,administration,all,104950,133,13990
+2016,2015-16,barley,Garmiyan,administration,all,149820,168,25180
+2017,2016-17,barley,Garmiyan,administration,irrigated,3354,129,431
+2017,2016-17,barley,Garmiyan,administration,rainfed,93401,146,13607
+2018,2017-18,barley,Garmiyan,administration,all,58430,313,18260
+2019,2018-19,barley,Garmiyan,administration,all,62450,380,23731
+2020,2019-20,barley,Garmiyan,administration,all,33725,505,17031
+2021,2020-21,barley,Garmiyan,administration,all,53550,550,2204
+2022,2021-22,barley,Garmiyan,administration,all,71935,114,8212
+2023,2022-23,barley,Garmiyan,administration,all,71935,114,8212
+2024,2023-24,barley,Garmiyan,administration,all,42500,479,20340
+2024,2023-24,barley,Raparin,administration,all,7900,400,3160
+2024,2023-24,barley,Soran,administration,all,6150,200,1230
+2024,2023-24,barley,Zakho,administration,all,6150,200,1230
