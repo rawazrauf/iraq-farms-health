@@ -1,6 +1,6 @@
 # National accuracy assessment of the 2025-26 crop map: protocol
 
-**Status: DRAFT 2, 3 Dec 2026 (draft 1 the same evening). Not yet registered. No point has been drawn and nothing has been labelled.**
+**Status: DRAFT 3, 7 Dec 2026 (draft 2 3 Dec, draft 1 the same evening). Not yet registered. No point has been drawn and nothing has been labelled.** Draft 3 follows an external reviewer's comments; the changes are listed in section 11.
 This draft is public so that researchers can comment on it before it is fixed. Comments and suggestions are welcome: open an issue on this repository or write to Iraq Farms Health (iraqfarmshealth.com).
 Once Rawaz approves it, this file, the sampling scripts and the seed are deposited on Zenodo (time-stamped, with a DOI) **before** the sample is drawn. From then on nothing in sections 1–8 changes; any later change is added as a dated amendment at the end and reported both ways.
 
@@ -18,6 +18,8 @@ This replaces the two regional assessments (`../accuracy_south_2026`, `../accura
 1. **Cropland:** where the map says cropland (any code > 0), was the land farmed in the 2025-26 season? And how much farmed land does the map leave out?
 2. **Winter crop on farmland:** how much land carried a winter crop in 2025-26 (sown roughly Oct–Feb, harvested by July), with a 95% confidence interval, nationally and for three regions.
 3. **The map's cereal classes against it:** user's and producer's accuracy of *confident cereal* (the map's default) and of *confident + doubtful cereal*, for "winter crop on farmland".
+
+**The reference is human.** Every accuracy and area estimate is computed from labels made by independent human researchers (Assessment B, section 5). Labels made with AI assistance (Assessment A) are reported only as a comparison with the human labels, never as reference data.
 
 **Not answered here:** wheat versus barley, and cereal versus other winter crops (pulses, vegetables, fodder). Imagery cannot separate them reliably. They get their own protocol, based on farmers' own reports through a feedback tool in the app (to be built later). So the cereal figures here are **upper bounds**: user's accuracy against winter crop is at least the user's accuracy for cereal, and the winter-crop area is at least the cereal area.
 
@@ -42,7 +44,7 @@ This replaces the two regional assessments (`../accuracy_south_2026`, `../accura
 
 That gives 6 strata × 3 regions = **18 strata**.
 
-**Size:** about **1,800 points**, for a 95% interval of about ±5% of the national winter-crop-on-farmland area. Allocation is close to Neyman allocation, using the two regional assessments for the expected shares, with at least 50 points in every stratum. Planning numbers (to be recomputed exactly from the map by `strata_area.py` before drawing, and fixed in `design.json`):
+**Size of the full sample:** about **1,800 points**. It is the frame from which the human reference subsample is drawn (below), and it leaves room to label more points by hand if more researchers join (section 5); if all 1,800 were human-labelled, the 95% interval would be about ±5% of the national winter-crop-on-farmland area. Allocation is close to Neyman allocation, using the two regional assessments for the expected shares, with at least 50 points in every stratum. Planning numbers (to be recomputed exactly from the map by `strata_area.py` before drawing, and fixed in `design.json`):
 
 | | Area (Mha, planning) | Expected winter crop | Points |
 |---|---|---|---|
@@ -57,6 +59,8 @@ That gives 6 strata × 3 regions = **18 strata**.
 Each row is split across the three regions in proportion to its Neyman share, with at least 50 points per region-stratum.
 
 **Drawing:** within each stratum, points go to the map cells by a multinomial draw weighted by the stratum's ground area in each cell, then to uniform random pixels of that stratum (as in both regional assessments). Seed **20261204**, fixed in this protocol. Points are shuffled and numbered P0001–P1800, so the number says nothing about the class. Re-running the scripts reproduces every file byte for byte.
+
+**The human-labelled subsample (Assessment B) is stratified too.** From the full sample, **400 points** are drawn by stratified random sampling (seed 20261206) over the same 18 strata: at least **15 points in every region-stratum** (270 points), and the other 130 by Neyman allocation using the same planning shares. Within each stratum the 400 are a simple random draw from that stratum's sample points, so they are themselves a stratified random sample with known inclusion probabilities, and every region gets about 130 points or more. The exact numbers are computed by `draw_sample.py` from `strata_area.json` and fixed in `design.json` before drawing. Planning precision for B: about ±11% on the national winter-crop-on-farmland area, about ±8 percentage points on the user's accuracy of confident cereal, and about ±20% on each region's area.
 
 **Files:** `points.csv` (id, lat, lon: the only file labellers or labelling steps read); `map_key.csv` (id, stratum, region, pixel code: SHA-256 published at registration, **not opened until all labels of both assessments are final**); `design.json`, `strata_area.json`.
 
@@ -95,29 +99,33 @@ These records allow the results to be split by source (for example, agreement on
 
 ## 5. Two assessments of the same sample
 
-**Assessment A (Claude): every point.**
-- Labelled by Claude from the material in section 4, in a shuffled order (seed 20261205), blind to the map key.
-- The curve rules of the regional assessments are run first as a guide (kept in the output), but every point gets a judged label for Q1 and Q2.
-- When all 1,800 are labelled, the label file is frozen and its SHA-256 posted (commit and project notes) **before** the key is opened.
-- Limitations, stated in the results: Claude works on this project, so A is not independent. And Claude can use the curve, the Sentinel-2 images, Esri and EOX, but not Google Earth's dated historical imagery, so A's records will show that source as unused while the researchers have it.
-
-**Assessment B (independent researchers): a random subset.**
-- A simple random subsample of **400 points** of the full sample (seed 20261206). Because it is a random part of a probability sample, it is itself a probability sample with known weights, so B gives its own, independent estimate. Its interval is about √(1800/400) ≈ 2.1 times wider than A's: about ±11% on the national winter-crop-on-farmland area, and about ±7 percentage points on the user's accuracy of confident cereal (about 90 confident-cereal points).
-- **Two researchers** recruited by Rawaz, each labelling **all 400 points** independently, with no contact with each other or with Claude about the points. At 1–2 minutes a point that is about 7–13 hours each.
-- They get a package: the labelling page (works in any browser; imagery loads from the web), the criteria, 20 practice points with worked answers (drawn outside the sample), and a CSV template. They return the CSV to Rawaz.
+**Assessment B (independent researchers): the reference, on the 400-point stratified subsample (section 3).**
+- **Two researchers**, each labelling **all 400 points** independently, with no contact with each other or with Claude about the points. At 1–2 minutes a point that is about 7–13 hours each, which can be spread over several weeks.
+- They get a package: the labelling page (works in any browser; imagery loads from the web, including dated Google Earth imagery through its link), the criteria, 20 practice points with worked answers (drawn outside the sample), and a CSV template. They return the CSV to Rawaz.
 - They are not told the map's classes, the share of each class in the sample, or Assessment A's labels. Their names, background and time spent are recorded (with their consent) for the paper.
-- **B's consensus label:** where the two researchers agree, their answer. Where they disagree, the point is *unsure* in B's estimate (reported both ways, as a bound). Claude does not settle disagreements. The disagreements are reported as such and are part of the result.
+- **Stage 1, independent labels.** Each researcher's 400 labels are frozen as returned and their SHA-256 posted. Agreement between the two researchers is computed on these frozen labels: percentage agreement and Cohen's kappa, for Q1, Q2 and the reference class, overall and by region and stratum.
+- **Stage 2, blind reconciliation.** Every point where the two disagree is re-examined by the two researchers together, with both first answers, notes and decisive sources in front of them, but still without the map class or any other information about the stratum. They agree a label, or record the point as *unresolved* with a note. Changes are logged point by point.
+- **Stage 3, third expert.** Unresolved points go to a third expert in remote sensing of Iraqi agriculture who did not label the subsample, under the same blindness. The adjudicator picks a label (including *unsure*) and writes a one-line reason.
+- **B's final label** = the agreed Stage 1 answer, else the Stage 2 answer, else the Stage 3 answer. Claude never settles a disagreement.
 - If a third researcher joins later, the protocol is amended before any B label is returned: each point is then labelled by two of the three in rotation, so B covers more points with the same work per person.
+
+**Assessment A (Claude): every point of the full sample, comparison only.**
+- Labelled by Claude from the material in section 4, in a shuffled order (seed 20261205), blind to the map key. The curve rules of the regional assessments are run first as a guide (kept in the output), but every point gets a judged label for Q1 and Q2.
+- When all points are labelled, the label file is frozen and its SHA-256 posted (commit and project notes) **before** the key is opened and before any B label is seen.
+- **A is not reference data.** It does not meet the standard that reference data must be more accurate than the map: Claude works on this project, so A is not independent, and Claude cannot use Google Earth's dated historical imagery. A is used only to measure how far AI-assisted labelling agrees with the human reference on the 400 common points (kappa, and the error pattern by stratum). Estimates computed from A on the full sample may appear in a supplementary table, labelled as not reference-based; they are never the headline and never replace B.
 
 ## 6. Estimation
 
 - Olofsson et al. (2014) stratified estimators: area-weighted error matrix from the stratum weights, overall accuracy, user's and producer's accuracy, error-adjusted area with 95% intervals; regions and governorates as domain estimates.
-- *Unsure* points are left out of the headline and reported both ways (all yes / all no) as bounds.
-- **Headline results:**
-  - **B consensus** on the 400-point subsample: the independent estimate.
-  - **A** on the full 1,800 points: the precise estimate.
-  - **Agreement**: researcher 1 against researcher 2, and each researcher and B's consensus against A (percentage agreement and Cohen's kappa, for Q1, Q2 and the reference class, overall and by stratum). With 400 points kappa is known to about ±0.05. If A and B differ beyond their intervals, B is preferred and the difference is reported.
-  - **By decisive source**: agreement and the reference class split by the source that decided each answer.
+- B's stratified subsample is analysed with its own stratum weights (stratum areas from `strata_area.json`, sample counts from `design.json`).
+- *Unsure* final labels are left out of the headline and reported both ways (all yes / all no) as bounds.
+- **Headline results (all from B's final labels):**
+  - error matrix, overall, user's and producer's accuracy, and error-adjusted winter-crop-on-farmland area with 95% intervals, nationally and for the three regions.
+- **Reported with them:**
+  - **Inter-rater agreement** before reconciliation (Stage 1): percentage agreement and Cohen's kappa between the two researchers, overall and by region and stratum (kappa known to about ±0.05 with 400 points); how many points were settled in Stage 2 and Stage 3.
+  - **Sensitivity to reconciliation:** the headline estimates recomputed with each researcher's Stage 1 labels alone, and with Stage 1 disagreements left as unsure.
+  - **AI-assisted labels:** agreement of A with B's final labels on the 400 common points (kappa, by stratum).
+  - **By decisive source:** agreement and the reference class split by the source that decided each answer.
 - Checks: estimates re-run from the saved label files in a separate step; bootstrap intervals compared with the analytic ones; a random 10% of A's labels re-examined by Claude blind to its first answer (repeatability).
 
 ## 7. Outside comparison (not accuracy)
@@ -132,7 +140,7 @@ These records allow the results to be split by source (for example, agreement on
 4. Curves and Sentinel-2 images fetched for all points (Colab, Planetary Computer).
 5. Labelling page and researcher package built and tested; package sent to the researchers (Assessment B starts).
 6. Assessment A labelled; label file frozen and its SHA-256 posted.
-7. Researchers' CSVs collected; B consensus built.
+7. Researchers' CSVs collected and frozen (Stage 1, SHA-256 posted); agreement computed; blind reconciliation (Stage 2); third expert for unresolved points (Stage 3); B's final labels frozen.
 8. Key opened; estimates, agreement and the comparison with official statistics; results README.
 
 ## 9. Changes from the regional assessments, and why
@@ -143,10 +151,21 @@ These records allow the results to be split by source (for example, agreement on
 - **Independent human labellers** (Assessment B) on a probability subsample, because the manual look at curves proved poorly repeatable (54% agreement on re-review in the south).
 - **Not cropland split by FTW farmland**, because that is where the missed farmland was.
 - **Registered before the sample exists.**
+- **The reference is human and reconciled.** Earlier assessments used Claude's labels as the reference, with one person spot-checking a subset; here independent researchers make the reference, with a reconciliation procedure fixed in advance.
 
 ## 10. Assumptions in this draft (to confirm or change)
 
-- **Labellers:** Assessment A by Claude on all points; Assessment B by two researchers on a 400-point subset, each labelling all 400 (to be confirmed once the researchers say how much time they can give).
-- **Sample size:** about 1,800 points, targeting about ±5% on the national winter-crop-on-farmland area.
+- **Labellers:** Assessment B (the reference) by two researchers on a 400-point stratified subsample, each labelling all 400, plus a third expert for unresolved points (to be confirmed once the researchers say how much time they can give). Assessment A by Claude on all points, as a comparison only.
+- **Sample size:** a full sample of about 1,800 points, of which 400 (stratified) are labelled by the researchers: about ±11% on the national winter-crop-on-farmland area from the human reference.
 - **Registration:** on Zenodo before drawing.
-- **Seeds:** 20261204 (sample), 20261205 (A's labelling order), 20261206 (B subset).
+- **Seeds:** 20261204 (sample), 20261205 (A's labelling order), 20261206 (B's stratified subsample).
+
+## 11. Use of the reference points, and changes in draft 3
+
+**Kept apart from model training.** The sample points and their labels are used only to assess the map. They are never used to train, tune or select a classification model. Any later machine-learning work (for example a local model on Sentinel-2 time series, benchmarked against WorldCereal, separating rain-fed cereals from spring grassland in the north, or separating wheat from barley) uses separate labelled data, such as ground records and points drawn outside this sample, and is assessed against this reference only as an independent test set.
+
+**Changes from draft 2 (7 Dec 2026), after an external reviewer's comments:**
+1. **Reference data:** the human labels (Assessment B) are now the only reference for every estimate. Claude's labels (Assessment A) were the "precise estimate" in draft 2; they are now a comparison only, because reference data must be more accurate than the map (Olofsson et al. 2014) and A has neither independence nor dated Google Earth imagery.
+2. **Disagreements:** draft 2 left points where the two researchers disagreed as *unsure*. Draft 3 computes kappa on the frozen independent labels first, then resolves disagreements by blind reconciliation and, if needed, a third expert.
+3. **Subsample:** draft 2 drew the 400 human points as a simple random subsample of the full sample, which could leave some region-strata with very few points. Draft 3 draws them by stratified sampling with at least 15 points in every region-stratum.
+4. **New:** the rule above that the reference points are never used for model training.
