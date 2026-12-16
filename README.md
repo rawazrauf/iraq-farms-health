@@ -6,6 +6,15 @@
 
 Tap any field on the map to see how healthy its crops are right now, view a two-year trend, and compare this season to last year. Works in **English**, **Arabic (العربية)**, and **Kurdish (کوردی)**. Every reading can be independently verified against the European Space Agency's Copernicus Browser.
 
+<p align="center">
+  <img src="media/app-playback.gif" width="720" alt="Watch month by month on one field south of Baghdad: the field turns green in late winter, peaks in March, and is bare after harvest, while the card's chart follows each month over two years.">
+  <br><sub>Watch month by month: two years of Sentinel-2 images of one field, with its greenness chart (<a href="media/app-playback.mp4">video</a>).</sub>
+</p>
+
+| A field's card | The shareable field report |
+|---|---|
+| <img src="media/app-field-card.jpg" width="440" alt="The card for field FTW-1NQUSP: greenness 0.15, about the same as a year ago, wheat or barley in 2021, 449 mm of rain this year against 288 mm last year, and a two-year chart."> | <img src="media/app-field-report.jpg" width="200" alt="The field report: monthly greenness and rainfall for two years, twelve monthly images of the field, and a comparison with nearby fields."> |
+
 ---
 
 ## What it does
@@ -56,6 +65,12 @@ For a full description of the data sources, the NDVI calculation, and the tool's
 
 The site also shows a 2025-26 winter-cereal map of Iraq (served from `https://data.iraqfarmshealth.com/crops/2026/`), made with the ESA WorldCereal models at 10 m resolution. **Before quoting a number from it, read [`crops/DATA.md`](crops/DATA.md):** it explains the pixel codes, the three area figures each class has (`ha`, `ha_cereal70`, `ha_sure`), which one to quote, and the misreadings that have already happened.
 
+| Whole country | Kirkuk, at 10 m | Centre pivots, Ain Al Tamur |
+|---|---|---|
+| <img src="media/crop-map-national.jpg" alt="The 2025-26 crop map of Iraq with national and regional totals in hectares."> | <img src="media/crop-map-kirkuk-10m.jpg" alt="Fields in Kirkuk governorate at 10 m: wheat in gold, barley in magenta, cropland with no winter crop in khaki."> | <img src="media/crop-map-ain-al-tamur-pivots.jpg" alt="Centre-pivot fields in the desert at Ain Al Tamur, Karbala, classed as wheat or barley."> |
+
+The pictures are explained, with their credits, in [`media/`](media/README.md).
+
 Its accuracy has been checked against each location's own Sentinel-2 history, for the "confident cereal" map (the default):
 
 - **Southern tiles (67 tiles, 10.5 Mha), stratified random sample of 575 points:** where the map says "confident cereal", a winter crop grew 96% of the time (95% CI 92–99%). The map catches 71% (65–77%) of the winter-crop area. Winter-crop area 1.91 Mha (1.75–2.06), against 1.41 Mha mapped.
@@ -100,6 +115,7 @@ This repository is deployed via **GitHub Pages** with a custom domain.
 | `crops/` | The crop page, its map code, the season pilot layer (`2026p/`) and [`DATA.md`](crops/DATA.md), the guide to the crop map's codes and numbers. The 2025-26 map itself is on R2. |
 | `tools/` | Notebooks that build and publish the crop map (WorldCereal on CDSE openEO). |
 | `validation/` | How the crop map was checked: method, data, scripts and results. |
+| `media/` | Screenshots and a screen recording of the site, used in this README and in write-ups (CC BY-NC-SA 4.0, because of the EOX background). |
 
 The map library (MapLibre GL JS) and PMTiles are loaded from a public CDN (jsDelivr), pinned to specific versions for stability, so they are not committed to this repo.
 
@@ -136,6 +152,7 @@ The map lists the credits for what is on screen under its ⓘ button, and the fi
 - **Code** (`index.html`, `crops/`, `tools/`, `validation/` scripts): [MIT](LICENSE).
 - **Crop map data** (`https://data.iraqfarmshealth.com/crops/2026/`, `crops/2026p/`): CC BY 4.0. Credit: "Crop types: ESA WorldCereal system, run by Iraq Farms Health on Copernicus Data Space. Contains modified Copernicus Sentinel data 2025–2026."
 - **Validation data** (`validation/`): CC BY 4.0. Credit: "Iraq Farms Health".
+- **Screenshots and recordings** (`media/`): CC BY-NC-SA 4.0, because they show the EOxCloudless background; credits in [`media/README.md`](media/README.md).
 - **Third-party data** shown in the app (EOxCloudless, Esri reference layers, Fields of the World, WorldCereal 2021, JRC water, NASA GIBS, Open-Meteo) stays under its providers' own terms; follow the links above.
 
 ---
