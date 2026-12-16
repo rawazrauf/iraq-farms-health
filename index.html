@@ -1075,8 +1075,10 @@ async function dbgProbe(){
     ["POST search text/plain",H+"/api/stac/v1/search", {method:"POST",headers:{"Content-Type":"text/plain"},
                                  body:JSON.stringify({collections:["sentinel-2-l2a"],bbox:bb.split(",").map(Number),limit:1})}],
     ["GET search sortby",     H+"/api/stac/v1/search?collections=sentinel-2-l2a&bbox="+bb+"&sortby=%2Beo:cloud_cover&limit=2", {}],
-    ["POST stats blob (new)", H+"/api/data/v1/item/statistics?collection=sentinel-2-l2a&item=__probe__&expression="+encodeURIComponent(NDVI_EXPR)+"&asset_as_band=true",
+    ["POST stats blob (old)", H+"/api/data/v1/item/statistics?collection=sentinel-2-l2a&item=__probe__&expression="+encodeURIComponent(NDVI_EXPR)+"&asset_as_band=true",
                               {method:"POST", body:new Blob([JSON.stringify({type:"Feature",properties:{},geometry:{type:"Polygon",coordinates:[[[43.20,36.22],[43.21,36.22],[43.21,36.23],[43.20,36.23],[43.20,36.22]]]}})])}],
+    ["POST stats json (new)", H+"/api/data/v1/item/statistics?collection=sentinel-2-l2a&item=__probe__&expression="+encodeURIComponent(NDVI_EXPR)+"&asset_as_band=true",
+                              {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({type:"Feature",properties:{},geometry:{type:"Polygon",coordinates:[[[43.20,36.22],[43.21,36.22],[43.21,36.23],[43.20,36.23],[43.20,36.22]]]}})}],
   ];
   DBG.warn("PROBE start");   // only reached via ?probe=1
   for(const [name,url,opts] of tests){
@@ -1102,7 +1104,7 @@ function dbgUrl(u){
 }
 
 /* ---------- constants ---------- */
-const BUILD = "2026.12.03-a";  // bump on each deploy so screenshots self-identify
+const BUILD = "2026.12.16-a";  // bump on each deploy so screenshots self-identify
 /* Where the map opens (a link's ?lat=&lon= always wins):
    - first visit: on the guide's sample field, so the guide and the map agree;
    - once the guide has been seen (finished or skipped): the whole country, to
@@ -3042,6 +3044,44 @@ let __pinnedDot = null;    // index of dot with provenance panel pinned open
    many fields at once; retrying after a short, growing wait usually succeeds, so
    fewer fields silently fail to colour. Waits ~0.4s, 0.8s, 1.6s across 3 retries.
    Honours a Retry-After header when the server provides one. */
+/* Field statistics POST (Planetary Computer's titiler, /item/statistics).
+   Until Dec 2026 the app sent the field outline with NO Content-Type header,
+   which keeps the request "simple" (no CORS preflight) and which FastAPI used
+   to parse as JSON anyway. FastAPI 0.132.0 made JSON parsing depend on the
+   Content-Type header by default; once Planetary Computer upgraded, every such
+   request came back HTTP 400 "Input should be a valid dictionary or object to
+   extract fields from" and every field showed no readings (16 Dec 2026).
+   Now: send `Content-Type: application/json`. That needs a CORS preflight; the
+   first call tests it once. If the browser blocks it (TypeError), fall back to
+   the old header-less form for the rest of the visit, so nothing gets worse on
+   a server that still accepts it. The outcome is in the debug log. */
+let __statsJson = null, __statsJsonProbe = null;   // null = not tested yet
+async function statsFetch(url, feature){
+  const body = JSON.stringify(feature);
+  const asJson = {method:"POST", headers:{"Content-Type":"application/json"}, body};
+  const asBlob = {method:"POST", body:new Blob([body])};
+  if(__statsJson===null){
+    if(!__statsJsonProbe){
+      __statsJsonProbe = (async()=>{
+        const ac = new AbortController(), timer = setTimeout(()=>ac.abort(), 20000), t0 = performance.now();
+        try{
+          const r = await fetch(url, {...asJson, signal:ac.signal});
+          __statsJson = true;
+          DBG.warn(`statistics: JSON request allowed (preflight ok) · HTTP ${r.status} ${Math.round(performance.now()-t0)}ms`);
+          return r;
+        }catch(e){
+          if(e.name==="AbortError"){ __statsJsonProbe = null; return null; }   // slow, not blocked: test again later
+          __statsJson = false;
+          DBG.err(`statistics: JSON request blocked (${e.name}: ${e.message}) → using the header-less form`);
+          return null;
+        }finally{ clearTimeout(timer); }
+      })();
+      const r = await __statsJsonProbe;
+      if(r) return r;
+    }else{ await __statsJsonProbe; }
+  }
+  return fetchRetry(url, __statsJson===false ? asBlob : asJson);
+}
 async function fetchRetry(url, opts, tries=3, timeoutMs=20000){
   let wait = 400;
   if(Date.now() < __pcPauseUntil) throw new TypeError("breaker open (PC paused)");
@@ -3161,15 +3201,8 @@ async function ndviForWindow(geometry, from, to, expr, scenes){
     }).toString();
     let stR;
     try{
-      /* Preflight-free POST: a Blob with an empty type means the browser sends
-         NO Content-Type header at all, which keeps this a "simple" request (no
-         OPTIONS — see the search comment above). FastAPI parses a body with no
-         declared content type as JSON, so titiler still reads the feature.
-         Sending `application/json` here would trigger a preflight and fail. */
-      stR = await fetchRetry(`${PC}/item/statistics?${qs}`,{
-        method:"POST",
-        body:new Blob([JSON.stringify(feature)])
-      });
+      /* JSON with its Content-Type since Dec 2026 (see statsFetch). */
+      stR = await statsFetch(`${PC}/item/statistics?${qs}`, feature);
     }catch(e){ reasons.push("threw:"+(e.name||e.message)); continue; }
     if(!stR.ok){ reasons.push("http"+stR.status); continue; }   // try next candidate
     let stJ; try{ stJ = await stR.json(); }catch(e){ reasons.push("badjson"); DBG.err("stats JSON parse failed"); continue; }
@@ -3205,7 +3238,7 @@ async function ndviForWindow(geometry, from, to, expr, scenes){
     if(val!=null && isFinite(val) && val>=-bound && val<=bound && (sceneCloud==null || sceneCloud >= SCL_CHECK_MIN_SCENE_CLOUD)){
       try{
         const sq2 = new URLSearchParams({collection:"sentinel-2-l2a", item:item.id, expression:SCL_BAD_EXPR, asset_as_band:"true"}).toString();
-        const r2 = await fetchRetry(`${PC}/item/statistics?${sq2}`,{method:"POST", body:new Blob([JSON.stringify(feature)])});
+        const r2 = await statsFetch(`${PC}/item/statistics?${sq2}`, feature);
         if(r2.ok){ const s2 = firstStats(await r2.json()); if(s2 && isFinite(s2.mean)) fieldCloud = s2.mean; }
       }catch(e){ /* cloud check unavailable: keep the scene, as before this check existed */ }
       if(fieldCloud!=null && fieldCloud > FIELD_MAX_CLOUD){
