@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Centre pivots and the 2025-26 crop map — Iraq Farms Health</title>
+<meta name="description" content="Iraq's 9,580 centre-pivot farms from OpenStreetMap over the 2025-26 10 m wheat and barley map, with pixel shares by pivot and by governorate." />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" rel="stylesheet" />
+<style>
+/* Same look as the crop page: dry-soil paper, field green-black ink. */
+:root{--ink:#14261B;--paper:#F3EFE4;--card:#FBF9F3;--canal:#1E6E5A;--line:#C9BFA8;--muted:#5E6B60;
+  --panel:rgba(243,239,228,.96);--shadow:0 2px 14px rgba(20,38,27,.18);--c-wheat:#F0B000;--c-barley:#E2007F;
+  --font:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--font)}
+#map{position:absolute;inset:0}
+a{color:var(--canal)}
+.panel{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:2;width:min(340px,calc(100vw - 20px));
+  max-height:calc(100% - 20px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);padding:12px 14px;font-size:13.5px;line-height:1.4}
+.panel h1{font-size:16px;margin:0 0 4px}
+.panel p{margin:6px 0}
+.muted{color:var(--muted)}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0}
+.sw{width:14px;height:14px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.15)}
+.ring{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px #14261B}
+label{cursor:pointer}
+select{width:100%;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;margin-top:6px;font-size:12.5px}
+th,td{padding:3px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+tr.go{cursor:pointer} tr.go:hover td{background:var(--card)}
+tfoot td{font-weight:700}
+details summary{cursor:pointer;font-weight:600;margin-top:8px}
+#toggle{display:none}
+#status{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:2;
+  background:var(--ink);color:var(--paper);padding:6px 12px;border-radius:999px;font-size:13px}
+.maplibregl-popup-content{font-family:var(--font);font-size:13px;line-height:1.45;border-radius:10px}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:4px 0 2px;background:#ddd}
+@media (max-width:600px){
+  .panel{max-height:46%} .panel.min .body{display:none}
+  #toggle{display:block;position:absolute;right:10px;top:10px;border:0;background:none;font-size:13px;color:var(--canal)}
+}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="panel" id="panel">
+  <button id="toggle" type="button">Hide</button>
+  <h1>Centre pivots and the 2025-26 crop map</h1>
+  <div class="body">
+    <p class="muted">The 9,580 full-circle centre pivots in OpenStreetMap (15 Dec 2026) over the 10 m winter crop map. Outside the pivots the map is dimmed. Tap a pivot for its pixel shares.</p>
+    <div class="row"><span class="sw" style="background:var(--c-wheat)"></span>Wheat</div>
+    <div class="row"><span class="sw" style="background:var(--c-barley)"></span>Barley</div>
+    <div class="row"><span class="ring"></span>Pivot outline (OSM centre and radius)</div>
+    <div class="row"><label><input type="checkbox" id="dim" checked> Dim the map outside pivots</label></div>
+    <div class="row"><label><input type="checkbox" id="all"> Show every crop class, not only wheat and barley</label></div>
+    <div class="row"><select id="gov" aria-label="Go to a governorate"><option value="">Go to a governorate…</option></select></div>
+    <details open>
+      <summary>Pixels inside pivots, by governorate</summary>
+      <table>
+        <thead><tr><th>Governorate</th><th>Pivots</th><th>Wheat</th><th>Barley</th><th>Other</th></tr></thead>
+        <tbody id="tb"></tbody>
+        <tfoot id="tf"></tfoot>
+      </table>
+      <p class="muted">Each 10 m pixel whose centre lies within 90% of a pivot's radius, so edge pixels over corners and tracks are left out. "Other" is doubtful cereal, other crops, no crop and not cropland. Tap a row to go there.</p>
+    </details>
+    <details>
+      <summary>How to read this</summary>
+      <p>Pivots were found by detecting circles on this crop map and confirming each on EOxCloudless 2025, so they can test whether the map calls pivot pixels wheat or barley, not whether it misses pivots. If nearly all pivots grow wheat (wheat is subsidised, barley is not), the barley share inside pivots is a first measure of wheat mislabelled as barley.</p>
+      <p>Data: <a href="https://github.com/rawazrauf/iraq_pivot_mapper/releases/tag/pivots-2026-first-pass">pivots-2026-first-pass</a> (OpenStreetMap, ODbL) and <a href="https://github.com/rawazrauf/iraq-farms-health/releases/tag/crops-2026-complete">crops-2026-complete</a>. Script: <a href="https://github.com/rawazrauf/iraq-farms-health/tree/main/validation/pivots">validation/pivots</a>. <a href="../crops/">Full crop map</a>.</p>
+    </details>
+  </div>
+</div>
+<div id="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
+<script src="../crops/crop-layer.js?v=2026.11.26-c"></script>
+<script>
+(function(){
+"use strict";
+const Q = new URLSearchParams(location.search);
+const DATA = Q.get("data") || "https://data.iraqfarmshealth.com/crops/2026/";
+const PIVOTS = "pivots_2026-12-15.json";
+const $ = s => document.querySelector(s);
+const setStatus = m => { const s = $("#status"); s.hidden = !m; s.textContent = m || ""; };
+const fmt = n => n.toLocaleString("en");
+
+/* A pivot as a 48-point circle from its OSM centre and radius (metres). Exterior rings anticlockwise,
+   holes clockwise, as GeoJSON asks. */
+function circle(lat, lon, r, cw){
+  const dLat = r / 111320, dLon = r / (111320 * Math.cos(lat * Math.PI / 180)), ring = [];
+  for(let i = 0; i <= 48; i++){ const a = (cw ? -1 : 1) * 2 * Math.PI * i / 48; ring.push([lon + dLon * Math.cos(a), lat + dLat * Math.sin(a)]); }
+  return ring;
+}
+
+let map, P = [];
+const camera = () => {
+  const lat = +Q.get("lat"), lon = +Q.get("lon"), z = +Q.get("z");
+  return (lat && lon) ? {center:[lon, lat], zoom: z || 12} : {center:[43.6, 32.6], zoom: 6.3};
+};
+
+async function main(){
+  setStatus("Loading pivots and crop map…");
+  const [idx, pv] = await Promise.all([
+    CropLayer.init(DATA).catch(e => { console.error(e); return null; }),
+    fetch(PIVOTS).then(r => r.json())
+  ]);
+  if(idx){
+    const col = CropLayer.colors();
+    document.documentElement.style.setProperty("--c-wheat", col[0]);
+    document.documentElement.style.setProperty("--c-barley", col[1]);
+    CropLayer.setOptions({show:{other:false, offseason:false, nocrop:false}});
+  }
+  const F = pv.fields.reduce((o, k, i) => (o[k] = i, o), {});
+  P = pv.rows.map(r => ({id:r[F.osm_id], lat:r[F.lat], lon:r[F.lon], r:r[F.radius_m], gov:r[F.governorate], w:r[F.wheat_pct], b:r[F.barley_pct], n:r[F.pixels]}));
+  buildTable();
+
+  CropLayer.registerProtocol(maplibregl);
+  maplibregl.addProtocol("eoxretry", async (params, ac) => {     // EOX::Maps is rate-limited: retry a refused tile
+    const url = params.url.replace(/^eoxretry:\/\//, "https://"); let last;
+    for(const [i, ms] of [0, 600, 1500, 3500].entries()){
+      if(ms) await new Promise(res => setTimeout(res, ms));
+      try{ const r = await fetch(url, {signal:ac.signal, cache:i ? "reload" : "default"}); if(r.ok) return {data:await r.arrayBuffer()}; last = new Error("EOX " + r.status); }
+      catch(e){ if(e && e.name === "AbortError") throw e; last = e; }
+    }
+    throw last;
+  });
+  const cam = camera();
+  map = new maplibregl.Map({container:"map", attributionControl:false, center:cam.center, zoom:cam.zoom, minZoom:5, maxZoom:17,
+    style:{version:8, sources:{
+      img:{type:"raster", tiles:["eoxretry://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg"], tileSize:256, maxzoom:14,
+        attribution:'Imagery: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> 2025 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>'},
+      lbl:{type:"raster", tiles:["https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"], tileSize:256, attribution:"Esri"}
+    }, layers:[{id:"img", type:"raster", source:"img"}]}});
+  map.addControl(new maplibregl.AttributionControl({compact:true, customAttribution:'Crops: ESA WorldCereal / Iraq Farms Health · Pivots: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}));
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}), "top-right");
+
+  // Add our layers as soon as the style is ready, without waiting for every basemap tile ("load" waits for those).
+  const addLayers = () => {
+    if(map.getSource("mask")) return;
+    if(idx){
+      map.addSource("crops", {type:"raster", tiles:["wcrop://{z}/{x}/{y}?v=0"], tileSize:256, minzoom:4, maxzoom:idx.max_zoom});
+      map.addLayer({id:"crops", type:"raster", source:"crops", paint:{"raster-opacity":0.9, "raster-resampling":"nearest", "raster-fade-duration":0}});
+    }
+    // Dimming mask: one polygon over Iraq with a hole for every pivot.
+    const world = [[37.5,28.5],[49.5,28.5],[49.5,38],[37.5,38],[37.5,28.5]];
+    map.addSource("mask", {type:"geojson", data:{type:"Feature", properties:{}, geometry:{type:"Polygon",
+      coordinates:[world].concat(P.map(p => circle(p.lat, p.lon, p.r, true)))}}});
+    map.addLayer({id:"mask", type:"fill", source:"mask", paint:{"fill-color":"#14261B", "fill-opacity":0.62}});
+    map.addSource("piv", {type:"geojson", data:{type:"FeatureCollection", features:P.map((p, i) => ({type:"Feature", id:i,
+      properties:{i}, geometry:{type:"Polygon", coordinates:[circle(p.lat, p.lon, p.r, false)]}}))}});
+    map.addLayer({id:"piv-hit", type:"fill", source:"piv", paint:{"fill-color":"#000", "fill-opacity":0}});
+    map.addLayer({id:"piv-line", type:"line", source:"piv", paint:{"line-color":"#FFFFFF", "line-opacity":0.9,
+      "line-width":["interpolate",["linear"],["zoom"],7,0.3,11,0.9,14,1.6]}});
+    map.addLayer({id:"lbl", type:"raster", source:"lbl", paint:{"raster-opacity":0.8}});
+    map.on("click", "piv-hit", e => popup(P[e.features[0].properties.i], e.lngLat));
+    map.on("mouseenter", "piv-hit", () => map.getCanvas().style.cursor = "pointer");
+    map.on("mouseleave", "piv-hit", () => map.getCanvas().style.cursor = "");
+  };
+  if(map.isStyleLoaded()) addLayers(); else map.once("style.load", addLayers);
+  let pending = 0;
+  map.on("dataloading", e => { if(e.sourceId === "crops"){ pending++; setStatus("Loading crop map…"); } });
+  map.on("idle", () => { pending = 0; setStatus(""); });
+  map.on("moveend", () => {
+    const c = map.getCenter(), q = new URLSearchParams();
+    if(Q.get("data")) q.set("data", Q.get("data"));
+    q.set("lat", c.lat.toFixed(5)); q.set("lon", c.lng.toFixed(5)); q.set("z", map.getZoom().toFixed(1));
+    try{ history.replaceState(null, "", location.pathname + "?" + q); }catch(e){}
+  });
+  if(!idx) setStatus("The crop map could not be loaded; pivots only.");
+  else setStatus("");
+
+  $("#dim").onchange = e => map.setLayoutProperty("mask", "visibility", e.target.checked ? "visible" : "none");
+  $("#all").onchange = e => {
+    if(!idx) return; const on = e.target.checked;
+    CropLayer.setOptions({show:{other:on, offseason:on, nocrop:on}});
+    map.getSource("crops").setTiles(["wcrop://{z}/{x}/{y}?v=" + Date.now()]);
+  };
+  $("#toggle").onclick = () => { const p = $("#panel"); p.classList.toggle("min"); $("#toggle").textContent = p.classList.contains("min") ? "Show" : "Hide"; };
+}
+
+function popup(p, at){
+  const o = Math.max(0, 100 - p.w - p.b).toFixed(1), ha = Math.PI * p.r * p.r / 1e4;
+  new maplibregl.Popup({maxWidth:"260px"}).setLngLat(at).setHTML(
+    `<b>Pivot <a href="https://www.openstreetmap.org/way/${p.id}" target="_blank" rel="noopener">way ${p.id}</a></b><br>` +
+    `${p.gov} · radius ${Math.round(p.r)} m · ${ha.toFixed(1)} ha (${fmt(Math.round(ha * 4))} donums)` +
+    `<div class="bar"><span style="width:${p.w}%;background:var(--c-wheat)"></span><span style="width:${p.b}%;background:var(--c-barley)"></span></div>` +
+    `Wheat ${p.w}% · Barley ${p.b}% · Other ${o}%<br><span class="muted">10 m pixels within 90% of the radius</span>`
+  ).addTo(map);
+}
+
+/* Governorate table: pixel shares weighted by each pivot's pixel count, so it matches the CSV in validation/pivots. */
+function buildTable(){
+  const G = new Map();
+  for(const p of P){
+    const a = p.n, g = G.get(p.gov) || {n:0, a:0, w:0, b:0, lat:0, lon:0};
+    g.n++; g.a += a; g.w += a * p.w; g.b += a * p.b; g.lat += p.lat; g.lon += p.lon; G.set(p.gov, g);
+  }
+  const rows = [...G.entries()].sort((x, y) => y[1].n - x[1].n), tot = {n:0, a:0, w:0, b:0};
+  const pct = v => v.toFixed(1) + "%";
+  $("#tb").innerHTML = rows.map(([name, g]) => {
+    tot.n += g.n; tot.a += g.a; tot.w += g.w; tot.b += g.b;
+    const w = g.w / g.a, b = g.b / g.a;
+    return `<tr class="go" data-g="${name}"><td>${name}</td><td>${fmt(g.n)}</td><td>${pct(w)}</td><td>${pct(b)}</td><td>${pct(Math.max(0, 100 - w - b))}</td></tr>`;
+  }).join("");
+  const w = tot.w / tot.a, b = tot.b / tot.a;
+  $("#tf").innerHTML = `<tr><td>Iraq</td><td>${fmt(tot.n)}</td><td>${pct(w)}</td><td>${pct(b)}</td><td>${pct(100 - w - b)}</td></tr>`;
+  const sel = $("#gov");
+  rows.forEach(([name, g]) => sel.insertAdjacentHTML("beforeend", `<option value="${name}">${name} (${fmt(g.n)})</option>`));
+  const go = name => {
+    const ps = P.filter(p => p.gov === name); if(!ps.length) return;
+    const lats = ps.map(p => p.lat), lons = ps.map(p => p.lon), pad = 0.03;
+    map.fitBounds([[Math.min(...lons) - pad, Math.min(...lats) - pad], [Math.max(...lons) + pad, Math.max(...lats) + pad]], {padding:40, maxZoom:13});
+  };
+  sel.onchange = e => go(e.target.value);
+  document.querySelectorAll("tr.go").forEach(tr => tr.onclick = () => go(tr.dataset.g));
+}
+
+main().catch(e => { console.error(e); setStatus("Could not load the page: " + e.message); });
+})();
+</script>
+</body>
+</html>
